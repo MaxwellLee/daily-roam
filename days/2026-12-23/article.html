@@ -1,0 +1,143 @@
+<section class="hero wrap" id="experiment">
+ <div class="opening">
+  <div class="eyebrow"><span>NO. 001</span><i></i> 物理学 <b>×</b> 博弈论</div>
+  <h1>剪断绳子，<br>重物会往哪走<span>？</span></h1>
+  <p class="lead">两根相同的弹簧串联，吊着一个重力为 6 N 的砝码。两侧的绳子都略有松弛。剪断中间的<span>红绳</span>，等砝码重新静止，它的位置会怎样变化？</p>
+ </div>
+ <div class="choices">
+  <div id="prediction">
+  <div class="guess" role="group" aria-label="先预测砝码的最终位置">
+   <button data-guess="up" aria-pressed="false"><svg class="icon"><path d="M10 17V3M4 9l6-6 6 6"/></svg>上升</button>
+   <button data-guess="same" aria-pressed="false"><svg class="icon"><path d="M3 7.5h14M3 12.5h14"/></svg>不变</button>
+   <button data-guess="down" aria-pressed="false"><svg class="icon"><path d="M10 3v14m-6-6 6 6 6-6"/></svg>下降</button>
+  </div>
+  </div>
+  <p id="result" aria-live="polite" hidden></p>
+  <div class="buttons"><button id="cut" class="action"><svg class="icon"><use href="#i-cut"/></svg><span>剪断红绳</span></button><a href="#why" class="why">看看原理 <span>↓</span></a></div>
+ </div>
+ <figure class="rig">
+  <div class="plate"><span class="figure-label">FIG. 01</span><span id="state">剪断前</span>
+   <button id="reset" aria-label="重置实验" title="恢复初始状态"><svg class="icon"><use href="#i-reset"/></svg></button>
+   <svg id="device" viewBox="0 0 600 460" role="img" aria-label="两根弹簧通过红绳串联，两根旁绳各跨过红绳和一根弹簧。">
+   <defs>
+    <linearGradient id="coil" x1="0" x2="1"><stop stop-color="#132530"/><stop offset=".09" stop-color="#3a5767"/><stop offset=".23" stop-color="#b1c7cf"/><stop offset=".35" stop-color="#f8fcf8"/><stop offset=".49" stop-color="#7f98a1"/><stop offset=".73" stop-color="#3e596a"/><stop offset=".86" stop-color="#172e39"/><stop offset="1" stop-color="#90a0a0"/></linearGradient>
+    <linearGradient id="brass"><stop stop-color="#6e4014"/><stop offset=".07" stop-color="#ab6725"/><stop offset=".18" stop-color="#e2a03b"/><stop offset=".28" stop-color="#ffcf6a"/><stop offset=".37" stop-color="#f4b54e"/><stop offset=".6" stop-color="#e8a039"/><stop offset=".8" stop-color="#c37922"/><stop offset=".94" stop-color="#96581d"/><stop offset="1" stop-color="#713914"/></linearGradient>
+    <linearGradient id="rim"><stop stop-color="#a46c28"/><stop offset=".36" stop-color="#ffe496"/><stop offset=".77" stop-color="#e4a646"/><stop offset="1" stop-color="#985716"/></linearGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path stroke="#263737" stroke-width="1.9" d="M0 0v7"/></pattern>
+    <pattern id="grain" width="4" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5h4" stroke="#52300b" opacity=".25" stroke-width=".52"/></pattern>
+    <g id="eye"><circle r="5" fill="#f4f4ea" stroke="#1b2b32" stroke-width="3"/><circle r="5" fill="none" stroke="#cdd0c6" stroke-width="1"/></g>
+    <g id="weight" stroke="#442f18" stroke-width="1.6" stroke-linejoin="round">
+     <path d="M-5 22v-9a8 8 0 1 1 10 0v9" fill="none" stroke-width="4"/>
+     <path d="M-5 22v-9a8 8 0 1 1 10 0v9" fill="none" stroke="#d49842" stroke-width="1.7"/>
+     <path d="M-44 32q0-8 44-8t44 8v40q0 10-44 10t-44-10z" fill="url(#brass)"/>
+     <path d="M-44 32q0-8 44-8t44 8v40q0 10-44 10t-44-10z" fill="url(#grain)" stroke="none"/>
+     <ellipse cy="32" rx="44" ry="8" fill="url(#rim)"/>
+     <path d="M-44 67c0 11 88 11 88 0M-44 36c0 11 88 11 88 0" fill="none" stroke-width=".9" opacity=".75"/>
+     <path d="M-44 70c0 11 88 11 88 0" fill="none" stroke="#ffcf6b" stroke-width=".9"/>
+     <path d="M-16 20v9c0 5 32 5 32 0v-9z" fill="url(#brass)"/><ellipse rx="16" ry="3.9" cy="20" fill="url(#rim)"/>
+     <text y="65" text-anchor="middle" font-size="22" font-family="Georgia,serif" font-weight="bold" fill="#412a12" stroke="none">6 N</text>
+    </g>
+   </defs>
+   <rect x="182" y="21" width="236" height="18" fill="url(#hatch)"/><path d="M180 40h240" stroke-width="3.5" stroke="#233236"/>
+   <g id="ruler"></g><g id="drawing"></g>
+   </svg>
+  </div>
+  <figcaption><label for="slack">旁绳松弛量</label><input id="slack" type="range" min="1" max="10" step="1" value="2" aria-label="每根旁绳多出的长度，单位厘米"><output id="slackValue" for="slack">2 cm</output></figcaption>
+ </figure>
+</section>
+<section id="why" class="wrap chap">
+ <div class="index"><span>01</span>拆解实验</div>
+ <div class="prose">
+  <h2>剪掉一根绳，反而多了一条承重路径</h2>
+  <p>上课时，先请一位学生用手指从砝码出发，沿着<strong>真正绷紧的线</strong>一直描到天花板。再请另一位学生预测，剪断红绳以后，这根手指还有几种走法？</p>
+  <p>剪之前，只有一条路。下弹簧拉着砝码，上弹簧隔着红绳拉住下弹簧。两根弹簧各承受 6 N，谁也没分走另一根的负担。剪之后，两条旁绳绷紧，各自和一根弹簧组成一条完整的路。两条路完全对称，每根弹簧只需承担 3 N。麻省理工学院有一套这样的演示装置。<sup><a href="#ref1">[1]</a></sup></p>
+  <div class="mathPanel">
+   <div class="lineCaption"><strong>沿一条承重路径量到底</strong><small>默认松弛量 2 cm</small></div>
+   <div class="sumline"><b>剪前</b><div class="bars"><div style="width:45.833%">22</div><div style="width:8.334%" class="short">4</div><div style="width:45.833%">22</div></div><strong>48 cm</strong></div>
+   <div class="sumline"><b>剪后</b><div class="bars"><div style="width:33.333%">16</div><div class="long" style="width:58.333%">28</div></div><strong>44 cm</strong></div>
+   <div class="key"><span>弹簧</span><span>红绳</span><span>旁绳</span></div>
+  </div>
+  <p>图中每根弹簧原长 10 cm，劲度系数为 50 N/m。按胡克定律，拉力每增加 1 N，它就多伸长 2 cm。<sup><a href="#ref5">[5]</a></sup>于是弹簧的<strong>伸长量</strong>从 12 cm 减到 6 cm，总长从 22 cm 缩到 16 cm。红绳长 4 cm，每根旁绳跨过一根弹簧和红绳，比这段 26 cm 的距离多出 2 cm。</p>
+  <p>挑一条新路径看，弹簧缩短了 6 cm，旁绳却要先用掉 2 cm 的余量。净省 4 cm，所以砝码最终升高 4 cm。<strong>若把每条旁绳再放长 4 cm，还会升高吗？</strong>回到<a class="inlink" href="#experiment">剪绳实验</a>，把滑块拨到 6 cm，再试试 8 cm。</p>
+  <details><summary>再算一步　砝码增加的势能从哪里来？</summary>
+  <p>沿用默认参数。每根弹簧的弹性势能为 ½kx²，其中 k 是劲度系数，x 是伸长量，用米表示。<sup><a href="#ref5">[5]</a></sup>两根合计从 2 × ½ × 50 × 0.12² = 0.72 J 降到 0.18 J，共释放 0.54 J。砝码增加的重力势能只有 6 × 0.04 = 0.24 J。余下的 0.30 J 在振动衰减时耗散。</p>
+  <p>这里假设弹簧和绳的质量可忽略，绳不可伸长，弹簧在线性范围内，系统有阻尼，剪断操作不额外输入能量。示意图为看清连接关系横向错开了部件，只比较两个平衡位置，不模拟剪断瞬间的运动。<sup><a href="#ref2">[2]</a></sup></p></details>
+ </div>
+</section>
+<section class="wrap chap" id="traffic">
+ <div class="index"><span>02</span>换个场景</div>
+ <div class="prose">
+  <h2>把红绳换成一条四分钟的捷径</h2>
+  <p>现在把“力”换成车流，把“长度”换成用时。弹簧拉得越用力就越长，窄路上车越多就越慢。旁绳长度固定，对应耗时固定的大路。两个问题竟然可以用同一张图来算。<sup><a href="#ref3">[3]</a></sup></p>
+  <p>假设每小时有 6,000 辆车从起点去终点。每条窄路空载走 10 分钟，流量每增加 1,000 辆／小时就多花 2 分钟。每条大路固定 28 分钟，中央捷径只能从 A 开往 B。先看看捷径开通时，谁愿意绕开它？</p>
+  <figure class="roads">
+   <div class="rhead"><span class="figure-label">FIG. 02</span><button id="roadToggle" aria-pressed="true">关闭捷径</button></div>
+   <svg id="map" viewBox="0 0 560 267" role="img" aria-label="从起点经 A 和 B 到终点的路网，捷径为 A 到 B">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <path class="street" d="M62 134 280 46 498 134 280 222Z"/>
+     <path id="bridge" d="M280 46V222"/>
+     <path class="route" id="car1" d="M62 134 280 46V222L498 134"/>
+     <path class="route" id="car2" d="M62 134 280 46V222L498 134"/>
+    </g>
+    <g class="places"><circle cx="62" cy="134" r="30"/><circle cx="498" cy="134" r="30"/><circle cx="280" cy="46" r="23"/><circle cx="280" cy="222" r="23"/>
+     <text x="62" y="140">起点</text><text x="498" y="140">终点</text><text x="280" y="52">A</text><text x="280" y="228">B</text>
+    </g>
+    <g class="costs">
+     <text data-slow="" x="143" y="65">窄路 22 分</text><text x="415" y="65">大路 28 分</text>
+     <text x="143" y="215">大路 28 分</text><text data-slow="" x="415" y="215">窄路 22 分</text>
+     <text id="via" x="338" y="141">↓ 4 分</text>
+    </g>
+   </svg>
+   <figcaption aria-live="polite"><div><span id="routeLabel">全部走捷径</span><small id="routeEq">22 + 4 + 22</small></div><b id="minutes">48 分钟</b></figcaption>
+  </figure>
+  <p><strong>捷径开着时，单独绕开它会吃亏。</strong>就算所有车都走同一条窄路，这条窄路也只花 22 分钟，再加 4 分钟的捷径，仍比 28 分钟的大路快。于是每个人都有理由连走两段窄路，两段都挤满。你花 48 分钟到达。你若独自改走大路，要花 22 + 28 = 50 分钟。</p>
+  <p><strong>关掉捷径，所有人却能一起省时。</strong>两条路线对称，各分到一半车流。每条窄路只需 16 分钟，加上 28 分钟的大路，每人用时 44 分钟。少了这条连接，每人恰好省了 4 分钟，和刚才砝码上升的 4 cm 对上了。</p>
+  <p>这就是<strong>布雷斯悖论</strong>。当所有人都无法靠自己单独改道来缩短时间，交通就达到了“用户均衡”。多一条路，原来的走法仍然可行，但每个人愿意选的走法变了。新的均衡可能让所有人都慢下来。<sup><a href="#ref4">[4]</a></sup></p>
+  <details><summary>再往前一步　保留捷径，有没有比封路更快的分配？</summary>
+   <p>试着统一调度。每小时只让 1,000 辆走捷径，另外两条路线各走 2,500 辆。每条窄路都有 3,500 辆经过，用时 17 分钟。走捷径的车花 38 分钟，其他车花 45 分钟，平均只用 (38 + 5 × 45) ÷ 6 = 43 分 50 秒。</p>
+   <p>这比关路平均还快 10 秒，却有人要多花 1 分钟。如果人人都能自由改道，走 45 分钟的人就想改走 38 分钟那条路。更低的平均耗时、每个人都受益、无人想单独改道，分别是三个不同的判断。</p>
+  </details>
+  <p class="aside">两幅图使用为教学配对设计的数字，没有引用城市实测数据。交通模型假设总需求固定，车流连续，单个司机对用时的影响可忽略。换一组道路耗时或车流量，结论可能改变。</p>
+ </div>
+</section>
+<section class="wrap chap" id="classroom">
+ <div class="index"><span>03</span>带回课堂</div>
+ <div class="prose">
+  <h2>让学生亲手推翻一个刚学会的结论</h2>
+  <p>第一轮把松弛量设为 2 cm。有人猜“下降”，演示后马上改口说“串联变并联，所以必然上升”。这时先别给分，把松弛量调到 8 cm，再请他用刚才那句话预测一遍。</p>
+  <p>两次剪绳，承重路径的变化完全相同，结果却相反。若他能指出“每根弹簧都缩短了 6 cm，但这次要用掉 8 cm 的余量”，就找到了结论成立的边界。最后擦掉弹簧，画上路网，只留一句提示，<strong>哪两段路承担了原本可以分开的负载？</strong></p>
+ </div>
+</section>
+<section class="wrap chap biblio" id="sources">
+ <div class="index"><span>04</span>参考来源</div>
+ <ol class="sources">
+  <li id="ref1"><a href="https://web.mit.edu/~tsg/DemoPage/B/B17/B17.htm" target="_blank" rel="noopener noreferrer">MIT Physics Demonstrations · B17. Spring Paradox</a><small>装置照片与实验说明，核对两根弹簧、三根绳及平衡位置的变化。</small></li>
+  <li id="ref2"><a href="https://web.mit.edu/~tsg/DemoPage/B/B17/B17Nature.pdf" target="_blank" rel="noopener noreferrer">Cohen &amp; Horowitz · Paradoxical behaviour of mechanical and electrical networks</a><small>Nature 352, 699–701（1991），图 1。机械网络原论文，MIT 馆藏 PDF。</small></li>
+  <li id="ref3"><a href="https://theory.stanford.edu/~tim/f16/l/l7.pdf" target="_blank" rel="noopener noreferrer">Tim Roughgarden · Selfish Routing and Network Over-Provisioning</a><small>斯坦福大学 CS269I 第 7 讲（2016），第 1–3 页。交通网络与弹簧装置的对应关系。</small></li>
+  <li id="ref4"><a href="https://homepage.ruhr-uni-bochum.de/Dietrich.Braess/Paradox-BNW.pdf" target="_blank" rel="noopener noreferrer">Braess, Nagurney &amp; Wakolbinger · On a Paradox of Traffic Planning</a><small>Transportation Science 39, 446–450（2005），1968 年德文论文的英译本。核对交通均衡与整体最优的区别。</small></li>
+  <li id="ref5"><a href="https://openstax.org/books/college-physics-ap-courses/pages/16-1-hookes-law-stress-and-strain-revisited" target="_blank" rel="noopener noreferrer">OpenStax · College Physics for AP® Courses, §16.1</a><small>胡克定律、弹簧的伸长量与弹性势能公式。</small></li>
+ </ol>
+</section>
+<section id="quiz" class="wrap chap">
+ <div class="index"><span>05</span>理解检验</div>
+ <div>
+  <div class="quizTop"><h2>换一组条件，你还会判吗？</h2><div class="quizStatus"><span id="score" aria-live="polite">已答 0 / 3</span><button id="again" hidden>重做</button></div></div>
+  <div class="question" data-answer="1">
+   <h3>1. 保持砝码和弹簧不变，两根旁绳各比剪断前跨过的距离长 9 cm。剪断红绳并静止后，砝码的位置如何变化？</h3>
+   <div class="answers"><button><span>A</span>上升 3 cm</button><button><span>B</span>下降 3 cm</button><button><span>C</span>下降 9 cm</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>每根弹簧缩短 6 cm，旁绳的余量是 9 cm。新路径比旧路径长 3 cm，砝码下降。</p>
+  </div>
+  <div class="question" data-answer="2">
+   <h3>2. 换成重力 4 N 的砝码，弹簧和 4 cm 红绳不变。把旁绳重新调到每条松弛 4 cm。剪断并静止后会怎样？</h3>
+   <div class="answers"><button><span>A</span>上升 2 cm</button><button><span>B</span>下降 2 cm</button><button><span>C</span>高度不变</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>每根弹簧原来受力 4 N，后来受力 2 N，伸长量从 8 cm 减到 4 cm。缩短的 4 cm 和余量刚好抵消。</p>
+  </div>
+  <div class="question" data-answer="0">
+   <h3>3. 仍有每小时 6,000 辆车，捷径开放，所有车都经 A 到 B。其他司机都不改道，只有你从 A 改走直达终点的大路。你全程要花多久？</h3>
+   <div class="answers"><button><span>A</span>50 分钟</button><button><span>B</span>44 分钟</button><button><span>C</span>48 分钟</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>你仍经过满载的第一条窄路，再走大路，共 22 + 28 = 50 分钟。44 分钟需要大家一起分流才会出现。</p>
+  </div>
+  <p id="advice" data-pass="三题全对。可以挑战路网下方的统一调度算例，比较个人用时和平均用时。" data-retry="先重画两条承重路径，再区分一个人改道和所有人重新选路，然后重做一次。"></p>
+  <p class="private">答题记录仅保存在当前浏览器。</p>
+ </div>
+</section>

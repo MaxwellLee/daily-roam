@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-date="@date" data-base="@base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>@title · 认知漫游</title>
+<meta name="description" content="@desc">
+<meta property="og:title" content="@title · 认知漫游">
+<meta property="og:description" content="@desc">
+<link rel="icon" href="@basemark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="@basesite.css">
+<style>@styles</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17.5h1m3 0h1"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.5c5 0 7 12 12 12H21m-3-3 3 3-3 3M3 18h2.5c2.3 0 3.5-2 4.5-3.5m4-5C15.2 7.6 16 6 18 6h3m-3-3 3 3-3 3"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 2.3 8M3.5 4v6h6"/></symbol>
+ <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="5.6" cy="5.5" r="3.2"/><circle cx="5.6" cy="18.5" r="3.2"/><path d="M8 8l13 12M8 16 21 4"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header class="top wrap">
+ <a href="@base" class="brand" aria-label="认知漫游，返回最新一期"><img width="39" height="39" src="@basemark.svg" alt="">认知漫游</a>
+ <nav aria-label="按日期阅读">
+ <a href="@base" class="today">今天</a>
+ <button id="calendar" aria-haspopup="dialog" aria-label="打开日期存档"><svg class="icon"><use href="#i-calendar"/></svg><time datetime="@date">@date</time><svg class="icon down"><use href="#i-chevron"/></svg></button>
+ <button id="random" aria-label="随机漫游"><svg class="icon"><use href="#i-shuffle"/></svg><span>随机漫游</span></button>
+ </nav>
+</header>
+<main><article>@body</article></main>
+<footer class="wrap"><span>认知漫游　/　No. @number</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
+<dialog id="archive" aria-labelledby="archiveTitle">
+ <div class="dialogTop"><strong id="archiveTitle">按日期阅读</strong><button id="closeDialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <div class="month"><button aria-label="上一个有文章的月份" id="prev">←</button><b id="month"></b><button aria-label="下一个有文章的月份" id="next">→</button></div>
+ <div id="grid"></div><div id="entries"></div>
+</dialog>
+<div role="status" id="notice" hidden></div>
+<script type="application/json" id="catalog">@archive</script>
+<script src="@basesite.js"></script>
+<script>@logic</script>
+</body></html>
