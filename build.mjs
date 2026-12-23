@@ -24,4 +24,3 @@ write('docs/'+d.date+'/index.html',render(d,'../'));
 }
 write('docs/index.html',render(days.at(-1),'./'));
 console.log('Published files ready:',days.length,days.at(-1).date);
-
