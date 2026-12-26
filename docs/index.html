@@ -1,131 +1,80 @@
 <!doctype html>
-<html lang="zh-CN" data-date="2026-12-23" data-base="./">
+<html lang="zh-CN" data-date="2026-12-26" data-base="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f4">
-<title>剪断绳子，重物会往哪走？ · 认知漫游</title>
-<meta name="description" content="先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。">
-<meta property="og:title" content="剪断绳子，重物会往哪走？ · 认知漫游">
-<meta property="og:description" content="先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。">
+<title>一条消息，接力五次还剩多少真？ · 认知漫游</title>
+<meta name="description" content="在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。">
+<meta property="og:title" content="一条消息，接力五次还剩多少真？ · 认知漫游">
+<meta property="og:description" content="在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css">
-<style>.hero{display:grid;grid-template-columns:.9fr 1.1fr;grid-template-rows:1fr auto;gap:0 5%;align-items:center;padding:52px 0 60px}
-.opening,.choices{padding-left:2%}
-.opening{align-self:end}.choices{align-self:start;padding-top:30px;margin-bottom:clamp(22px,3.8vw,58px)}
-.eyebrow{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:600;letter-spacing:.06em;color:#4f5b59}
-.eyebrow span{font:700 15px var(--mono);color:var(--red);letter-spacing:.08em}
-.eyebrow i{width:35px;height:1px;background:#9ea6a1;margin-inline:4px}
-.eyebrow b{color:#90948c}
-h1{font:700 clamp(50px,5.01vw,73px)/1.27 var(--serif);letter-spacing:-.03em;margin:21px 0 21px;white-space:nowrap}
-h1 span{color:var(--red)}
-.lead{font-size:clamp(16px,1.32vw,19px);line-height:1.95;color:#46514f;max-width:24em;letter-spacing:.015em}
-.lead span,.inlink{color:var(--red);font-weight:600}.inlink{text-decoration:underline;text-underline-offset:5px}
-.guess,.buttons,.action,.guess button,.why{display:flex;align-items:center}
-.guess{gap:12px}
-.guess button{justify-content:center;border:1px solid #adb5aa;border-radius:6px;font-size:17px;gap:11px;width:27%;max-width:112px;min-height:47px;transition:background .18s,border-color .18s}
-.guess button[aria-pressed=true]{color:var(--ink);background:#e2e9e4;border-color:var(--ink);box-shadow:inset 0 0 0 .6px var(--ink)}
-.guess button:hover{border-color:currentColor}
-.buttons{margin-top:24px;gap:32px}
-.action{justify-content:center;gap:13px;background:var(--orange);color:white;min-height:55px;font-size:18px;padding:0 34px;border-radius:7px;letter-spacing:.04em;font-weight:600;transition:background .15s}
-.action:not(:disabled):hover{color:white;background:#c33a15}
-.action .icon{width:23px;height:23px}
-.why{gap:10px;color:#4d5956;font-size:15px}
-.why span{font-size:19px}
-#result{font-size:16px;line-height:1.6;min-height:47px}
-#result strong{font:700 25px var(--serif);color:var(--red);margin-right:12px}
-#result small{display:block;color:var(--dim);font-size:15px;margin-top:4px}
-.rig{grid-column:2;grid-row:1/3;position:relative;align-self:center;border:1px solid #cdd3c9;border-radius:10px;overflow:hidden;background:#f5f5ee}
-.plate,.roads{position:relative;background-color:#f5f6f0;background-image:linear-gradient(90deg,#465c640d 1px,transparent 1px),linear-gradient(0deg,#465c640d 1px,transparent 1px);background-size:22px 22px;background-position:50% 50%}
-.plate{padding:10px 0 4px}
-.plate>.figure-label,#state,#reset{position:absolute}
-.plate>.figure-label,#state{left:22px}
-.plate>.figure-label{top:21px;color:#586862}
-#state{top:43px;font-size:14px;letter-spacing:.04em}
-#reset{right:10px;top:10px;width:44px;height:44px;color:var(--dim)}
-#reset:hover .icon{transform:rotate(-42deg)}#reset .icon{transition:transform .3s}
-#device,#map{display:block;width:100%;height:auto}
-#device text{user-select:none}
-#device .note{font-size:17px;letter-spacing:.03em;fill:#344849;font-weight:500}
-#device .units{font:15px var(--mono);fill:#536661}
-#device .red{fill:var(--red);font-weight:600}
-#device .pointer{fill:none;stroke:#647674;stroke-width:1.15}
-#device .cutline{cursor:pointer}
-.rig figcaption{display:flex;align-items:center;gap:20px;padding:20px 25px;border-top:1px solid #d1d7cc;background:#f8f8f2;font-size:15px}
-#slack{flex:1;min-width:0;appearance:none;height:24px;margin:0;background:transparent;cursor:pointer;--pct:11.11%}
-#slack::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--red) var(--pct),#cdd3cb var(--pct))}
-#slack::-webkit-slider-thumb{appearance:none;margin-top:-7px;width:18px;height:18px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px #fffff9,0 1px 6px #0004}
-#slack::-moz-range-track{height:4px;border-radius:4px;background:#cdd3cb}
-#slack::-moz-range-progress{background:var(--red)}
-#slack::-moz-range-thumb{border:3px solid white;width:17px;height:17px;border-radius:50%;background:var(--orange)}
-#slackValue{text-align:right;min-width:3em;color:var(--red);font:600 17px var(--mono)}
-.mathPanel,.roads{margin:30px 0;border-radius:8px;border:1px solid var(--line);overflow:hidden}
-.mathPanel{padding:20px 28px;background:#f6f6ef}
-.lineCaption,.sumline,.key,.key span,.rhead,.roads figcaption{display:flex;align-items:center}
-.lineCaption,.rhead,.roads figcaption{justify-content:space-between}
-.lineCaption{margin-bottom:14px;font-size:16px}
-.lineCaption small,.key{color:var(--dim);font-size:14px}
-.sumline{gap:16px;font-size:16px;margin:10px 0}
-.sumline b{font-weight:500}
-.sumline strong{font:600 17px var(--mono)}.bars{display:flex;flex:1}
-.bars div{background:#38566a;display:grid;place-items:center;color:white;font:16px var(--mono);height:34px}
-.bars .short,.key span:nth-child(2):before{background:var(--orange)}
-.bars .long,.key span:last-child:before{background:#899a91;color:#10201c}
-.key{gap:20px;justify-content:center;margin-top:14px}
-.key span{gap:6px}.key span:before{content:'';width:10px;height:10px;background:#38566a;border-radius:2px}
-.rhead{padding:16px 22px 0}
-#roadToggle{padding:7px 19px;border:1px solid var(--ink);background:var(--ink);color:white;border-radius:6px;font-size:15px}
-#roadToggle:hover{background:var(--red);border-color:var(--red);color:white}
-#map{width:94%;margin:0 auto 5px}
-#map .street,#bridge{stroke:#c6ccc2;stroke-width:13}
-#bridge{stroke:#efb298}.closed #bridge{stroke:#c1c5bf;stroke-width:3;stroke-dasharray:5 7}
-#map .route{stroke:#275568;stroke-width:12}
-#map #car2{stroke:white;stroke-dasharray:3 22;stroke-width:4;animation:flow 2s linear infinite}
-#map.closed #car2{stroke:#275568;stroke-dasharray:none;stroke-width:12;animation:none}
-@keyframes flow{to{stroke-dashoffset:-75}}
-.places{fill:#1a323c}
-.places text,.costs{text-anchor:middle;font-size:17px;font-weight:600;fill:white}
-.costs{fill:var(--ink);font-size:18px}
-#via{fill:var(--red)}
-.roads figcaption{padding:15px 26px;background:#e9eee7;font-size:17px;line-height:1.65;border-top:1px solid var(--line)}
-#routeEq{display:block;font-family:var(--mono);color:var(--dim)}
-#minutes{font-size:25px;color:var(--green);white-space:nowrap}
-.prose .aside{font-size:15px;color:var(--dim);line-height:1.85;padding-left:16px;border-left:2px solid #a7b4ab;margin-top:28px}
-@media(max-width:1160px){
- .hero{gap:0 3.5%;grid-template-columns: .92fr 1.08fr}.opening,.choices{padding-left:0}
- .choices{margin-bottom:8px;padding-top:20px}.buttons{margin-top:18px}.guess button{min-height:42px}
- .action{min-height:50px}.lead{line-height:1.85}h1{margin:16px 0}
- .plate>.figure-label,#state{left:14px}.plate>.figure-label{top:14px}#state{top:34px}
-}
-@media(min-width:801px) and (max-width:980px){
- h1{font-size:4.96vw}.hero{padding:38px 0}.lead,.guess button{font-size:15px}.guess{gap:8px}.guess button{width:30%;gap:6px}
- .rig figcaption{gap:12px;padding:14px}.buttons{gap:20px}.action{font-size:16px;padding:0 22px}.plate{padding:32px 0 18px}
- .eyebrow{font-size:13px}
-}
-@media(max-width:800px){
- .hero{display:flex;flex-direction:column;align-items:stretch;padding:30px 0 40px;max-width:575px}
- .opening{align-self:stretch}.choices{order:3;margin:0;align-self:stretch}
- .plate{padding:8px 0 2px}.rig{width:100%;margin-top:18px}
- .eyebrow,.eyebrow span{font-size:13px}.eyebrow{gap:8px}.eyebrow i{width:24px}
- h1{font-size:clamp(39px,9vw,53px);margin:12px 0;line-height:1.18}
- .lead{max-width:100%;line-height:1.72;font-size:16px}
- .guess button{flex:1;max-width:none;font-size:16px}
- .buttons{gap:28px}.action{flex:1;max-width:62%;padding:0 12px}
- .rig figcaption{gap:15px;padding:13px 18px;font-size:14px}.plate>.figure-label{font-size:11px}
- #state{font-size:12px;top:31px}#reset{top:2px;right:13%}
- #device .note,#device .units{font-size:20px}#slackValue{font-size:15px}
-}
-@media(max-width:520px){
- .hero{padding:21px 0 34px}.choices{padding-top:15px}
- .lead{font-size:15px}.rig{margin-top:14px}.rig figcaption{padding:9px 14px}
- .buttons{margin-top:13px}.guess{gap:9px}.guess button{gap:6px}
- h1{font-size:clamp(34px,10.1vw,45px);letter-spacing:0}
- .mathPanel{padding:14px}.lineCaption{display:block}.lineCaption small{display:block}
- .sumline{gap:9px;font-size:14px}.sumline strong,.bars div{font-size:14px}
- .key{font-size:13px}.rhead{padding:12px 14px 0}
- #roadToggle{padding:6px 12px;font-size:14px}#map{width:100%;margin:6px auto}
- #map text{font-size:20px}.roads figcaption{font-size:15px;padding:12px 14px}#minutes{font-size:21px}
-}
+<style>.storyHero{padding:44px 0 64px}
+.storyKicker{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:#586460;letter-spacing:.05em}
+.storyKicker span{font:700 14px var(--mono);color:var(--red);letter-spacing:.08em}
+.storyKicker i{height:1px;width:34px;background:#a6aea5}.storyKicker b{color:#a0a69e}
+.storyHead{display:grid;grid-template-columns:1fr 190px;align-items:end;gap:30px;margin:18px 0 34px}
+.storyHead h1{font:700 clamp(47px,5.7vw,76px)/1.23 var(--serif);letter-spacing:-.025em}
+.storyHead h1 span{color:var(--red)}
+.storyHead p{font-size:18px;line-height:1.9;max-width:770px;color:#4d5855}
+.heroStamp{position:relative;display:flex;flex-direction:column;align-items:flex-start;border-left:1px solid var(--line);padding:4px 0 5px 20px;gap:6px;color:var(--dim);font-size:14px}
+.heroStamp b{font:600 22px var(--serif);color:var(--ink)}.heroStamp i{position:absolute;right:5px;bottom:3px;color:var(--red);font-style:normal;font-size:22px}
+.sceneIntro{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:15px 0 10px}
+.sceneIntro>span:last-child{color:var(--dim);font-size:13px}
+.sourceStory{border:1px solid #d6dacf;background:#f3f4ed;padding:20px 24px;border-radius:7px}
+.sourceStory p{font:500 18px/1.9 var(--serif);max-width:1030px}
+.sourceStory strong{color:var(--green);font-weight:700;text-decoration:underline;text-decoration-color:#c3d2c5;text-underline-offset:4px}
+.experiment{display:grid;grid-template-columns:minmax(240px,.75fr) minmax(0,1.55fr);gap:18px;margin-top:18px}
+.controls,.relay{border:1px solid var(--line);border-radius:8px;background:#f7f7f1;padding:20px}
+.controls{align-self:start}
+.controlBlock{padding-bottom:21px;border-bottom:1px solid var(--line)}
+.controlTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:650;font-size:15px}
+.controlTitle output{font:600 15px var(--mono);color:var(--red);white-space:nowrap}
+.controlBlock input[type=range]{appearance:none;width:100%;height:24px;margin:12px 0 2px;background:transparent;cursor:pointer}
+.controlBlock input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(to right,var(--red) var(--pct,35%),#cbd2c9 var(--pct,35%))}
+.controlBlock input[type=range]::-webkit-slider-thumb{appearance:none;margin-top:-7px;width:18px;height:18px;border:3px solid white;border-radius:50%;background:var(--orange);box-shadow:0 1px 5px #0003}
+.controlBlock input[type=range]::-moz-range-track{height:4px;background:#cbd2c9}
+.controlBlock input[type=range]::-moz-range-progress{height:4px;background:var(--red)}
+.controlBlock input[type=range]::-moz-range-thumb{width:14px;height:14px;border:3px solid white;border-radius:50%;background:var(--orange)}
+.rangeEnds{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;gap:8px}
+.lens{margin:17px 0 16px;border:0;padding:0;min-width:0}.lens legend{font-size:15px;font-weight:650;margin-bottom:10px}
+.lens label{display:flex;gap:10px;align-items:flex-start;border:1px solid #c9cec4;background:#fbfaf6;border-radius:6px;padding:10px;margin-top:8px;cursor:pointer}
+.lens input{accent-color:var(--green);margin:3px 0 0}
+.lens label:has(input:checked){border-color:var(--green);background:#e9f0e9}
+.lens span{display:flex;flex-direction:column;gap:2px}.lens b{font-size:14px}.lens small{color:var(--dim);font-size:12px;line-height:1.5}
+.roundBlock{border-top:1px solid var(--line);border-bottom:0;padding:16px 0 0}
+.resetSim{font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.relay{background-color:#f5f6f0;background-image:linear-gradient(90deg,#465c6409 1px,transparent 1px),linear-gradient(0deg,#465c6409 1px,transparent 1px);background-size:20px 20px}
+.relayTop{display:flex;justify-content:space-between;align-items:center;gap:12px}.fiction{font-size:12px;color:var(--dim)}
+.route{position:relative;display:flex;justify-content:space-between;align-items:center;margin:24px 3px 25px}
+.routeLine{position:absolute;z-index:0;left:3%;right:3%;height:2px;background:#bac6ba}
+.person{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;background:#f5f6f0;border:1px solid #b5beb6;border-radius:50%;font:600 11px var(--mono);color:#64726d}
+.person.active{background:#20586a;border-color:#20586a;color:white}.person.original{width:42px;height:42px;border-color:#da8866;color:#b73b1b;background:#f8e8df;font-family:inherit;font-size:11px}
+#retelling{min-height:102px;padding:17px 18px;border:1px solid #d3d8cf;border-radius:6px;background:#fbfaf6}
+.retellingText{font:500 16px/1.85 var(--serif);margin:0}
+.retellingText em{font-style:normal;color:var(--green);font-weight:700}
+.roundSummary{font-size:12px;color:var(--dim);margin-top:8px}
+.scorePair{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:18px 0 15px}
+.scorePair>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 9px}
+.scorePair span{font-size:12px;color:var(--dim);line-height:1.4}
+.scorePair strong{font:600 14px var(--mono);color:var(--green)}
+.meter{grid-column:1/3;height:5px;border-radius:4px;background:#dfe3dc;overflow:hidden}
+.meter i{display:block;width:0;height:100%;background:var(--green);transition:width .3s}
+.meter.alt i{background:#c9824c}
+.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fact{border:1px solid #d1d6cd;border-radius:5px;padding:8px;background:#fbfaf6;min-width:0;transition:background .2s,border-color .2s}
+.fact .factName{display:block;color:var(--dim);font-size:11px;margin-bottom:3px}
+.fact .factValue{display:block;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.fact[data-state=exact]{background:#e7f0e9;border-color:#9ab7a0}
+.fact[data-state=general]{background:#f6eddc;border-color:#dbc393}
+.fact[data-state=lost]{background:#f0f0ea;color:#777f78}
+.fact[data-state=lost] .factValue{text-decoration:line-through;text-decoration-color:#b77662}
+.modelNote{font-size:12px;color:var(--dim);line-height:1.65;margin-top:14px}
+.chap .prose h2{margin-bottom:3px}
+@media(max-width:900px){.storyHead{grid-template-columns:1fr 140px}.experiment{grid-template-columns:1fr 1.4fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.storyHero{padding:28px 0 42px}.storyHead{display:block;margin:14px 0 22px}.storyHead h1{font-size:clamp(39px,9vw,58px)}.storyHead p{font-size:16px;line-height:1.8}.heroStamp{display:none}.experiment{display:flex;flex-direction:column}.controls{order:2}.relay{order:1}.sourceStory{padding:15px}.sourceStory p{font-size:16px}.scorePair{gap:12px}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.fact,.meter i{transition:none}}
 </style>
 </head>
 <body>
@@ -142,302 +91,161 @@ h1 span{color:var(--red)}
  <a href="./" class="brand" aria-label="认知漫游，返回最新一期"><img width="39" height="39" src="./mark.svg" alt="">认知漫游</a>
  <nav aria-label="按日期阅读">
  <a href="./" class="today">今天</a>
- <button id="calendar" aria-haspopup="dialog" aria-label="打开日期存档"><svg class="icon"><use href="#i-calendar"/></svg><time datetime="2026-12-23">2026-12-23</time><svg class="icon down"><use href="#i-chevron"/></svg></button>
+ <button id="calendar" aria-haspopup="dialog" aria-label="打开日期存档"><svg class="icon"><use href="#i-calendar"/></svg><time datetime="2026-12-26">2026-12-26</time><svg class="icon down"><use href="#i-chevron"/></svg></button>
  <button id="random" aria-label="随机漫游"><svg class="icon"><use href="#i-shuffle"/></svg><span>随机漫游</span></button>
  </nav>
 </header>
-<main><article><section class="hero wrap" id="experiment">
- <div class="opening">
-  <div class="eyebrow"><span>NO. 001</span><i></i> 物理学 <b>×</b> 博弈论</div>
-  <h1>剪断绳子，<br>重物会往哪走<span>？</span></h1>
-  <p class="lead">两根相同的弹簧串联，吊着一个重力为 6 N 的砝码。两侧的绳子都略有松弛。剪断中间的<span>红绳</span>，等砝码重新静止，它的位置会怎样变化？</p>
+<main><article><section class="wrap storyHero" id="experiment">
+ <div class="storyKicker"><span>NO. 002</span><i></i> 认知心理学 <b>×</b> 信息论</div>
+ <div class="storyHead">
+  <div><h1>一条消息，<br>接力五位听众还剩多少真<span>？</span></h1>
+   <p>一则活动通知先交给你，再由你复述给下一位听众。接力到第五人，大家最可能记住的是准确的时间、好懂的大意，还是那个意外的细节？</p>
+  </div>
+  <div class="heroStamp"><span>记忆会重建</span><b>而非播放</b><i>↓</i></div>
  </div>
- <div class="choices">
-  <div id="prediction">
-  <div class="guess" role="group" aria-label="先预测砝码的最终位置">
-   <button data-guess="up" aria-pressed="false"><svg class="icon"><path d="M10 17V3M4 9l6-6 6 6"/></svg>上升</button>
-   <button data-guess="same" aria-pressed="false"><svg class="icon"><path d="M3 7.5h14M3 12.5h14"/></svg>不变</button>
-   <button data-guess="down" aria-pressed="false"><svg class="icon"><path d="M10 3v14m-6-6 6 6 6-6"/></svg>下降</button>
-  </div>
-  </div>
-  <p id="result" aria-live="polite" hidden></p>
-  <div class="buttons"><button id="cut" class="action"><svg class="icon"><use href="#i-cut"/></svg><span>剪断红绳</span></button><a href="#why" class="why">看看原理 <span>↓</span></a></div>
+ <div class="sceneIntro"><span class="figure-label">原始消息 / THE SOURCE</span><span>情境为教学设计</span></div>
+ <div class="sourceStory">
+  <p>周五 <strong>16:20</strong>，林老师在 <strong>3 号实验室</strong>带 <strong>4 名学生</strong>做塑料棒吸引气球的演示。气球先落向地面，摩擦过的塑料棒靠近时，它却转向塑料棒。演示前，林老师让大家<strong>关上窗户</strong>。白板上还写着一句提醒：<strong>先记录现象，再猜原因。</strong></p>
  </div>
- <figure class="rig">
-  <div class="plate"><span class="figure-label">FIG. 01</span><span id="state">剪断前</span>
-   <button id="reset" aria-label="重置实验" title="恢复初始状态"><svg class="icon"><use href="#i-reset"/></svg></button>
-   <svg id="device" viewBox="0 0 600 460" role="img" aria-label="两根弹簧通过红绳串联，两根旁绳各跨过红绳和一根弹簧。">
-   <defs>
-    <linearGradient id="coil" x1="0" x2="1"><stop stop-color="#132530"/><stop offset=".09" stop-color="#3a5767"/><stop offset=".23" stop-color="#b1c7cf"/><stop offset=".35" stop-color="#f8fcf8"/><stop offset=".49" stop-color="#7f98a1"/><stop offset=".73" stop-color="#3e596a"/><stop offset=".86" stop-color="#172e39"/><stop offset="1" stop-color="#90a0a0"/></linearGradient>
-    <linearGradient id="brass"><stop stop-color="#6e4014"/><stop offset=".07" stop-color="#ab6725"/><stop offset=".18" stop-color="#e2a03b"/><stop offset=".28" stop-color="#ffcf6a"/><stop offset=".37" stop-color="#f4b54e"/><stop offset=".6" stop-color="#e8a039"/><stop offset=".8" stop-color="#c37922"/><stop offset=".94" stop-color="#96581d"/><stop offset="1" stop-color="#713914"/></linearGradient>
-    <linearGradient id="rim"><stop stop-color="#a46c28"/><stop offset=".36" stop-color="#ffe496"/><stop offset=".77" stop-color="#e4a646"/><stop offset="1" stop-color="#985716"/></linearGradient>
-    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path stroke="#263737" stroke-width="1.9" d="M0 0v7"/></pattern>
-    <pattern id="grain" width="4" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5h4" stroke="#52300b" opacity=".25" stroke-width=".52"/></pattern>
-    <g id="eye"><circle r="5" fill="#f4f4ea" stroke="#1b2b32" stroke-width="3"/><circle r="5" fill="none" stroke="#cdd0c6" stroke-width="1"/></g>
-    <g id="weight" stroke="#442f18" stroke-width="1.6" stroke-linejoin="round">
-     <path d="M-5 22v-9a8 8 0 1 1 10 0v9" fill="none" stroke-width="4"/>
-     <path d="M-5 22v-9a8 8 0 1 1 10 0v9" fill="none" stroke="#d49842" stroke-width="1.7"/>
-     <path d="M-44 32q0-8 44-8t44 8v40q0 10-44 10t-44-10z" fill="url(#brass)"/>
-     <path d="M-44 32q0-8 44-8t44 8v40q0 10-44 10t-44-10z" fill="url(#grain)" stroke="none"/>
-     <ellipse cy="32" rx="44" ry="8" fill="url(#rim)"/>
-     <path d="M-44 67c0 11 88 11 88 0M-44 36c0 11 88 11 88 0" fill="none" stroke-width=".9" opacity=".75"/>
-     <path d="M-44 70c0 11 88 11 88 0" fill="none" stroke="#ffcf6b" stroke-width=".9"/>
-     <path d="M-16 20v9c0 5 32 5 32 0v-9z" fill="url(#brass)"/><ellipse rx="16" ry="3.9" cy="20" fill="url(#rim)"/>
-     <text y="65" text-anchor="middle" font-size="22" font-family="Georgia,serif" font-weight="bold" fill="#412a12" stroke="none">6 N</text>
-    </g>
-   </defs>
-   <rect x="182" y="21" width="236" height="18" fill="url(#hatch)"/><path d="M180 40h240" stroke-width="3.5" stroke="#233236"/>
-   <g id="ruler"></g><g id="drawing"></g>
-   </svg>
+ <div class="experiment">
+  <div class="controls">
+   <div class="controlBlock">
+    <div class="controlTitle"><label for="capacity">每人能准确保留几项？</label><output id="capacityOut" for="capacity">4 项</output></div>
+    <input id="capacity" type="range" min="2" max="8" value="4" step="1" aria-label="设置每位听众保留的具体信息数量">
+    <div class="rangeEnds"><span>2 项，压缩较强</span><span>8 项，细节较多</span></div>
+   </div>
+   <fieldset class="lens">
+    <legend>下一位听众最需要什么？</legend>
+    <label><input type="radio" name="lens" value="action" checked><span><b>照着办</b><small>保时间、地点与注意事项</small></span></label>
+    <label><input type="radio" name="lens" value="story"><span><b>讲给朋友</b><small>保情节、意外与记忆点</small></span></label>
+   </fieldset>
+   <div class="controlBlock roundBlock">
+    <div class="controlTitle"><label for="round">听众接力到第几位？</label><output id="roundOut" for="round">第 1 位</output></div>
+    <input id="round" type="range" min="1" max="5" value="1" step="1" aria-label="切换接力的听众轮次">
+    <div class="rangeEnds"><span>刚听到消息</span><span>接力到第五位</span></div>
+   </div>
+   <button class="resetSim" id="resetSim" type="button">重置演示</button>
   </div>
-  <figcaption><label for="slack">旁绳松弛量</label><input id="slack" type="range" min="1" max="10" step="1" value="2" aria-label="每根旁绳多出的长度，单位厘米"><output id="slackValue" for="slack">2 cm</output></figcaption>
- </figure>
-</section>
-<section id="why" class="wrap chap">
- <div class="index"><span>01</span>拆解实验</div>
- <div class="prose">
-  <h2>剪掉一根绳，反而多了一条承重路径</h2>
-  <p>上课时，先请一位学生用手指从砝码出发，沿着<strong>真正绷紧的线</strong>一直描到天花板。再请另一位学生预测，剪断红绳以后，这根手指还有几种走法？</p>
-  <p>剪之前，只有一条路。下弹簧拉着砝码，上弹簧隔着红绳拉住下弹簧。两根弹簧各承受 6 N，谁也没分走另一根的负担。剪之后，两条旁绳绷紧，各自和一根弹簧组成一条完整的路。两条路完全对称，每根弹簧只需承担 3 N。麻省理工学院有一套这样的演示装置。<sup><a href="#ref1">[1]</a></sup></p>
-  <div class="mathPanel">
-   <div class="lineCaption"><strong>沿一条承重路径量到底</strong><small>默认松弛量 2 cm</small></div>
-   <div class="sumline"><b>剪前</b><div class="bars"><div style="width:45.833%">22</div><div style="width:8.334%" class="short">4</div><div style="width:45.833%">22</div></div><strong>48 cm</strong></div>
-   <div class="sumline"><b>剪后</b><div class="bars"><div style="width:33.333%">16</div><div class="long" style="width:58.333%">28</div></div><strong>44 cm</strong></div>
-   <div class="key"><span>弹簧</span><span>红绳</span><span>旁绳</span></div>
+  <div class="relay">
+   <div class="relayTop"><span class="figure-label">记忆接力 / A MODEL</span><span class="fiction">示意模型，不是真人实验数据</span></div>
+   <div class="route" aria-label="消息从来源经过五位听众"><div class="routeLine"></div><div class="person original active">原文</div><div class="person" data-person="1">01</div><div class="person" data-person="2">02</div><div class="person" data-person="3">03</div><div class="person" data-person="4">04</div><div class="person" data-person="5">05</div></div>
+   <div id="retelling" aria-live="polite"></div>
+   <div class="scorePair"><div><span>按这次目的，信息保真度</span><strong id="primaryScore">—</strong><div class="meter"><i id="primaryMeter"></i></div></div><div><span>按另一种目的衡量</span><strong id="otherScore">—</strong><div class="meter alt"><i id="otherMeter"></i></div></div></div>
+   <div class="items" id="itemList" aria-label="原文信息单元在转述中保留多少"></div>
+   <p class="modelNote">每项信息被分成“准确、概括、遗漏”。模型安排不同信息逐轮概括或遗漏，用来显示压缩的累积影响，不代表真实的遗漏顺序。这里的容量、偏好和评分均为教学设定，不能预测真实的人会说什么。</p>
   </div>
-  <p>图中每根弹簧原长 10 cm，劲度系数为 50 N/m。按胡克定律，拉力每增加 1 N，它就多伸长 2 cm。<sup><a href="#ref5">[5]</a></sup>于是弹簧的<strong>伸长量</strong>从 12 cm 减到 6 cm，总长从 22 cm 缩到 16 cm。红绳长 4 cm，每根旁绳跨过一根弹簧和红绳，比这段 26 cm 的距离多出 2 cm。</p>
-  <p>挑一条新路径看，弹簧缩短了 6 cm，旁绳却要先用掉 2 cm 的余量。净省 4 cm，所以砝码最终升高 4 cm。<strong>若把每条旁绳再放长 4 cm，还会升高吗？</strong>回到<a class="inlink" href="#experiment">剪绳实验</a>，把滑块拨到 6 cm，再试试 8 cm。</p>
-  <details><summary>再算一步　砝码增加的势能从哪里来？</summary>
-  <p>沿用默认参数。每根弹簧的弹性势能为 ½kx²，其中 k 是劲度系数，x 是伸长量，用米表示。<sup><a href="#ref5">[5]</a></sup>两根合计从 2 × ½ × 50 × 0.12² = 0.72 J 降到 0.18 J，共释放 0.54 J。砝码增加的重力势能只有 6 × 0.04 = 0.24 J。余下的 0.30 J 在振动衰减时耗散。</p>
-  <p>这里假设弹簧和绳的质量可忽略，绳不可伸长，弹簧在线性范围内，系统有阻尼，剪断操作不额外输入能量。示意图为看清连接关系横向错开了部件，只比较两个平衡位置，不模拟剪断瞬间的运动。<sup><a href="#ref2">[2]</a></sup></p></details>
  </div>
 </section>
-<section class="wrap chap" id="traffic">
- <div class="index"><span>02</span>换个场景</div>
+<section class="wrap chap" id="idea">
+ <div class="index"><span>01</span>记忆不是回放</div>
  <div class="prose">
-  <h2>把红绳换成一条四分钟的捷径</h2>
-  <p>现在把“力”换成车流，把“长度”换成用时。弹簧拉得越用力就越长，窄路上车越多就越慢。旁绳长度固定，对应耗时固定的大路。两个问题竟然可以用同一张图来算。<sup><a href="#ref3">[3]</a></sup></p>
-  <p>假设每小时有 6,000 辆车从起点去终点。每条窄路空载走 10 分钟，流量每增加 1,000 辆／小时就多花 2 分钟。每条大路固定 28 分钟，中央捷径只能从 A 开往 B。先看看捷径开通时，谁愿意绕开它？</p>
-  <figure class="roads">
-   <div class="rhead"><span class="figure-label">FIG. 02</span><button id="roadToggle" aria-pressed="true">关闭捷径</button></div>
-   <svg id="map" viewBox="0 0 560 267" role="img" aria-label="从起点经 A 和 B 到终点的路网，捷径为 A 到 B">
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-     <path class="street" d="M62 134 280 46 498 134 280 222Z"/>
-     <path id="bridge" d="M280 46V222"/>
-     <path class="route" id="car1" d="M62 134 280 46V222L498 134"/>
-     <path class="route" id="car2" d="M62 134 280 46V222L498 134"/>
-    </g>
-    <g class="places"><circle cx="62" cy="134" r="30"/><circle cx="498" cy="134" r="30"/><circle cx="280" cy="46" r="23"/><circle cx="280" cy="222" r="23"/>
-     <text x="62" y="140">起点</text><text x="498" y="140">终点</text><text x="280" y="52">A</text><text x="280" y="228">B</text>
-    </g>
-    <g class="costs">
-     <text data-slow="" x="143" y="65">窄路 22 分</text><text x="415" y="65">大路 28 分</text>
-     <text x="143" y="215">大路 28 分</text><text data-slow="" x="415" y="215">窄路 22 分</text>
-     <text id="via" x="338" y="141">↓ 4 分</text>
-    </g>
-   </svg>
-   <figcaption aria-live="polite"><div><span id="routeLabel">全部走捷径</span><small id="routeEq">22 + 4 + 22</small></div><b id="minutes">48 分钟</b></figcaption>
-  </figure>
-  <p><strong>捷径开着时，单独绕开它会吃亏。</strong>就算所有车都走同一条窄路，这条窄路也只花 22 分钟，再加 4 分钟的捷径，仍比 28 分钟的大路快。于是每个人都有理由连走两段窄路，两段都挤满。你花 48 分钟到达。你若独自改走大路，要花 22 + 28 = 50 分钟。</p>
-  <p><strong>关掉捷径，所有人却能一起省时。</strong>两条路线对称，各分到一半车流。每条窄路只需 16 分钟，加上 28 分钟的大路，每人用时 44 分钟。少了这条连接，每人恰好省了 4 分钟，和刚才砝码上升的 4 cm 对上了。</p>
-  <p>这就是<strong>布雷斯悖论</strong>。当所有人都无法靠自己单独改道来缩短时间，交通就达到了“用户均衡”。多一条路，原来的走法仍然可行，但每个人愿意选的走法变了。新的均衡可能让所有人都慢下来。<sup><a href="#ref4">[4]</a></sup></p>
-  <details><summary>再往前一步　保留捷径，有没有比封路更快的分配？</summary>
-   <p>试着统一调度。每小时只让 1,000 辆走捷径，另外两条路线各走 2,500 辆。每条窄路都有 3,500 辆经过，用时 17 分钟。走捷径的车花 38 分钟，其他车花 45 分钟，平均只用 (38 + 5 × 45) ÷ 6 = 43 分 50 秒。</p>
-   <p>这比关路平均还快 10 秒，却有人要多花 1 分钟。如果人人都能自由改道，走 45 分钟的人就想改走 38 分钟那条路。更低的平均耗时、每个人都受益、无人想单独改道，分别是三个不同的判断。</p>
+  <h2>我们往往记住“发生了什么”，再补回听起来合理的细节</h2>
+  <p>英国心理学家弗雷德里克·巴特利特曾让参与者转述一则陌生故事。多轮复述后，故事常变短，陌生处也更接近讲述者熟悉的解释。美国心理学会的教学材料概述了这段研究，也提醒读者，巴特利特早期研究有方法上的局限，不能把一个经典故事当作所有记忆的铁律。<sup><a href="#ref1">[1]</a></sup></p>
+  <p>更精确的说法是：回忆会用眼前线索和已有知识重新拼接。它因此可能补上听起来合理的内容，也可能把准确细节压成大意。下一次听说“老师说过”“上次测到”，先问一句：这是可核对的原句，还是某个人按自己理解还原的意思？</p>
+ </div>
+</section>
+<section class="wrap chap" id="compression">
+ <div class="index"><span>02</span>换成信息论</div>
+ <div class="prose">
+  <h2>压缩的代价，要看你把什么算作误差</h2>
+  <p>图像压缩里，编码更省空间，通常意味着还原图像会损失一些细节。信息论把数据量和还原误差之间的取舍叫作“率失真权衡”。一个关键问题是，什么算失真，取决于使用目的。<sup><a href="#ref2">[2]</a></sup></p>
+  <p>在上面的教学模型里，活动执行者最怕忘掉时间、地点和关窗条件。讲故事的人则更容易围绕气球先下落、后来被塑料棒吸引来组织记忆。减少容量时，模型依照所选目的留下不同信息。请切换两种听众，再把保留项从 4 调到 2。</p>
+  <p>请注意，图中的优先级和变化速度都是为了演示而设定。Nagy 等人提出过一种把有损压缩和语义记忆联系起来的计算框架，并展示它如何解释一部分记忆实验现象。那是一种可检验的模型解释，不能直接断言大脑真的逐条运行这套滑块规则。<sup><a href="#ref3">[3]</a></sup></p>
+ </div>
+</section>
+<section class="wrap chap" id="surprise">
+ <div class="index"><span>03</span>事实与故事感</div>
+ <div class="prose">
+  <h2>事实细节变了，听众的惊讶还可能留在故事里</h2>
+  <p>一项有 2,389 名参与者的电话游戏研究发现，在其故事材料和任务条件中，复述者较好地保留了情节的惊讶程度，即使引发惊讶的具体事件发生了变化或被省略。<sup><a href="#ref4">[4]</a></sup></p>
+  <p>这提示我们，传播的稳定性不止一种。人物、时间、原因是否准确，是一类问题。听众是否仍觉得“这事真意外”，是另一类问题。故事抓人、讲述顺畅，都不能替某项事实背书。想在教学或工作里核对关键结论，就把来源原文、测量条件和复述者解释分开记。</p>
+  <details><summary>教师可以怎样用这个模型？</summary>
+   <p>同一段操作说明，先让学生照着步骤重现，再让他们向没到场的同学讲清原理。比较两种转述各自遗漏的内容，讨论什么信息对完成实验不可少。随后让学生回到原记录逐项核对。这会把“讲明白”与“记准确”变成两个可以检查的目标。</p>
   </details>
-  <p class="aside">两幅图使用为教学配对设计的数字，没有引用城市实测数据。交通模型假设总需求固定，车流连续，单个司机对用时的影响可忽略。换一组道路耗时或车流量，结论可能改变。</p>
- </div>
-</section>
-<section class="wrap chap" id="classroom">
- <div class="index"><span>03</span>带回课堂</div>
- <div class="prose">
-  <h2>让学生亲手推翻一个刚学会的结论</h2>
-  <p>第一轮把松弛量设为 2 cm。有人猜“下降”，演示后马上改口说“串联变并联，所以必然上升”。这时先别给分，把松弛量调到 8 cm，再请他用刚才那句话预测一遍。</p>
-  <p>两次剪绳，承重路径的变化完全相同，结果却相反。若他能指出“每根弹簧都缩短了 6 cm，但这次要用掉 8 cm 的余量”，就找到了结论成立的边界。最后擦掉弹簧，画上路网，只留一句提示，<strong>哪两段路承担了原本可以分开的负载？</strong></p>
  </div>
 </section>
 <section class="wrap chap biblio" id="sources">
  <div class="index"><span>04</span>参考来源</div>
  <ol class="sources">
-  <li id="ref1"><a href="https://web.mit.edu/~tsg/DemoPage/B/B17/B17.htm" target="_blank" rel="noopener noreferrer">MIT Physics Demonstrations · B17. Spring Paradox</a><small>装置照片与实验说明，核对两根弹簧、三根绳及平衡位置的变化。</small></li>
-  <li id="ref2"><a href="https://web.mit.edu/~tsg/DemoPage/B/B17/B17Nature.pdf" target="_blank" rel="noopener noreferrer">Cohen &amp; Horowitz · Paradoxical behaviour of mechanical and electrical networks</a><small>Nature 352, 699–701（1991），图 1。机械网络原论文，MIT 馆藏 PDF。</small></li>
-  <li id="ref3"><a href="https://theory.stanford.edu/~tim/f16/l/l7.pdf" target="_blank" rel="noopener noreferrer">Tim Roughgarden · Selfish Routing and Network Over-Provisioning</a><small>斯坦福大学 CS269I 第 7 讲（2016），第 1–3 页。交通网络与弹簧装置的对应关系。</small></li>
-  <li id="ref4"><a href="https://homepage.ruhr-uni-bochum.de/Dietrich.Braess/Paradox-BNW.pdf" target="_blank" rel="noopener noreferrer">Braess, Nagurney &amp; Wakolbinger · On a Paradox of Traffic Planning</a><small>Transportation Science 39, 446–450（2005），1968 年德文论文的英译本。核对交通均衡与整体最优的区别。</small></li>
-  <li id="ref5"><a href="https://openstax.org/books/college-physics-ap-courses/pages/16-1-hookes-law-stress-and-strain-revisited" target="_blank" rel="noopener noreferrer">OpenStax · College Physics for AP® Courses, §16.1</a><small>胡克定律、弹簧的伸长量与弹性势能公式。</small></li>
+  <li id="ref1"><a href="https://www.apa.org/ed/precollege/topss/lessons/herting-schema-theory-memory.pdf" target="_blank" rel="noopener noreferrer">American Psychological Association · Schema Theory and Memory Lesson Plan</a><small>Bartlett 故事复述与图式记忆的教学综述，同时说明早期研究的局限。</small></li>
+  <li id="ref2"><a href="https://www.idc-online.com/technical_references/pdfs/electronic_engineering/berger_lossysourcecoding.pdf" target="_blank" rel="noopener noreferrer">Berger &amp; Gibson · Lossy Source Coding</a><small>IEEE Transactions on Information Theory 44(6), 2693–2723（1998）。率失真理论的历史与概念综述。</small></li>
+  <li id="ref3"><a href="https://doi.org/10.1371/journal.pcbi.1008367" target="_blank" rel="noopener noreferrer">Nagy, Török &amp; Orbán · Optimal forgetting: Semantic compression of episodic memories</a><small>PLoS Computational Biology 16(10), e1008367（2020）。理论模型将语义压缩用于解释多类记忆偏差。</small></li>
+  <li id="ref4"><a href="https://doi.org/10.3389/fpsyg.2018.02210" target="_blank" rel="noopener noreferrer">Breithaupt et al. · Fact vs. Affect in the Telephone Game</a><small>Frontiers in Psychology 9:2210（2018）。2,389 名参与者的复述研究。结果限于论文使用的故事和实验条件。</small></li>
  </ol>
 </section>
 <section id="quiz" class="wrap chap">
  <div class="index"><span>05</span>理解检验</div>
  <div>
-  <div class="quizTop"><h2>换一组条件，你还会判吗？</h2><div class="quizStatus"><span id="score" aria-live="polite">已答 0 / 3</span><button id="again" hidden>重做</button></div></div>
-  <div class="question" data-answer="1">
-   <h3>1. 保持砝码和弹簧不变，两根旁绳各比剪断前跨过的距离长 9 cm。剪断红绳并静止后，砝码的位置如何变化？</h3>
-   <div class="answers"><button><span>A</span>上升 3 cm</button><button><span>B</span>下降 3 cm</button><button><span>C</span>下降 9 cm</button></div>
-   <p class="feedback" aria-live="polite" hidden><strong></strong>每根弹簧缩短 6 cm，旁绳的余量是 9 cm。新路径比旧路径长 3 cm，砝码下降。</p>
-  </div>
+  <div class="quizTop"><h2>什么信息值得留下？</h2><div class="quizStatus"><span id="score" aria-live="polite">已答 0 / 3</span><button id="again" hidden>重做</button></div></div>
   <div class="question" data-answer="2">
-   <h3>2. 换成重力 4 N 的砝码，弹簧和 4 cm 红绳不变。把旁绳重新调到每条松弛 4 cm。剪断并静止后会怎样？</h3>
-   <div class="answers"><button><span>A</span>上升 2 cm</button><button><span>B</span>下降 2 cm</button><button><span>C</span>高度不变</button></div>
-   <p class="feedback" aria-live="polite" hidden><strong></strong>每根弹簧原来受力 4 N，后来受力 2 N，伸长量从 8 cm 减到 4 cm。缩短的 4 cm 和余量刚好抵消。</p>
+   <h3>1. 一位同学把“周五 16:20”复述成“周五下午”。哪种描述最准确？</h3>
+   <div class="answers"><button><span>A</span>信息完全准确，没有损失</button><button><span>B</span>属于编造，与原文冲突</button><button><span>C</span>保留了大致时间，丢失了精确时刻</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>“周五下午”与原时刻相容，却不能用来确认 16:20，属于从精确内容到概括内容的损失。</p>
   </div>
   <div class="question" data-answer="0">
-   <h3>3. 仍有每小时 6,000 辆车，捷径开放，所有车都经 A 到 B。其他司机都不改道，只有你从 A 改走直达终点的大路。你全程要花多久？</h3>
-   <div class="answers"><button><span>A</span>50 分钟</button><button><span>B</span>44 分钟</button><button><span>C</span>48 分钟</button></div>
-   <p class="feedback" aria-live="polite" hidden><strong></strong>你仍经过满载的第一条窄路，再走大路，共 22 + 28 = 50 分钟。44 分钟需要大家一起分流才会出现。</p>
+   <h3>2. 把同一份活动消息交给一位要安排实验室的人和一位准备讲故事的人。即使两人记忆容量相同，为什么保留的信息可能不同？</h3>
+   <div class="answers"><button><span>A</span>任务让他们重视不同信息，什么算“失真”也随目标改变</button><button><span>B</span>故事听众一定比执行者记忆差</button><button><span>C</span>率失真理论规定所有人保留相同细节</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>压缩取舍取决于目标。执行任务可能优先时间与条件，叙事可能优先情节与意外。</p>
   </div>
-  <p id="advice" data-pass="三题全对。可以挑战路网下方的统一调度算例，比较个人用时和平均用时。" data-retry="先重画两条承重路径，再区分一个人改道和所有人重新选路，然后重做一次。"></p>
+  <div class="question" data-answer="1">
+   <h3>3. 关于那项涉及 2,389 人的电话游戏研究，哪句话没有超出证据范围？</h3>
+   <div class="answers"><button><span>A</span>任何谣言传播很多次后都会保留情绪、丢掉事实</button><button><span>B</span>在该研究的故事与条件里，惊讶程度可以比具体事实保留得更稳</button><button><span>C</span>只要一个消息让人惊讶，里面的事实就必然不可靠</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>研究支持的是特定材料和任务下的观察结果，不足以推论所有消息或所有谣言。</p>
+  </div>
+  <p id="advice" data-pass="三题全对。再回到原始消息，想想怎样为真实课堂活动设置“必须逐项核对”的细节。" data-retry="先区分准确、概括、遗漏，再按听众任务判断损失的影响，重做一次。"></p>
   <p class="private">答题记录仅保存在当前浏览器。</p>
  </div>
 </section>
 </article></main>
-<footer class="wrap"><span>认知漫游　/　No. 001</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
+<footer class="wrap"><span>认知漫游　/　No. 002</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
 <dialog id="archive" aria-labelledby="archiveTitle">
  <div class="dialogTop"><strong id="archiveTitle">按日期阅读</strong><button id="closeDialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
  <div class="month"><button aria-label="上一个有文章的月份" id="prev">←</button><b id="month"></b><button aria-label="下一个有文章的月份" id="next">→</button></div>
  <div id="grid"></div><div id="entries"></div>
 </dialog>
 <div role="status" id="notice" hidden></div>
-<script type="application/json" id="catalog">[{"date":"2026-12-23","no":"001","title":"剪断绳子，重物会往哪走？","desc":"先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。","subjects":"物理学 × 博弈论","topics":["布雷斯悖论","弹簧串并联","交通网络的用户均衡","局部激励与系统表现"]}]</script>
+<script type="application/json" id="catalog">[{"date":"2026-12-23","no":"001","title":"剪断绳子，重物会往哪走？","desc":"先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。","subjects":"物理学 × 博弈论","topics":["布雷斯悖论","弹簧串并联","交通网络的用户均衡","局部激励与系统表现"]},{"date":"2026-12-26","no":"002","title":"一条消息，接力五次还剩多少真？","desc":"在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。","subjects":"认知心理学 × 信息论 × 教育传播","topics":["记忆重构","选择性信息压缩","率失真权衡","事实与情绪的传播"]}]</script>
 <script src="./site.js"></script>
 <script>(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-let cut=false, guess='', progress=0, raf=0, currentSlack=2, initialSlack=2;
-const scale=6.5, top=46, center=288, baseY=top+48*scale;
-const line=(d,stroke,width,rest='')=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" '+rest+'/>';
-const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
-const label=(x,y,val,cl='note',anchor='middle')=>'<text text-anchor="'+anchor+'" class="'+cl+'" x="'+x+'" y="'+y+'">'+val+'</text>';
-const ring=(x,y)=>'<use href="#eye" x="'+x+'" y="'+y+'"/>';
-const pointer=(x,y,a,b,t,color='#627676',align='start')=>line('M'+x+' '+y+' H'+((x+a)/2)+' L'+a+' '+b,color,1.15)+dot(a,b,2.6,color)+label(x,y-8,t,'note',align);
-function spring(x,a,b){
- const r=26,h=b-a, pitch=(h-31)/9, front=[],back=[];
- for(let n=0;n<9;n++){
-  let z=15+n*pitch;
-  if(n<8)back.push('M '+r+' '+(z+pitch)+' C '+(r+2)+' '+(z+pitch*1.23)+' '+(-r-1)+' '+(z+pitch*.77)+' '+(-r)+' '+(z+pitch));
-  front.push('M '+(-r)+' '+z+' C '+(-r-2)+' '+(z+pitch*.48)+' '+(r+2)+' '+(z+pitch*.52)+' '+r+' '+(z+pitch));
- }
- const backLine=back.join(' '), faceLine=front.join(' ');
- let out='<g transform="translate('+x+' '+a+')">';
- out+=line('M0 4V8 Q0 11 -12 11 Q-26 11 -26 15M26 '+(h-16)+'Q26 '+(h-12)+' 12 '+(h-12)+'Q0 '+(h-12)+' 0 '+(h-7)+'V'+(h-4),'#253b46',4);
- out+=line(backLine,'#1a2b35',6.7)+line(backLine,'#647988',4.6);
- out+=line(faceLine,'#102733',7.7)+line(faceLine,'url(#coil)',5.5);
- out+=line(faceLine,'#ffffff',.9,'opacity=".62" transform="translate(0 -1.2)"');
- return out+'</g>';
+const facts=[
+ {name:'时间',exact:'周五 16:20',general:'周五下午',action:5,story:1,drop:1},
+ {name:'地点',exact:'3 号实验室',general:'实验室',action:5,story:1,drop:2},
+ {name:'带领者',exact:'林老师',general:'一位老师',action:2,story:1,drop:3},
+ {name:'人数',exact:'4 名学生',general:'几名学生',action:1,story:1,drop:2},
+ {name:'准备条件',exact:'关上窗户',general:'先准备场地',action:5,story:0,drop:1},
+ {name:'演示主题',exact:'塑料棒吸引气球',general:'静电小演示',action:4,story:3,drop:4},
+ {name:'意外过程',exact:'先下落，后转向塑料棒',general:'气球被吸向塑料棒',action:1,story:5,drop:1},
+ {name:'白板提醒',exact:'先记录现象，再猜原因',general:'先观察，再解释',action:3,story:4,drop:3}
+];
+const capacity=$('#capacity'),round=$('#round'),list=$('#itemList');
+function scoreFor(state,key){
+ const max=facts.reduce((a,f)=>a+f[key],0);
+ const value=facts.reduce((sum,f,i)=>sum+f[key]*(state[i]==='exact'?1:state[i]==='general'?.5:0),0);
+ return Math.round(value/max*100);
 }
-function rope(d){
- return line(d,'#776750',3.8)+line(d,'#ded3b8',1.65,'stroke-dasharray="2.4 3.5"');
+function render(){
+ const n=Number(capacity.value),r=Number(round.value),goal=document.querySelector('input[name=lens]:checked').value;
+ const otherKey=goal==='action'?'story':'action';
+ $('#capacityOut').textContent=n+' 项';$('#roundOut').textContent='第 '+r+' 位';
+ capacity.style.setProperty('--pct',(n-2)/6*100+'%');round.style.setProperty('--pct',(r-1)/4*100+'%');
+ const priority=[...facts.keys()].sort((a,b)=>facts[b][goal]-facts[a][goal]||a-b);
+ const held=new Set(priority.slice(0,n));
+ const states=facts.map((f,i)=>held.has(i)?'exact':r<=f.drop?'general':'lost');
+ const pct=scoreFor(states,goal),other=scoreFor(states,otherKey);
+ $('#primaryScore').textContent=pct+'%';$('#otherScore').textContent=other+'%';
+ $('#primaryMeter').style.width=pct+'%';$('#otherMeter').style.width=other+'%';
+ const listener=goal==='action'?'照着办的听众':'讲给朋友的听众';
+ $('.route .person.active')?.classList.remove('active');
+ document.querySelector('.person[data-person="'+r+'"]').classList.add('active');
+ const pieces=states.map((state,i)=>state==='exact'?facts[i].exact:state==='general'?facts[i].general:'').filter(Boolean);
+ $('#retelling').innerHTML='<p class="retellingText">第 '+r+' 位听众可能会说：<em>'+pieces.join('；')+'。</em></p><p class="roundSummary">按“'+listener+'”的目标准确保留 '+states.filter(x=>x==='exact').length+' 项，概括 '+states.filter(x=>x==='general').length+' 项，遗漏 '+states.filter(x=>x==='lost').length+' 项。变化次序是本模型的设定。</p>';
+ list.innerHTML=facts.map((f,i)=>'<div class="fact" data-state="'+states[i]+'"><span class="factName">'+f.name+' · '+(states[i]==='exact'?'准确':states[i]==='general'?'概括':'遗漏')+'</span><span class="factValue">'+(states[i]==='exact'?f.exact:states[i]==='general'?f.general:'未保留')+'</span></div>').join('');
 }
-function scaleArt(){
- let html=label(542,top+54*scale+24,'cm','units');
- for(let n=0;n<=54;n++){
-  const y=top+n*scale,major=n%8===0,w=major?16:n%4===0?11:6;
-  html+=line('M524 '+y+'h'+w,major?'#52655e':'#a7b1a9',major?1.5:1);
-  if(major)html+=label(552,y+5,n,'units','start');
- }
- $('#ruler').innerHTML=html;
-}
-function paint(p){
- const s=currentSlack, left=center-77*p,right=center+77*p;
- const end=baseY+(s-6)*scale*p, midA=top+(22-6*p)*scale,midB=end-(22-6*p)*scale;
- let html='',bulge=(81+6*s)*(1-p);
- html+=line('M'+(center+54)+' '+baseY+'H524','#97a49e',1.3,'stroke-dasharray="5 5"');
- if(p>0.7){
-  if(s!==6)html+=label(454,baseY+(s>6?-9:23),'原位置','units');
-  if(s!==6){
-   let x=396;
-   html+=line('M'+x+' '+baseY+'V'+end+'m-5 '+(s<6?6:-6)+'L'+x+' '+end+'l5 '+(s<6?6:-6),'#d8421e',2.4);
-  }
- }
- html+=line('M'+(center+5)+' '+end+'H540','#d34b25',1.65,'stroke-dasharray="4 5" opacity=".88"')+dot(524,end,3.5,'#d8421e');
- if(p>0.01)html+=line('M'+left+' '+end+'H'+right,'#263942',4);
- let tail='M'+left+' '+midA+' C '+(left-bulge*1.29)+' '+(midA+22)+' '+(left-bulge)+' '+(end-25)+' '+left+' '+end;
- let head='M'+right+' '+top+' C '+(right+bulge*1.25)+' '+(top+22)+' '+(right+bulge)+' '+(midB-25)+' '+right+' '+midB;
- html+=rope(head)+rope(tail);
- if(p<.025){
-  html+='<g class="cutline">'+line('M'+center+' '+midA+'V'+midB,'#c43111',6)+line('M'+(center-1)+' '+midA+'V'+midB,'#ff7b45',2)+line('M'+(center-9)+' 202h87','#d8421e',1.15,'stroke-dasharray="3 4"')+
-  '<g transform="translate(389 190) scale(-1 1)" fill="none" stroke="#d8421e" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><use href="#i-cut" width="24" height="24"/></g>'+label(399,208,'红绳','note red','start')+'<rect x="271" y="184" width="174" height="36" fill="transparent"/></g>';
- }else if(p<.47){
-  html+=line('M'+left+' '+midA+'q0 6 8 8M'+right+' '+midB+'q0 -6 -8 -8','#d8421e',4,'opacity="'+(1-p/.47)+'"');
- }
- html+=spring(left,top,midA)+spring(right,midB,end);
- html+=ring(left,top)+ring(left,midA)+ring(right,midB)+ring(right,end);
- if(p>.06)html+=ring(right,top)+ring(left,end);
- html+='<use href="#weight" x="'+center+'" y="'+end+'"/>';
- if(p<.035){
-  html+=pointer(79,127,center-38,108,'弹簧 A');
-  html+=pointer(497,126,center+bulge*.848,128,'松弛的旁绳','#627676','end');
-  html+=pointer(72,288,center-bulge*.86,288,'松弛的旁绳');
-  html+=pointer(465,298,center+37,283,'弹簧 B','#627676','end');
-  html+=label(457,baseY-10,'48 cm','units red');
- }else if(p>.96){
-  html+=pointer(73,122,left-36,99,'弹簧 A');
-  html+=pointer(488,midB+20,right+36,midB+32,'弹簧 B','#627676','end');
-  html+=label(109,148,'3 N','units')+label(454,midB+44,'3 N','units');
-  html+=label(430,114,'旁绳','note')+label(144,259,'旁绳','note');
-  html+=label(467,end+(s>6?24:-10),(42+s)+' cm','units red');
- }
- $('#drawing').innerHTML=html;
-}
-function animateTo(to){
- cancelAnimationFrame(raf);
- const start=performance.now(),p=progress;
- function tick(now){
-  let t=Math.max(0,Math.min(1,(now-start)/690));
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)t=1;
-  progress=p+(to-p)*(t*t*(3-2*t));paint(progress);
-  if(t<1)raf=requestAnimationFrame(tick);
- }
- raf=requestAnimationFrame(tick);
-}
-function readout(){
- $('#state').textContent=cut?'剪断后':'剪断前';
- $('#device').setAttribute('aria-label',cut?'两条承重路径并联，每根弹簧承担 3 牛，最终位置为距支点 '+(42+currentSlack)+' 厘米。':'两弹簧经红绳串联，每根承担 6 牛。两侧的旁绳各松弛 '+currentSlack+' 厘米。');
- const c=$('#cut');
- c.querySelector('use').setAttribute('href',cut?'#i-reset':'#i-cut');
- c.querySelector('span').textContent=cut?'恢复装置':'剪断红绳';
- $('#prediction').hidden=cut;
- const r=$('#result');r.hidden=!cut;
- const d=6-currentSlack, answer=d===0?'same':d>0?'up':'down';
- const msg=d===0?'高度不变':(d>0?'上升 ':'下降 ')+Math.abs(d)+' cm';
- const verdict=guess&&initialSlack===currentSlack?(guess===answer?'预测正确':'和预测不同'):'';
- r.innerHTML='<strong>'+msg+'</strong>'+verdict+'<small>弹簧缩短 6 cm，旁绳补上 '+currentSlack+' cm 余量。</small>';
- $('#slack').style.setProperty('--pct',(currentSlack-1)*100/9+'%');
- $('#slackValue').value=currentSlack+' cm';
-}
-function choose(g){
- guess=g;
- for(const b of all('[data-guess]'))b.setAttribute('aria-pressed',b.dataset.guess===g?'true':'false');
-}
-for(const b of all('[data-guess]'))b.onclick=()=>choose(b.dataset.guess);
-$('#cut').onclick=()=>{
- cut=!cut;
- if(cut)initialSlack=currentSlack;
- else choose('');
- readout();animateTo(cut?1:0);
-};
-$('#device').onclick=e=>{if(!cut&&e.target.closest('.cutline'))$('#cut').click()};
-$('#reset').onclick=()=>{
- $('#slack').value=2;currentSlack=2;choose('');cut=false;readout();animateTo(0);
-};
-$('#slack').oninput=e=>{
- currentSlack=Number(e.target.value);
- if(!cut)choose('');
- readout();paint(progress);
-};
-scaleArt();readout();paint(0);
-const toggle=$('#roadToggle');
-toggle.onclick=()=>{
- const closed=$('#map').classList.toggle('closed');
- toggle.setAttribute('aria-pressed',String(!closed));
- toggle.textContent=closed?'开放捷径':'关闭捷径';
- $('#routeLabel').textContent=closed?'两路各分一半车流':'全部走捷径';
- $('#routeEq').textContent=closed?'16 + 28':'22 + 4 + 22';
- $('#minutes').textContent=closed?'44 分钟':'48 分钟';
- $('#via').textContent=closed?'已关闭':'↓ 4 分';
- all('[data-slow]').forEach(s=>s.textContent=closed?'窄路 16 分':'窄路 22 分');
- const shortcut='M62 134 280 46V222L498 134';
- $('#car1').setAttribute('d',closed?'M62 134 280 46 498 134':shortcut);
- $('#car2').setAttribute('d',closed?'M62 134 280 222 498 134':shortcut);
-};
+capacity.oninput=render;round.oninput=render;
+all('input[name=lens]').forEach(el=>el.onchange=render);
+$('#resetSim').onclick=()=>{capacity.value=4;round.value=1;document.querySelector('input[name=lens][value=action]').checked=true;render()};
+render();
 })();
 </script>
 </body></html>

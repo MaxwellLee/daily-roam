@@ -1,0 +1,101 @@
+<section class="wrap storyHero" id="experiment">
+ <div class="storyKicker"><span>NO. 002</span><i></i> 认知心理学 <b>×</b> 信息论</div>
+ <div class="storyHead">
+  <div><h1>一条消息，<br>接力五位听众还剩多少真<span>？</span></h1>
+   <p>一则活动通知先交给你，再由你复述给下一位听众。接力到第五人，大家最可能记住的是准确的时间、好懂的大意，还是那个意外的细节？</p>
+  </div>
+  <div class="heroStamp"><span>记忆会重建</span><b>而非播放</b><i>↓</i></div>
+ </div>
+ <div class="sceneIntro"><span class="figure-label">原始消息 / THE SOURCE</span><span>情境为教学设计</span></div>
+ <div class="sourceStory">
+  <p>周五 <strong>16:20</strong>，林老师在 <strong>3 号实验室</strong>带 <strong>4 名学生</strong>做塑料棒吸引气球的演示。气球先落向地面，摩擦过的塑料棒靠近时，它却转向塑料棒。演示前，林老师让大家<strong>关上窗户</strong>。白板上还写着一句提醒：<strong>先记录现象，再猜原因。</strong></p>
+ </div>
+ <div class="experiment">
+  <div class="controls">
+   <div class="controlBlock">
+    <div class="controlTitle"><label for="capacity">每人能准确保留几项？</label><output id="capacityOut" for="capacity">4 项</output></div>
+    <input id="capacity" type="range" min="2" max="8" value="4" step="1" aria-label="设置每位听众保留的具体信息数量">
+    <div class="rangeEnds"><span>2 项，压缩较强</span><span>8 项，细节较多</span></div>
+   </div>
+   <fieldset class="lens">
+    <legend>下一位听众最需要什么？</legend>
+    <label><input type="radio" name="lens" value="action" checked><span><b>照着办</b><small>保时间、地点与注意事项</small></span></label>
+    <label><input type="radio" name="lens" value="story"><span><b>讲给朋友</b><small>保情节、意外与记忆点</small></span></label>
+   </fieldset>
+   <div class="controlBlock roundBlock">
+    <div class="controlTitle"><label for="round">听众接力到第几位？</label><output id="roundOut" for="round">第 1 位</output></div>
+    <input id="round" type="range" min="1" max="5" value="1" step="1" aria-label="切换接力的听众轮次">
+    <div class="rangeEnds"><span>刚听到消息</span><span>接力到第五位</span></div>
+   </div>
+   <button class="resetSim" id="resetSim" type="button">重置演示</button>
+  </div>
+  <div class="relay">
+   <div class="relayTop"><span class="figure-label">记忆接力 / A MODEL</span><span class="fiction">示意模型，不是真人实验数据</span></div>
+   <div class="route" aria-label="消息从来源经过五位听众"><div class="routeLine"></div><div class="person original active">原文</div><div class="person" data-person="1">01</div><div class="person" data-person="2">02</div><div class="person" data-person="3">03</div><div class="person" data-person="4">04</div><div class="person" data-person="5">05</div></div>
+   <div id="retelling" aria-live="polite"></div>
+   <div class="scorePair"><div><span>按这次目的，信息保真度</span><strong id="primaryScore">—</strong><div class="meter"><i id="primaryMeter"></i></div></div><div><span>按另一种目的衡量</span><strong id="otherScore">—</strong><div class="meter alt"><i id="otherMeter"></i></div></div></div>
+   <div class="items" id="itemList" aria-label="原文信息单元在转述中保留多少"></div>
+   <p class="modelNote">每项信息被分成“准确、概括、遗漏”。模型安排不同信息逐轮概括或遗漏，用来显示压缩的累积影响，不代表真实的遗漏顺序。这里的容量、偏好和评分均为教学设定，不能预测真实的人会说什么。</p>
+  </div>
+ </div>
+</section>
+<section class="wrap chap" id="idea">
+ <div class="index"><span>01</span>记忆不是回放</div>
+ <div class="prose">
+  <h2>我们往往记住“发生了什么”，再补回听起来合理的细节</h2>
+  <p>英国心理学家弗雷德里克·巴特利特曾让参与者转述一则陌生故事。多轮复述后，故事常变短，陌生处也更接近讲述者熟悉的解释。美国心理学会的教学材料概述了这段研究，也提醒读者，巴特利特早期研究有方法上的局限，不能把一个经典故事当作所有记忆的铁律。<sup><a href="#ref1">[1]</a></sup></p>
+  <p>更精确的说法是：回忆会用眼前线索和已有知识重新拼接。它因此可能补上听起来合理的内容，也可能把准确细节压成大意。下一次听说“老师说过”“上次测到”，先问一句：这是可核对的原句，还是某个人按自己理解还原的意思？</p>
+ </div>
+</section>
+<section class="wrap chap" id="compression">
+ <div class="index"><span>02</span>换成信息论</div>
+ <div class="prose">
+  <h2>压缩的代价，要看你把什么算作误差</h2>
+  <p>图像压缩里，编码更省空间，通常意味着还原图像会损失一些细节。信息论把数据量和还原误差之间的取舍叫作“率失真权衡”。一个关键问题是，什么算失真，取决于使用目的。<sup><a href="#ref2">[2]</a></sup></p>
+  <p>在上面的教学模型里，活动执行者最怕忘掉时间、地点和关窗条件。讲故事的人则更容易围绕气球先下落、后来被塑料棒吸引来组织记忆。减少容量时，模型依照所选目的留下不同信息。请切换两种听众，再把保留项从 4 调到 2。</p>
+  <p>请注意，图中的优先级和变化速度都是为了演示而设定。Nagy 等人提出过一种把有损压缩和语义记忆联系起来的计算框架，并展示它如何解释一部分记忆实验现象。那是一种可检验的模型解释，不能直接断言大脑真的逐条运行这套滑块规则。<sup><a href="#ref3">[3]</a></sup></p>
+ </div>
+</section>
+<section class="wrap chap" id="surprise">
+ <div class="index"><span>03</span>事实与故事感</div>
+ <div class="prose">
+  <h2>事实细节变了，听众的惊讶还可能留在故事里</h2>
+  <p>一项有 2,389 名参与者的电话游戏研究发现，在其故事材料和任务条件中，复述者较好地保留了情节的惊讶程度，即使引发惊讶的具体事件发生了变化或被省略。<sup><a href="#ref4">[4]</a></sup></p>
+  <p>这提示我们，传播的稳定性不止一种。人物、时间、原因是否准确，是一类问题。听众是否仍觉得“这事真意外”，是另一类问题。故事抓人、讲述顺畅，都不能替某项事实背书。想在教学或工作里核对关键结论，就把来源原文、测量条件和复述者解释分开记。</p>
+  <details><summary>教师可以怎样用这个模型？</summary>
+   <p>同一段操作说明，先让学生照着步骤重现，再让他们向没到场的同学讲清原理。比较两种转述各自遗漏的内容，讨论什么信息对完成实验不可少。随后让学生回到原记录逐项核对。这会把“讲明白”与“记准确”变成两个可以检查的目标。</p>
+  </details>
+ </div>
+</section>
+<section class="wrap chap biblio" id="sources">
+ <div class="index"><span>04</span>参考来源</div>
+ <ol class="sources">
+  <li id="ref1"><a href="https://www.apa.org/ed/precollege/topss/lessons/herting-schema-theory-memory.pdf" target="_blank" rel="noopener noreferrer">American Psychological Association · Schema Theory and Memory Lesson Plan</a><small>Bartlett 故事复述与图式记忆的教学综述，同时说明早期研究的局限。</small></li>
+  <li id="ref2"><a href="https://www.idc-online.com/technical_references/pdfs/electronic_engineering/berger_lossysourcecoding.pdf" target="_blank" rel="noopener noreferrer">Berger &amp; Gibson · Lossy Source Coding</a><small>IEEE Transactions on Information Theory 44(6), 2693–2723（1998）。率失真理论的历史与概念综述。</small></li>
+  <li id="ref3"><a href="https://doi.org/10.1371/journal.pcbi.1008367" target="_blank" rel="noopener noreferrer">Nagy, Török &amp; Orbán · Optimal forgetting: Semantic compression of episodic memories</a><small>PLoS Computational Biology 16(10), e1008367（2020）。理论模型将语义压缩用于解释多类记忆偏差。</small></li>
+  <li id="ref4"><a href="https://doi.org/10.3389/fpsyg.2018.02210" target="_blank" rel="noopener noreferrer">Breithaupt et al. · Fact vs. Affect in the Telephone Game</a><small>Frontiers in Psychology 9:2210（2018）。2,389 名参与者的复述研究。结果限于论文使用的故事和实验条件。</small></li>
+ </ol>
+</section>
+<section id="quiz" class="wrap chap">
+ <div class="index"><span>05</span>理解检验</div>
+ <div>
+  <div class="quizTop"><h2>什么信息值得留下？</h2><div class="quizStatus"><span id="score" aria-live="polite">已答 0 / 3</span><button id="again" hidden>重做</button></div></div>
+  <div class="question" data-answer="2">
+   <h3>1. 一位同学把“周五 16:20”复述成“周五下午”。哪种描述最准确？</h3>
+   <div class="answers"><button><span>A</span>信息完全准确，没有损失</button><button><span>B</span>属于编造，与原文冲突</button><button><span>C</span>保留了大致时间，丢失了精确时刻</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>“周五下午”与原时刻相容，却不能用来确认 16:20，属于从精确内容到概括内容的损失。</p>
+  </div>
+  <div class="question" data-answer="0">
+   <h3>2. 把同一份活动消息交给一位要安排实验室的人和一位准备讲故事的人。即使两人记忆容量相同，为什么保留的信息可能不同？</h3>
+   <div class="answers"><button><span>A</span>任务让他们重视不同信息，什么算“失真”也随目标改变</button><button><span>B</span>故事听众一定比执行者记忆差</button><button><span>C</span>率失真理论规定所有人保留相同细节</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>压缩取舍取决于目标。执行任务可能优先时间与条件，叙事可能优先情节与意外。</p>
+  </div>
+  <div class="question" data-answer="1">
+   <h3>3. 关于那项涉及 2,389 人的电话游戏研究，哪句话没有超出证据范围？</h3>
+   <div class="answers"><button><span>A</span>任何谣言传播很多次后都会保留情绪、丢掉事实</button><button><span>B</span>在该研究的故事与条件里，惊讶程度可以比具体事实保留得更稳</button><button><span>C</span>只要一个消息让人惊讶，里面的事实就必然不可靠</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>研究支持的是特定材料和任务下的观察结果，不足以推论所有消息或所有谣言。</p>
+  </div>
+  <p id="advice" data-pass="三题全对。再回到原始消息，想想怎样为真实课堂活动设置“必须逐项核对”的细节。" data-retry="先区分准确、概括、遗漏，再按听众任务判断损失的影响，重做一次。"></p>
+  <p class="private">答题记录仅保存在当前浏览器。</p>
+ </div>
+</section>

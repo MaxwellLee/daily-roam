@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN" data-date="2026-12-26" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>一条消息，接力五次还剩多少真？ · 认知漫游</title>
+<meta name="description" content="在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。">
+<meta property="og:title" content="一条消息，接力五次还剩多少真？ · 认知漫游">
+<meta property="og:description" content="在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<style>.storyHero{padding:44px 0 64px}
+.storyKicker{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:#586460;letter-spacing:.05em}
+.storyKicker span{font:700 14px var(--mono);color:var(--red);letter-spacing:.08em}
+.storyKicker i{height:1px;width:34px;background:#a6aea5}.storyKicker b{color:#a0a69e}
+.storyHead{display:grid;grid-template-columns:1fr 190px;align-items:end;gap:30px;margin:18px 0 34px}
+.storyHead h1{font:700 clamp(47px,5.7vw,76px)/1.23 var(--serif);letter-spacing:-.025em}
+.storyHead h1 span{color:var(--red)}
+.storyHead p{font-size:18px;line-height:1.9;max-width:770px;color:#4d5855}
+.heroStamp{position:relative;display:flex;flex-direction:column;align-items:flex-start;border-left:1px solid var(--line);padding:4px 0 5px 20px;gap:6px;color:var(--dim);font-size:14px}
+.heroStamp b{font:600 22px var(--serif);color:var(--ink)}.heroStamp i{position:absolute;right:5px;bottom:3px;color:var(--red);font-style:normal;font-size:22px}
+.sceneIntro{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:15px 0 10px}
+.sceneIntro>span:last-child{color:var(--dim);font-size:13px}
+.sourceStory{border:1px solid #d6dacf;background:#f3f4ed;padding:20px 24px;border-radius:7px}
+.sourceStory p{font:500 18px/1.9 var(--serif);max-width:1030px}
+.sourceStory strong{color:var(--green);font-weight:700;text-decoration:underline;text-decoration-color:#c3d2c5;text-underline-offset:4px}
+.experiment{display:grid;grid-template-columns:minmax(240px,.75fr) minmax(0,1.55fr);gap:18px;margin-top:18px}
+.controls,.relay{border:1px solid var(--line);border-radius:8px;background:#f7f7f1;padding:20px}
+.controls{align-self:start}
+.controlBlock{padding-bottom:21px;border-bottom:1px solid var(--line)}
+.controlTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:650;font-size:15px}
+.controlTitle output{font:600 15px var(--mono);color:var(--red);white-space:nowrap}
+.controlBlock input[type=range]{appearance:none;width:100%;height:24px;margin:12px 0 2px;background:transparent;cursor:pointer}
+.controlBlock input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(to right,var(--red) var(--pct,35%),#cbd2c9 var(--pct,35%))}
+.controlBlock input[type=range]::-webkit-slider-thumb{appearance:none;margin-top:-7px;width:18px;height:18px;border:3px solid white;border-radius:50%;background:var(--orange);box-shadow:0 1px 5px #0003}
+.controlBlock input[type=range]::-moz-range-track{height:4px;background:#cbd2c9}
+.controlBlock input[type=range]::-moz-range-progress{height:4px;background:var(--red)}
+.controlBlock input[type=range]::-moz-range-thumb{width:14px;height:14px;border:3px solid white;border-radius:50%;background:var(--orange)}
+.rangeEnds{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;gap:8px}
+.lens{margin:17px 0 16px;border:0;padding:0;min-width:0}.lens legend{font-size:15px;font-weight:650;margin-bottom:10px}
+.lens label{display:flex;gap:10px;align-items:flex-start;border:1px solid #c9cec4;background:#fbfaf6;border-radius:6px;padding:10px;margin-top:8px;cursor:pointer}
+.lens input{accent-color:var(--green);margin:3px 0 0}
+.lens label:has(input:checked){border-color:var(--green);background:#e9f0e9}
+.lens span{display:flex;flex-direction:column;gap:2px}.lens b{font-size:14px}.lens small{color:var(--dim);font-size:12px;line-height:1.5}
+.roundBlock{border-top:1px solid var(--line);border-bottom:0;padding:16px 0 0}
+.resetSim{font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.relay{background-color:#f5f6f0;background-image:linear-gradient(90deg,#465c6409 1px,transparent 1px),linear-gradient(0deg,#465c6409 1px,transparent 1px);background-size:20px 20px}
+.relayTop{display:flex;justify-content:space-between;align-items:center;gap:12px}.fiction{font-size:12px;color:var(--dim)}
+.route{position:relative;display:flex;justify-content:space-between;align-items:center;margin:24px 3px 25px}
+.routeLine{position:absolute;z-index:0;left:3%;right:3%;height:2px;background:#bac6ba}
+.person{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;background:#f5f6f0;border:1px solid #b5beb6;border-radius:50%;font:600 11px var(--mono);color:#64726d}
+.person.active{background:#20586a;border-color:#20586a;color:white}.person.original{width:42px;height:42px;border-color:#da8866;color:#b73b1b;background:#f8e8df;font-family:inherit;font-size:11px}
+#retelling{min-height:102px;padding:17px 18px;border:1px solid #d3d8cf;border-radius:6px;background:#fbfaf6}
+.retellingText{font:500 16px/1.85 var(--serif);margin:0}
+.retellingText em{font-style:normal;color:var(--green);font-weight:700}
+.roundSummary{font-size:12px;color:var(--dim);margin-top:8px}
+.scorePair{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:18px 0 15px}
+.scorePair>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 9px}
+.scorePair span{font-size:12px;color:var(--dim);line-height:1.4}
+.scorePair strong{font:600 14px var(--mono);color:var(--green)}
+.meter{grid-column:1/3;height:5px;border-radius:4px;background:#dfe3dc;overflow:hidden}
+.meter i{display:block;width:0;height:100%;background:var(--green);transition:width .3s}
+.meter.alt i{background:#c9824c}
+.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fact{border:1px solid #d1d6cd;border-radius:5px;padding:8px;background:#fbfaf6;min-width:0;transition:background .2s,border-color .2s}
+.fact .factName{display:block;color:var(--dim);font-size:11px;margin-bottom:3px}
+.fact .factValue{display:block;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.fact[data-state=exact]{background:#e7f0e9;border-color:#9ab7a0}
+.fact[data-state=general]{background:#f6eddc;border-color:#dbc393}
+.fact[data-state=lost]{background:#f0f0ea;color:#777f78}
+.fact[data-state=lost] .factValue{text-decoration:line-through;text-decoration-color:#b77662}
+.modelNote{font-size:12px;color:var(--dim);line-height:1.65;margin-top:14px}
+.chap .prose h2{margin-bottom:3px}
+@media(max-width:900px){.storyHead{grid-template-columns:1fr 140px}.experiment{grid-template-columns:1fr 1.4fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.storyHero{padding:28px 0 42px}.storyHead{display:block;margin:14px 0 22px}.storyHead h1{font-size:clamp(39px,9vw,58px)}.storyHead p{font-size:16px;line-height:1.8}.heroStamp{display:none}.experiment{display:flex;flex-direction:column}.controls{order:2}.relay{order:1}.sourceStory{padding:15px}.sourceStory p{font-size:16px}.scorePair{gap:12px}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.fact,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17.5h1m3 0h1"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.5c5 0 7 12 12 12H21m-3-3 3 3-3 3M3 18h2.5c2.3 0 3.5-2 4.5-3.5m4-5C15.2 7.6 16 6 18 6h3m-3-3 3 3-3 3"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 2.3 8M3.5 4v6h6"/></symbol>
+ <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="5.6" cy="5.5" r="3.2"/><circle cx="5.6" cy="18.5" r="3.2"/><path d="M8 8l13 12M8 16 21 4"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header class="top wrap">
+ <a href="../" class="brand" aria-label="认知漫游，返回最新一期"><img width="39" height="39" src="../mark.svg" alt="">认知漫游</a>
+ <nav aria-label="按日期阅读">
+ <a href="../" class="today">今天</a>
+ <button id="calendar" aria-haspopup="dialog" aria-label="打开日期存档"><svg class="icon"><use href="#i-calendar"/></svg><time datetime="2026-12-26">2026-12-26</time><svg class="icon down"><use href="#i-chevron"/></svg></button>
+ <button id="random" aria-label="随机漫游"><svg class="icon"><use href="#i-shuffle"/></svg><span>随机漫游</span></button>
+ </nav>
+</header>
+<main><article><section class="wrap storyHero" id="experiment">
+ <div class="storyKicker"><span>NO. 002</span><i></i> 认知心理学 <b>×</b> 信息论</div>
+ <div class="storyHead">
+  <div><h1>一条消息，<br>接力五位听众还剩多少真<span>？</span></h1>
+   <p>一则活动通知先交给你，再由你复述给下一位听众。接力到第五人，大家最可能记住的是准确的时间、好懂的大意，还是那个意外的细节？</p>
+  </div>
+  <div class="heroStamp"><span>记忆会重建</span><b>而非播放</b><i>↓</i></div>
+ </div>
+ <div class="sceneIntro"><span class="figure-label">原始消息 / THE SOURCE</span><span>情境为教学设计</span></div>
+ <div class="sourceStory">
+  <p>周五 <strong>16:20</strong>，林老师在 <strong>3 号实验室</strong>带 <strong>4 名学生</strong>做塑料棒吸引气球的演示。气球先落向地面，摩擦过的塑料棒靠近时，它却转向塑料棒。演示前，林老师让大家<strong>关上窗户</strong>。白板上还写着一句提醒：<strong>先记录现象，再猜原因。</strong></p>
+ </div>
+ <div class="experiment">
+  <div class="controls">
+   <div class="controlBlock">
+    <div class="controlTitle"><label for="capacity">每人能准确保留几项？</label><output id="capacityOut" for="capacity">4 项</output></div>
+    <input id="capacity" type="range" min="2" max="8" value="4" step="1" aria-label="设置每位听众保留的具体信息数量">
+    <div class="rangeEnds"><span>2 项，压缩较强</span><span>8 项，细节较多</span></div>
+   </div>
+   <fieldset class="lens">
+    <legend>下一位听众最需要什么？</legend>
+    <label><input type="radio" name="lens" value="action" checked><span><b>照着办</b><small>保时间、地点与注意事项</small></span></label>
+    <label><input type="radio" name="lens" value="story"><span><b>讲给朋友</b><small>保情节、意外与记忆点</small></span></label>
+   </fieldset>
+   <div class="controlBlock roundBlock">
+    <div class="controlTitle"><label for="round">听众接力到第几位？</label><output id="roundOut" for="round">第 1 位</output></div>
+    <input id="round" type="range" min="1" max="5" value="1" step="1" aria-label="切换接力的听众轮次">
+    <div class="rangeEnds"><span>刚听到消息</span><span>接力到第五位</span></div>
+   </div>
+   <button class="resetSim" id="resetSim" type="button">重置演示</button>
+  </div>
+  <div class="relay">
+   <div class="relayTop"><span class="figure-label">记忆接力 / A MODEL</span><span class="fiction">示意模型，不是真人实验数据</span></div>
+   <div class="route" aria-label="消息从来源经过五位听众"><div class="routeLine"></div><div class="person original active">原文</div><div class="person" data-person="1">01</div><div class="person" data-person="2">02</div><div class="person" data-person="3">03</div><div class="person" data-person="4">04</div><div class="person" data-person="5">05</div></div>
+   <div id="retelling" aria-live="polite"></div>
+   <div class="scorePair"><div><span>按这次目的，信息保真度</span><strong id="primaryScore">—</strong><div class="meter"><i id="primaryMeter"></i></div></div><div><span>按另一种目的衡量</span><strong id="otherScore">—</strong><div class="meter alt"><i id="otherMeter"></i></div></div></div>
+   <div class="items" id="itemList" aria-label="原文信息单元在转述中保留多少"></div>
+   <p class="modelNote">每项信息被分成“准确、概括、遗漏”。模型安排不同信息逐轮概括或遗漏，用来显示压缩的累积影响，不代表真实的遗漏顺序。这里的容量、偏好和评分均为教学设定，不能预测真实的人会说什么。</p>
+  </div>
+ </div>
+</section>
+<section class="wrap chap" id="idea">
+ <div class="index"><span>01</span>记忆不是回放</div>
+ <div class="prose">
+  <h2>我们往往记住“发生了什么”，再补回听起来合理的细节</h2>
+  <p>英国心理学家弗雷德里克·巴特利特曾让参与者转述一则陌生故事。多轮复述后，故事常变短，陌生处也更接近讲述者熟悉的解释。美国心理学会的教学材料概述了这段研究，也提醒读者，巴特利特早期研究有方法上的局限，不能把一个经典故事当作所有记忆的铁律。<sup><a href="#ref1">[1]</a></sup></p>
+  <p>更精确的说法是：回忆会用眼前线索和已有知识重新拼接。它因此可能补上听起来合理的内容，也可能把准确细节压成大意。下一次听说“老师说过”“上次测到”，先问一句：这是可核对的原句，还是某个人按自己理解还原的意思？</p>
+ </div>
+</section>
+<section class="wrap chap" id="compression">
+ <div class="index"><span>02</span>换成信息论</div>
+ <div class="prose">
+  <h2>压缩的代价，要看你把什么算作误差</h2>
+  <p>图像压缩里，编码更省空间，通常意味着还原图像会损失一些细节。信息论把数据量和还原误差之间的取舍叫作“率失真权衡”。一个关键问题是，什么算失真，取决于使用目的。<sup><a href="#ref2">[2]</a></sup></p>
+  <p>在上面的教学模型里，活动执行者最怕忘掉时间、地点和关窗条件。讲故事的人则更容易围绕气球先下落、后来被塑料棒吸引来组织记忆。减少容量时，模型依照所选目的留下不同信息。请切换两种听众，再把保留项从 4 调到 2。</p>
+  <p>请注意，图中的优先级和变化速度都是为了演示而设定。Nagy 等人提出过一种把有损压缩和语义记忆联系起来的计算框架，并展示它如何解释一部分记忆实验现象。那是一种可检验的模型解释，不能直接断言大脑真的逐条运行这套滑块规则。<sup><a href="#ref3">[3]</a></sup></p>
+ </div>
+</section>
+<section class="wrap chap" id="surprise">
+ <div class="index"><span>03</span>事实与故事感</div>
+ <div class="prose">
+  <h2>事实细节变了，听众的惊讶还可能留在故事里</h2>
+  <p>一项有 2,389 名参与者的电话游戏研究发现，在其故事材料和任务条件中，复述者较好地保留了情节的惊讶程度，即使引发惊讶的具体事件发生了变化或被省略。<sup><a href="#ref4">[4]</a></sup></p>
+  <p>这提示我们，传播的稳定性不止一种。人物、时间、原因是否准确，是一类问题。听众是否仍觉得“这事真意外”，是另一类问题。故事抓人、讲述顺畅，都不能替某项事实背书。想在教学或工作里核对关键结论，就把来源原文、测量条件和复述者解释分开记。</p>
+  <details><summary>教师可以怎样用这个模型？</summary>
+   <p>同一段操作说明，先让学生照着步骤重现，再让他们向没到场的同学讲清原理。比较两种转述各自遗漏的内容，讨论什么信息对完成实验不可少。随后让学生回到原记录逐项核对。这会把“讲明白”与“记准确”变成两个可以检查的目标。</p>
+  </details>
+ </div>
+</section>
+<section class="wrap chap biblio" id="sources">
+ <div class="index"><span>04</span>参考来源</div>
+ <ol class="sources">
+  <li id="ref1"><a href="https://www.apa.org/ed/precollege/topss/lessons/herting-schema-theory-memory.pdf" target="_blank" rel="noopener noreferrer">American Psychological Association · Schema Theory and Memory Lesson Plan</a><small>Bartlett 故事复述与图式记忆的教学综述，同时说明早期研究的局限。</small></li>
+  <li id="ref2"><a href="https://www.idc-online.com/technical_references/pdfs/electronic_engineering/berger_lossysourcecoding.pdf" target="_blank" rel="noopener noreferrer">Berger &amp; Gibson · Lossy Source Coding</a><small>IEEE Transactions on Information Theory 44(6), 2693–2723（1998）。率失真理论的历史与概念综述。</small></li>
+  <li id="ref3"><a href="https://doi.org/10.1371/journal.pcbi.1008367" target="_blank" rel="noopener noreferrer">Nagy, Török &amp; Orbán · Optimal forgetting: Semantic compression of episodic memories</a><small>PLoS Computational Biology 16(10), e1008367（2020）。理论模型将语义压缩用于解释多类记忆偏差。</small></li>
+  <li id="ref4"><a href="https://doi.org/10.3389/fpsyg.2018.02210" target="_blank" rel="noopener noreferrer">Breithaupt et al. · Fact vs. Affect in the Telephone Game</a><small>Frontiers in Psychology 9:2210（2018）。2,389 名参与者的复述研究。结果限于论文使用的故事和实验条件。</small></li>
+ </ol>
+</section>
+<section id="quiz" class="wrap chap">
+ <div class="index"><span>05</span>理解检验</div>
+ <div>
+  <div class="quizTop"><h2>什么信息值得留下？</h2><div class="quizStatus"><span id="score" aria-live="polite">已答 0 / 3</span><button id="again" hidden>重做</button></div></div>
+  <div class="question" data-answer="2">
+   <h3>1. 一位同学把“周五 16:20”复述成“周五下午”。哪种描述最准确？</h3>
+   <div class="answers"><button><span>A</span>信息完全准确，没有损失</button><button><span>B</span>属于编造，与原文冲突</button><button><span>C</span>保留了大致时间，丢失了精确时刻</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>“周五下午”与原时刻相容，却不能用来确认 16:20，属于从精确内容到概括内容的损失。</p>
+  </div>
+  <div class="question" data-answer="0">
+   <h3>2. 把同一份活动消息交给一位要安排实验室的人和一位准备讲故事的人。即使两人记忆容量相同，为什么保留的信息可能不同？</h3>
+   <div class="answers"><button><span>A</span>任务让他们重视不同信息，什么算“失真”也随目标改变</button><button><span>B</span>故事听众一定比执行者记忆差</button><button><span>C</span>率失真理论规定所有人保留相同细节</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>压缩取舍取决于目标。执行任务可能优先时间与条件，叙事可能优先情节与意外。</p>
+  </div>
+  <div class="question" data-answer="1">
+   <h3>3. 关于那项涉及 2,389 人的电话游戏研究，哪句话没有超出证据范围？</h3>
+   <div class="answers"><button><span>A</span>任何谣言传播很多次后都会保留情绪、丢掉事实</button><button><span>B</span>在该研究的故事与条件里，惊讶程度可以比具体事实保留得更稳</button><button><span>C</span>只要一个消息让人惊讶，里面的事实就必然不可靠</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>研究支持的是特定材料和任务下的观察结果，不足以推论所有消息或所有谣言。</p>
+  </div>
+  <p id="advice" data-pass="三题全对。再回到原始消息，想想怎样为真实课堂活动设置“必须逐项核对”的细节。" data-retry="先区分准确、概括、遗漏，再按听众任务判断损失的影响，重做一次。"></p>
+  <p class="private">答题记录仅保存在当前浏览器。</p>
+ </div>
+</section>
+</article></main>
+<footer class="wrap"><span>认知漫游　/　No. 002</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
+<dialog id="archive" aria-labelledby="archiveTitle">
+ <div class="dialogTop"><strong id="archiveTitle">按日期阅读</strong><button id="closeDialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <div class="month"><button aria-label="上一个有文章的月份" id="prev">←</button><b id="month"></b><button aria-label="下一个有文章的月份" id="next">→</button></div>
+ <div id="grid"></div><div id="entries"></div>
+</dialog>
+<div role="status" id="notice" hidden></div>
+<script type="application/json" id="catalog">[{"date":"2026-12-23","no":"001","title":"剪断绳子，重物会往哪走？","desc":"先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。","subjects":"物理学 × 博弈论","topics":["布雷斯悖论","弹簧串并联","交通网络的用户均衡","局部激励与系统表现"]},{"date":"2026-12-26","no":"002","title":"一条消息，接力五次还剩多少真？","desc":"在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。","subjects":"认知心理学 × 信息论 × 教育传播","topics":["记忆重构","选择性信息压缩","率失真权衡","事实与情绪的传播"]}]</script>
+<script src="../site.js"></script>
+<script>(()=>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const facts=[
+ {name:'时间',exact:'周五 16:20',general:'周五下午',action:5,story:1,drop:1},
+ {name:'地点',exact:'3 号实验室',general:'实验室',action:5,story:1,drop:2},
+ {name:'带领者',exact:'林老师',general:'一位老师',action:2,story:1,drop:3},
+ {name:'人数',exact:'4 名学生',general:'几名学生',action:1,story:1,drop:2},
+ {name:'准备条件',exact:'关上窗户',general:'先准备场地',action:5,story:0,drop:1},
+ {name:'演示主题',exact:'塑料棒吸引气球',general:'静电小演示',action:4,story:3,drop:4},
+ {name:'意外过程',exact:'先下落，后转向塑料棒',general:'气球被吸向塑料棒',action:1,story:5,drop:1},
+ {name:'白板提醒',exact:'先记录现象，再猜原因',general:'先观察，再解释',action:3,story:4,drop:3}
+];
+const capacity=$('#capacity'),round=$('#round'),list=$('#itemList');
+function scoreFor(state,key){
+ const max=facts.reduce((a,f)=>a+f[key],0);
+ const value=facts.reduce((sum,f,i)=>sum+f[key]*(state[i]==='exact'?1:state[i]==='general'?.5:0),0);
+ return Math.round(value/max*100);
+}
+function render(){
+ const n=Number(capacity.value),r=Number(round.value),goal=document.querySelector('input[name=lens]:checked').value;
+ const otherKey=goal==='action'?'story':'action';
+ $('#capacityOut').textContent=n+' 项';$('#roundOut').textContent='第 '+r+' 位';
+ capacity.style.setProperty('--pct',(n-2)/6*100+'%');round.style.setProperty('--pct',(r-1)/4*100+'%');
+ const priority=[...facts.keys()].sort((a,b)=>facts[b][goal]-facts[a][goal]||a-b);
+ const held=new Set(priority.slice(0,n));
+ const states=facts.map((f,i)=>held.has(i)?'exact':r<=f.drop?'general':'lost');
+ const pct=scoreFor(states,goal),other=scoreFor(states,otherKey);
+ $('#primaryScore').textContent=pct+'%';$('#otherScore').textContent=other+'%';
+ $('#primaryMeter').style.width=pct+'%';$('#otherMeter').style.width=other+'%';
+ const listener=goal==='action'?'照着办的听众':'讲给朋友的听众';
+ $('.route .person.active')?.classList.remove('active');
+ document.querySelector('.person[data-person="'+r+'"]').classList.add('active');
+ const pieces=states.map((state,i)=>state==='exact'?facts[i].exact:state==='general'?facts[i].general:'').filter(Boolean);
+ $('#retelling').innerHTML='<p class="retellingText">第 '+r+' 位听众可能会说：<em>'+pieces.join('；')+'。</em></p><p class="roundSummary">按“'+listener+'”的目标准确保留 '+states.filter(x=>x==='exact').length+' 项，概括 '+states.filter(x=>x==='general').length+' 项，遗漏 '+states.filter(x=>x==='lost').length+' 项。变化次序是本模型的设定。</p>';
+ list.innerHTML=facts.map((f,i)=>'<div class="fact" data-state="'+states[i]+'"><span class="factName">'+f.name+' · '+(states[i]==='exact'?'准确':states[i]==='general'?'概括':'遗漏')+'</span><span class="factValue">'+(states[i]==='exact'?f.exact:states[i]==='general'?f.general:'未保留')+'</span></div>').join('');
+}
+capacity.oninput=render;round.oninput=render;
+all('input[name=lens]').forEach(el=>el.onchange=render);
+$('#resetSim').onclick=()=>{capacity.value=4;round.value=1;document.querySelector('input[name=lens][value=action]').checked=true;render()};
+render();
+})();
+</script>
+</body></html>
