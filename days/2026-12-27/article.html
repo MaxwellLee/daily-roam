@@ -1,0 +1,112 @@
+<section class="wrap bayesHero" id="experiment">
+ <div class="bayesKicker"><span>NO. 003</span><i></i> 概率统计 <b>×</b> 工程质检</div>
+ <div class="bayesHead"><div>
+  <h1>检测器说 99% 准，<br>阳性就有 99% 概率吗<span>？</span></h1>
+  <p>一座工厂抽检产品。系统标记了一件“可能有缺陷”。你猜它真的有缺陷的机会，接近 99%，还是远没有那么高？</p>
+ </div><div class="tagline"><span>先数清</span><b>总共有几件</b><i>↓</i></div></div>
+ <div class="scenario"><span class="figure-label">假想质检 / AN EXAMPLE</span><p>现在有 <strong>100,000 件产品</strong>。检测器能发现 <strong>99% 的缺陷品</strong>，也能正确放行 <strong>99% 的合格品</strong>。先固定检测能力，再改变“缺陷本来有多常见”。</p></div>
+ <div class="simulator">
+  <aside class="knobs">
+   <div class="knob">
+    <label for="prevalence">产品中有缺陷的比例</label>
+    <select id="prevalence"><option value="0.1">0.1%</option><option value="0.5">0.5%</option><option value="1" selected>1%</option><option value="2">2%</option><option value="5">5%</option><option value="10">10%</option></select>
+   </div>
+   <div class="knob">
+    <div class="knobTop"><label for="sensitivity">检出缺陷的能力<br><small>灵敏度</small></label><output id="sensOut">99%</output></div>
+    <input id="sensitivity" type="range" min="80" max="100" value="99" step="1" aria-label="灵敏度，即缺陷品中被测为阳性的比例">
+    <div class="sliderCaption"><span>较易漏检</span><span>漏检较少</span></div>
+   </div>
+   <div class="knob">
+    <div class="knobTop"><label for="specificity">正确放行的能力<br><small>特异度</small></label><output id="specOut">99%</output></div>
+    <input id="specificity" type="range" min="90" max="99.9" value="99" step="0.1" aria-label="特异度，即合格品中被测为阴性的比例">
+    <div class="sliderCaption"><span>误报较多</span><span>误报较少</span></div>
+   </div>
+   <button id="resetCalc" type="button">恢复默认参数</button>
+  </aside>
+  <div class="readout">
+   <div class="countHeading"><div><span class="figure-label">把百分比变成件数</span><h2>十万件产品，逐件点名</h2></div><span class="fixedN">总计 100,000 件</span></div>
+   <div class="legend"><span><i class="bad"></i>实际有缺陷</span><span><i class="good"></i>实际合格</span></div>
+   <div class="matrixWrap">
+    <table class="matrix" aria-label="实际质量与检测结果的混淆矩阵">
+     <thead><tr><th>实际状态</th><th>检测阳性<br><small>系统报警</small></th><th>检测阴性<br><small>系统放行</small></th><th>总数</th></tr></thead>
+     <tbody>
+      <tr><th><span class="rowMark bad"></span>有缺陷</th><td class="tpCell"><strong id="tp">990</strong><small>检出</small></td><td><strong id="fn">10</strong><small>漏检</small></td><td id="badTotal">1,000</td></tr>
+      <tr><th><span class="rowMark good"></span>合格</th><td class="fpCell"><strong id="fp">990</strong><small>误报</small></td><td><strong id="tn">98,010</strong><small>正确放行</small></td><td id="goodTotal">99,000</td></tr>
+     </tbody>
+     <tfoot><tr><th>总数</th><td id="positiveTotal">1,980</td><td id="negativeTotal">98,020</td><td>100,000</td></tr></tfoot>
+    </table>
+   </div>
+   <div class="positivePanel">
+    <div class="positiveTitle"><div><span>只看报警的产品</span><strong><b id="positiveN">1,980</b> 件</strong></div><div class="ppvBig"><small>其中真有缺陷</small><strong id="ppv">50%</strong></div></div>
+    <div class="positiveBar" role="img" aria-label="阳性报警中，分辨真缺陷和误报的比例"><div id="trueShare" class="trueShare"></div><div id="falseShare" class="falseShare"></div></div>
+    <div class="barLegend"><span><i class="bad"></i>真阳性 <b id="barTP">990</b></span><span><i class="false"></i>误报 <b id="barFP">990</b></span></div>
+   </div>
+   <div class="twoQuestions"><div><span>缺陷品被找出的比例</span><strong id="sensCheck">99%</strong></div><div><span>所有产品判定正确的比例</span><strong id="accuracy">99%</strong></div></div>
+   <p id="liveExplanation" aria-live="polite">报警的 1,980 件里，有 990 件确实有缺陷：正好一半。</p>
+  </div>
+ </div>
+ <p class="teachingData">以上是按设定比例计算的期望件数，数字经过四舍五入，用于说明概率关系，不是某款真实检测器的实测表现。</p>
+</section>
+<section class="wrap chap" id="counting">
+ <div class="index"><span>01</span>先数人数</div>
+ <div class="prose">
+  <h2>“有缺陷时测出来”与“测出来时有缺陷”是两个问题</h2>
+  <p>在默认参数下，一万件里有一百件缺陷。灵敏度 99%，所以一百件里约九十九件会报警。剩下九千九百件合格产品，特异度 99%，所以其中 1%，也就是九十九件，也会报警。</p>
+  <p>于是系统报出一百九十八件，其中真缺陷九十九件，误报也九十九件。<strong>阳性后真有缺陷的比例是 99 ÷ (99 + 99) = 50%。</strong>“99%”说的是两类产品分别经过检测后的命中比例，不能直接回答“看到阳性后这件到底有多可能是坏的”。</p>
+  <p>这就是基率的作用。灵敏度看的是“已知坏品中，有多少被报出”；特异度看“已知好品中，有多少被放行”；而阳性预测值问“已被报出的产品里，有多少真坏”。检测开始前，坏品有多常见，会改变最后这个比例。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></p>
+  <details><summary>用公式再算一次</summary>
+   <p>令 (p) 为缺陷比例，(s) 为灵敏度，(c) 为特异度。阳性中有缺陷的比例是：</p>
+   <p class="formula">阳性预测值 = (灵敏度 × 缺陷率) ÷ [(灵敏度 × 缺陷率) + (1 − 特异度) × (1 − 缺陷率)]</p>
+   <p>默认值代入后，(0.99 × 0.01 ÷ [0.99 × 0.01 + 0.01 × 0.99] = 0.5)。放进一张二乘二表格，往往比在脑中直接比较百分数更稳。<sup><a href="#ref3">[3]</a></sup></p>
+  </details>
+ </div>
+</section>
+<section class="wrap chap" id="transfer">
+ <div class="index"><span>02</span>为什么容易猜错</div>
+ <div class="prose">
+  <h2>听到“99%”，大脑会把它自动套在你关心的问题上</h2>
+  <p>测试性能通常写成“产品有缺陷时，系统检出的概率”，即灵敏度 (P(+\mid 缺陷))。收到报警后真正想问的却是“系统报阳性时产品有缺陷的概率”，即 (P(缺陷\mid +))。竖线右侧的条件换了，答案不能照搬。<sup><a href="#ref2">[2]</a></sup></p>
+  <p>换一组条件试试：如果缺陷比例从 1% 降到 0.1%，保持灵敏度和特异度都为 99%，一百件缺陷品中约九十九件报警；但九万九千九百件合格品里，大约有九百九十九件误报。阳性预测值会降到约 9%。</p>
+  <p>反过来，保持缺陷率 1%，把特异度从 99% 提到 99.9%，误报约从 990 件降到 99 件，阳性预测值会明显升高。测试是否“好用”因此要结合误报、漏检的代价、检测对象所在人群或产品群体，以及后续确认步骤。FDA 的方法指南也强调同时报告灵敏度和特异度，并描述目标使用人群和参考标准。<sup><a href="#ref1">[1]</a></sup></p>
+ </div>
+</section>
+<section class="wrap chap" id="classroom">
+ <div class="index"><span>03</span>迁移到课堂</div>
+ <div class="prose">
+  <h2>让学生先选分母，再算百分比</h2>
+  <p>学生说“准确率 99%，阳性当然约 99% 真”，先别让他背公式。把条件分成两堆：缺陷品和合格品。每堆分别算检测结果，再把所有阳性放到同一列里。</p>
+  <p>然后对比：灵敏度的分母是<strong>所有真实缺陷品</strong>，阳性预测值的分母是<strong>所有检测阳性品</strong>。只要学生能说清每个百分数到底除以哪一堆，就已经掌握了这类题最容易混淆的核心。</p>
+ </div>
+</section>
+<section class="wrap chap biblio" id="sources">
+ <div class="index"><span>04</span>参考来源</div>
+ <ol class="sources">
+  <li id="ref1"><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda" target="_blank" rel="noopener noreferrer">U.S. FDA · Statistical Guidance on Reporting Results from Studies Evaluating Diagnostic Tests</a><small>官方方法指南。定义灵敏度、特异度、预测值、患病率，并示范二乘二表。</small></li>
+  <li id="ref2"><a href="https://web.stanford.edu/class/archive/stats/stats60/stats60.1266/lectures/13-lecture-conditioning.html" target="_blank" rel="noopener noreferrer">Stanford University · Lecture 13: Conditional Probability</a><small>斯坦福大学 STATS60 课程讲义，演示如何结合基率用贝叶斯定理反推阳性结果的含义。</small></li>
+  <li id="ref3"><a href="https://online.stat.psu.edu/stat507/Lesson11" target="_blank" rel="noopener noreferrer">Penn State · STAT 507, Lesson 11: Diagnostic Tests and Disease Screening Studies</a><small>宾州州立大学流行病学研究方法课程，解释预测值会随检测对象中的基率改变。</small></li>
+  <li id="ref4"><a href="https://reach.cdc.gov/sites/default/files/job-aids-resources/Sensitivity_and_Specificity.pdf" target="_blank" rel="noopener noreferrer">CDC · Diagnostic Sensitivity and Specificity</a><small>美国疾病控制与预防中心的教学材料，配有灵敏度、特异度、误报和漏检图示。</small></li>
+ </ol>
+</section>
+<section id="quiz" class="wrap chap">
+ <div class="index"><span>05</span>理解检验</div>
+ <div>
+  <div class="quizTop"><h2>别忘了检查分母</h2><div class="quizStatus"><span id="score" aria-live="polite">已答 0 / 3</span><button id="again" hidden>重做</button></div></div>
+  <div class="question" data-answer="1">
+   <h3>1. 使用默认参数，十万件中有 1% 缺陷，灵敏度和特异度各 99%。收到一件阳性报警，它真是缺陷品的概率是多少？</h3>
+   <div class="answers"><button><span>A</span>99%</button><button><span>B</span>50%</button><button><span>C</span>1%</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>缺陷报警 990 件，合格误报也 990 件，所以阳性品有一半确实有缺陷。</p>
+  </div>
+  <div class="question" data-answer="0">
+   <h3>2. 缺陷率改为 0.1%，灵敏度、特异度仍都是 99%。阳性中真缺陷大约占几成？</h3>
+   <div class="answers"><button><span>A</span>9%</button><button><span>B</span>50%</button><button><span>C</span>99%</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>约 100 件真实缺陷中检出 99 件；约 99,900 件合格品中误报 999 件，99 ÷ 1,098 ≈ 9%。</p>
+  </div>
+  <div class="question" data-answer="2">
+   <h3>3. 缺陷率仍为 1%，灵敏度 99%。若特异度提高到 99.9%，哪项变化正确？</h3>
+   <div class="answers"><button><span>A</span>真实缺陷数会增加十倍</button><button><span>B</span>漏检数必然变成零</button><button><span>C</span>合格品的误报会从约 990 件降至约 99 件</button></div>
+   <p class="feedback" aria-live="polite" hidden><strong></strong>特异度从 99% 到 99.9%，合格品的误报率由 1% 降到 0.1%，缺陷本身的总数不变。</p>
+  </div>
+  <p id="advice" data-pass="三题全对。下次看到百分比，先问它的分母是谁，再判断它能不能回答当前问题。" data-retry="把人群拆成真实缺陷和真实合格两类，先填表，再看阳性列。"></p>
+  <p class="private">答题记录仅保存在当前浏览器。</p>
+ </div>
+</section>
