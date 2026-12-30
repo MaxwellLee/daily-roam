@@ -1,0 +1,24 @@
+<section class="wrap feature">
+<div class="lead"><div class="issue">N° @number　 /　 运筹学 × 服务设计</div>
+<h1>改一份作业只要五分钟，为什么要等三天？</h1><p>假设一个批改组长期每天收 40 份、交回 40 份。老师给一份作业写反馈只用 5 分钟，学生从提交到拿回却平均要 3 天。打开系统，平均会有多少份作业还没交回？</p>
+<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
+<figure class="plate">
+<svg id="diagram" viewBox="0 0 508 305" role="img" aria-label="系统内平均份数与利特尔法则的关系"></svg>
+<figcaption><strong id="outcome" aria-live="polite"></strong><span id="detailText"></span></figcaption>
+<label for="dial">系统内平均份数<output id="valueNow"></output></label>
+<input id="dial" type="range" min="20" max="200" value="120" step="10">
+<div class="presets"><button data-set="40">40份</button><button data-set="60">60份</button><button data-set="120">120份</button><button data-set="200">200份</button></div></figure>
+</section>
+<section class="wrap chap" id="read"><div class="index"><span>01</span>利特尔法则</div><div class="prose"><h2>给每一份作业画一条时间线</h2>
+<p>想象每份作业从提交到交回都占着一个格子。今天排队、明天批改、后天等统一发回，三天就记下 3 个“份·天”。现在换个方向，按天清点还亮着多少格，再把每天的数相加。你在横着数和竖着数同一块面积。</p>
+<p>在运行稳定、长期平均有意义的系统里，平均在途量 L 等于单位时间的平均流量 λ 乘以平均逗留时间 W。这就是利特尔法则。<sup><a href="#ref1">[1]</a></sup> 按每天 40 份算，平均 120 份留在系统里，就对应 3 天。观察窗口两端会截断部分时间线，短短一天的快照不能直接代替长期平均。</p>
+<p>现在保持每天交回 40 份，把滑块推到 60。平均周转缩到 1.5 天。这个算式没有告诉你靠什么做到。若老师每天集中发一次，已经改完的作业还会停在发回队列。只给批改环节换更快的 AI，能消除这段等待吗？</p>
+</div></section>
+<section class="wrap chap"><div class="index"><span>02</span>在制品</div><div class="prose"><h2>给计时器找对起点</h2><p>把队列藏到系统外面，能让学生更早收到反馈吗？</p>
+<details id="hint"><summary>展开推演</summary><p>如果改成老师点击“开始批改”才入库，报表会变短，学生可能一分钟也没少等。先固定从提交到收到反馈的边界，再分别记排队、处理、待发回三段时间。要是每天收 50 份却只能交回 40 份，积压会持续增加，不能拿稳定的 3 天作预测。</p></details></div></section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources"><li id="ref1"><a href="https://doi.org/10.1287/opre.9.3.383" target="_blank" rel="noopener">John D. C. Little · A Proof for the Queuing Formula（1961）</a><small>核心原理见原文。网页中的场景与参数为教学示例。</small></li></ol></section>
+<section id="quiz" class="wrap chap"><div class="index"><span>03</span>自测</div><div><div class="quizTop"><h2>换你来判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+<div class="question" data-answer="1"><h3>1. 平均在途 80 份，每天交回 40 份，平均用时多久？</h3><div class="answers"><button><span>A</span>半天</button><button><span>B</span>2 天</button><button><span>C</span>5 天</button></div><p class="feedback" hidden><strong></strong> 80 ÷ 40 = 2 天。</p></div>
+<div class="question" data-answer="0"><h3>2. 算学生的总等待，已改完待发回的作业计入吗？</h3><div class="answers"><button><span>A</span>计入</button><button><span>B</span>不计入</button><button><span>C</span>只计一半</button></div><p class="feedback" hidden><strong></strong> 收到反馈才算离开系统。</p></div>
+<div class="question" data-answer="2"><h3>3. 每天收 50 份、发 40 份，持续十天积压净增多少？</h3><div class="answers"><button><span>A</span>10 份</button><button><span>B</span>50 份</button><button><span>C</span>100 份</button></div><p class="feedback" hidden><strong></strong> 每天多 10 份，十天多 100 份。</p></div>
+<p id="advice" data-pass="试着不看公式，向同事解释刚才的「在制品」。" data-retry="回到插图，把参数分别调到两端，比较结果后再试一次。"></p></div></section>

@@ -14,7 +14,7 @@ function render(d,base){
 const dir='days/'+d.date+'/';
 const html=tpl.replaceAll('@base',base).replaceAll('@title',safe(d.title)).replaceAll('@desc',safe(d.desc)).replaceAll('@date',d.date).replaceAll('@number',d.no).replaceAll('@subjects',safe(d.subjects))
 .replace('@archive',JSON.stringify(days).replaceAll('<','\\u003c'))
-.replace('@styles',get(dir+'style.css')).replace('@body',get(dir+'article.html')).replace('@logic',get(dir+'interactive.js'));
+.replace('@styles',get(dir+'style.css')).replace('@body',get(dir+'article.html').replace(/NO[.] 00[123]/,'NO. '+d.no).replaceAll('@number',d.no)).replace('@logic',get(dir+'interactive.js'));
 if((html.match(/class="question"/g)||[]).length!==3) throw Error(d.date+' 请检查三道自测题');
 return html;
 }

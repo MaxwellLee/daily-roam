@@ -1,0 +1,24 @@
+<section class="wrap feature">
+<div class="lead"><div class="issue">N° @number　 /　 视觉科学 × 信息设计</div>
+<h1>两块灰，哪一块更亮？</h1><p>先别动滑块。盯住两个小方块，挑出看起来更亮的那块。假如你要用这两块灰在深色和浅色课件里表示同一份数据，学生也会把它们看成一样吗？</p>
+<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
+<figure class="plate">
+<svg id="diagram" viewBox="0 0 508 305" role="img" aria-label="背景差异与同时亮度对比的关系"></svg>
+<figcaption><strong id="outcome" aria-live="polite"></strong><span id="detailText"></span></figcaption>
+<label for="dial">背景差异<output id="valueNow"></output></label>
+<input id="dial" type="range" min="0" max="100" value="100" step="1">
+<div class="presets"><button data-set="0">0%</button><button data-set="50">50%</button><button data-set="100">100%</button></div></figure>
+</section>
+<section class="wrap chap" id="read"><div class="index"><span>01</span>同时亮度对比</div><div class="prose"><h2>把背景慢慢撤掉</h2>
+<p>把差异拉到 0，再往回拖。整个过程中，两块小方块的红、绿、蓝通道值都固定为 142。你可以用屏幕取色器在两块中心核对。变化发生在周围，亮暗的变化却可能被你看在方块上。</p>
+<p>这种现象叫同时亮度对比。同样的灰，在暗背景上往往显得更亮，在亮背景上往往显得更暗。<sup><a href="#ref1">[1]</a></sup> 想象一张白纸被移进阴影，一张深色纸被移到灯下。即使到达眼睛的光量相同，也不能据此唯一确定纸面的反射率。周围的光提供了线索。</p>
+<p>这个类比说明了视觉系统面对的难题。它还不能证明大脑在有意识地推算光源。MIT 团队通过给左右眼呈现不同信息，研究这种效应在视觉加工的哪个阶段产生。<sup><a href="#ref1">[1]</a></sup> 你手上的演示只能让你比较自己的体验，无法单独定位神经机制。</p>
+</div></section>
+<section class="wrap chap"><div class="index"><span>02</span>视觉参照</div><div class="prose"><h2>把错觉变成一次审图</h2><p>两张热力图使用相同色标，能保证相同数值看起来一样亮吗？</p>
+<details id="hint"><summary>展开推演</summary><p>统一色标只固定了数值到颜色的映射。比较两个班的同一知识点时，试着把两个格子复制到同一块中灰底上并排放，再标出百分比。这样读者既能看全局，也能脱离原背景核对局部。屏幕设置和个体差异也会改变体验。</p></details></div></section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources"><li id="ref1"><a href="https://news.mit.edu/2020/study-visual-illusion-brightness-0617" target="_blank" rel="noopener">MIT News · 同时亮度对比的视觉实验</a><small>核心原理见原文。网页中的场景与参数为教学示例。</small></li></ol></section>
+<section id="quiz" class="wrap chap"><div class="index"><span>03</span>自测</div><div><div class="quizTop"><h2>换你来判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+<div class="question" data-answer="1"><h3>1. 拖动滑块时，哪个量在改变？</h3><div class="answers"><button><span>A</span>中心灰的 RGB</button><button><span>B</span>背景灰度</button><button><span>C</span>方块面积</button></div><p class="feedback" hidden><strong></strong> 中心始终为 RGB(142,142,142)。</p></div>
+<div class="question" data-answer="0"><h3>2. 在典型的对比效应下，哪边的灰显得更亮？</h3><div class="answers"><button><span>A</span>暗底</button><button><span>B</span>亮底</button><button><span>C</span>必然相同</button></div><p class="feedback" hidden><strong></strong> 周围较暗时，中心灰往往显得更亮。</p></div>
+<div class="question" data-answer="2"><h3>3. 凭这个网页能定位效应发生在哪个神经结构吗？</h3><div class="answers"><button><span>A</span>能，定位到视网膜</button><button><span>B</span>能，定位到皮层</button><button><span>C</span>不能</button></div><p class="feedback" hidden><strong></strong> 网页没有分离不同阶段的神经活动。</p></div>
+<p id="advice" data-pass="试着不看公式，向同事解释刚才的「视觉参照」。" data-retry="回到插图，把参数分别调到两端，比较结果后再试一次。"></p></div></section>

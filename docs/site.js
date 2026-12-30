@@ -17,6 +17,24 @@ $('#random').onclick=()=>{
  if(!opts.length)return notify('今天是第一篇。第二篇上线后，就可以随机漫游了。');
  location.assign(url(opts[Math.floor(Math.random()*opts.length)]));
 };
+const current=list.findIndex(x=>x.date===date)
+const strip=$('.ribbon')
+const start=Math.max(0,Math.min(current-3,list.length-7))
+for(const d of list.slice(start,start+7)){
+ const a=document.createElement('a')
+ a.href=url(d);a.title=d.title;a.setAttribute('aria-label',d.date+' '+d.title)
+ a.textContent=d.date.slice(-5).replace('-','.')
+ if(d.date===date)a.setAttribute('aria-current','page')
+ strip.append(a)
+}
+const more=$('#moreDays')
+for(const d of [list[current-1],list[current+1]||list[0]].filter((d,i,arr)=>d&&d.date!==date&&arr.indexOf(d)===i)){
+ const a=document.createElement('a'),b=document.createElement('b')
+ a.href=url(d);a.textContent=d.date+'　'+d.subjects
+ b.textContent=d.title+' ↗';a.append(b);more.append(a)
+}
+function advance(){ $('#progress').style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')' }
+addEventListener('scroll',advance,{passive:true});advance()
 const modal=$('#archive');
 $('#calendar').onclick=()=>{mi=months.indexOf(date.slice(0,7));monthView();modal.showModal()};
 $('#closeDialog').onclick=()=>modal.close();

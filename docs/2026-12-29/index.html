@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-date="2026-12-29" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>有五个客户，为什么还像只靠一家？ · 认知漫游</title>
+<meta name="description" content="两家工作室都有五个客户，年收入也一样。一家每位客户贡献两成，另一家的头号客户贡献八成。假如从收入账本里独立、有放回地抽两次，每次随机抽一元钱，两元来自同一客户的概率有多大？">
+<meta property="og:title" content="有五个客户，为什么还像只靠一家？ · 认知漫游">
+<meta property="og:description" content="两家工作室都有五个客户，年收入也一样。一家每位客户贡献两成，另一家的头号客户贡献八成。假如从收入账本里独立、有放回地抽两次，每次随机抽一元钱，两元来自同一客户的概率有多大？">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?v=3">
+<style>.feature{--accent:#e5d975}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17.5h1m3 0h1"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.5c5 0 7 12 12 12H21m-3-3 3 3-3 3M3 18h2.5c2.3 0 3.5-2 4.5-3.5m4-5C15.2 7.6 16 6 18 6h3m-3-3 3 3-3 3"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 2.3 8M3.5 4v6h6"/></symbol>
+ <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="5.6" cy="5.5" r="3.2"/><circle cx="5.6" cy="18.5" r="3.2"/><path d="M8 8l13 12M8 16 21 4"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header class="top wrap">
+ <a href="../" class="brand" aria-label="认知漫游，返回最新一期"><img width="39" height="39" src="../mark.svg" alt="">认知漫游</a>
+ <nav aria-label="按日期阅读">
+ <a href="../" class="today">今天</a>
+ <button id="calendar" aria-haspopup="dialog" aria-label="打开日期存档"><svg class="icon"><use href="#i-calendar"/></svg><time datetime="2026-12-29">2026-12-29</time><svg class="icon down"><use href="#i-chevron"/></svg></button>
+ <button id="random" aria-label="随机漫游"><svg class="icon"><use href="#i-shuffle"/></svg><span>随机漫游</span></button>
+ </nav>
+</header>
+<div id="progress"></div><nav class="ribbon wrap" aria-label="相邻日期"></nav><main><article><section class="wrap feature">
+<div class="lead"><div class="issue">N° 007　 /　 产业经济学 × 商业分析</div>
+<h1>有五个客户，为什么还像只靠一家？</h1><p>两家工作室都有五个客户，年收入也一样。一家每位客户贡献两成，另一家的头号客户贡献八成。假如从收入账本里独立、有放回地抽两次，每次随机抽一元钱，两元来自同一客户的概率有多大？</p>
+<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
+<figure class="plate">
+<svg id="diagram" viewBox="0 0 508 305" role="img" aria-label="最大客户收入占比与赫芬达尔指数的关系"></svg>
+<figcaption><strong id="outcome" aria-live="polite"></strong><span id="detailText"></span></figcaption>
+<label for="dial">最大客户收入占比<output id="valueNow"></output></label>
+<input id="dial" type="range" min="20" max="100" value="80" step="1">
+<div class="presets"><button data-set="20">20%</button><button data-set="50">50%</button><button data-set="80">80%</button><button data-set="100">100%</button></div></figure>
+</section>
+<section class="wrap chap" id="read"><div class="index"><span>01</span>赫芬达尔指数</div><div class="prose"><h2>从两张收据开始</h2>
+<p>先看头号客户。第一元来自它的概率是 0.8，第二元也来自它的概率仍是 0.8。两次都抽中它，概率就是 0.64。另四家各占 0.05，给“撞到同一家”再添上 4 × 0.05²。合起来正好是 65%。</p>
+<p>把每一家的份额平方再相加，就得到一个集中度指标。产业经济学中的赫芬达尔—赫希曼指数（HHI）常用百分数计算，刚才的结果就是 6500 点。<sup><a href="#ref1">[1]</a></sup> 这里借用它描述客户收入结构，换回小数口径就能直接读成抽样概率。</p>
+<p>如果 N 家等份，每家的份额是 1/N，平方求和恰好为 1/N。所以把 0.65 取倒数，得到约 1.54。你的五个客户，在这个特定指标上只相当于 1.54 个等份客户。试着把第一家调回 20%，看等效数量怎样变化。</p>
+</div></section>
+<section class="wrap chap"><div class="index"><span>02</span>有效客户数</div><div class="prose"><h2>哪种分散经不起追问？</h2><p>若五个客户最终都由同一家公司统一决定采购呢？</p>
+<details id="hint"><summary>展开推演</summary><p>按合同抬头统计，它们可以非常分散。按最终决策方合并，份额就是 100%。同样的算法也能用于招生渠道分析，先查五个流量入口是否依赖同一个平台。集中度描述收入分布，65% 不能解读为流失概率，客户是否会同时离开还需要别的证据。</p></details></div></section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources"><li id="ref1"><a href="https://www.justice.gov/atr/herfindahl-hirschman-index" target="_blank" rel="noopener">美国司法部反垄断司 · HHI 的定义与计算</a><small>核心原理见原文。网页中的场景与参数为教学示例。</small></li></ol></section>
+<section id="quiz" class="wrap chap"><div class="index"><span>03</span>自测</div><div><div class="quizTop"><h2>换你来判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+<div class="question" data-answer="1"><h3>1. 五家各占 20%，两次抽到同一家概率为多少？</h3><div class="answers"><button><span>A</span>4%</button><button><span>B</span>20%</button><button><span>C</span>100%</button></div><p class="feedback" hidden><strong></strong> 五种互斥事件，每种概率为 4%。</p></div>
+<div class="question" data-answer="0"><h3>2. 两家各占一半，按百分数算 HHI 是多少？</h3><div class="answers"><button><span>A</span>5000</button><button><span>B</span>2500</button><button><span>C</span>100</button></div><p class="feedback" hidden><strong></strong> 50² + 50² = 5000。</p></div>
+<div class="question" data-answer="2"><h3>3. 把同一决策方的两笔正份额 a、b 合并，小数口径指数增加多少？</h3><div class="answers"><button><span>A</span>0</button><button><span>B</span>a+b</button><button><span>C</span>2ab</button></div><p class="feedback" hidden><strong></strong> 展开 (a+b)² 后多出交叉项 2ab。</p></div>
+<p id="advice" data-pass="试着不看公式，向同事解释刚才的「有效客户数」。" data-retry="回到插图，把参数分别调到两端，比较结果后再试一次。"></p></div></section>
+</article></main><aside id="moreDays" class="wrap"></aside>
+<footer class="wrap"><span>认知漫游　/　No. 007</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
+<dialog id="archive" aria-labelledby="archiveTitle">
+ <div class="dialogTop"><strong id="archiveTitle">按日期阅读</strong><button id="closeDialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <div class="month"><button aria-label="上一个有文章的月份" id="prev">←</button><b id="month"></b><button aria-label="下一个有文章的月份" id="next">→</button></div>
+ <div id="grid"></div><div id="entries"></div>
+</dialog>
+<div role="status" id="notice" hidden></div>
+<script type="application/json" id="catalog">[{"date":"2026-12-23","no":"001","title":"剪断绳子，重物会往哪走？","desc":"先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。","subjects":"物理学 × 博弈论","topics":["布雷斯悖论","弹簧串并联","交通网络的用户均衡","局部激励与系统表现"]},{"date":"2026-12-24","no":"002","title":"两件事你都做得更快，该把哪件交出去？","desc":"一个下午，两位老师各有 60 分钟。甲写一道题要 10 分钟，画一张图要 5 分钟。乙分别要 30 分钟和 10 分钟。要交付 6 张图，剩下的时间尽量多写题。你会把图交给谁？","subjects":"经济学 × 教研协作","topics":["比较优势","机会成本"]},{"date":"2026-12-25","no":"003","title":"两块灰，哪一块更亮？","desc":"先别动滑块。盯住两个小方块，挑出看起来更亮的那块。假如你要用这两块灰在深色和浅色课件里表示同一份数据，学生也会把它们看成一样吗？","subjects":"视觉科学 × 信息设计","topics":["同时亮度对比","视觉参照"]},{"date":"2026-12-26","no":"004","title":"一条消息，接力五位听众还剩多少真？","desc":"在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。","subjects":"认知心理学 × 信息论 × 教育传播","topics":["记忆重构","选择性信息压缩","率失真权衡","事实与情绪的传播"]},{"date":"2026-12-27","no":"005","title":"检测器说99%准确，阳性就有99%概率吗？","desc":"通过十万件产品的交互式检测表，调整缺陷率、灵敏度和特异度，算出一次阳性真正代表什么。","subjects":"概率统计 × 工程质检","topics":["条件概率","贝叶斯更新","基率与阳性预测值","灵敏度和特异度"]},{"date":"2026-12-28","no":"006","title":"改一份作业只要五分钟，为什么要等三天？","desc":"假设一个批改组长期每天收 40 份、交回 40 份。老师给一份作业写反馈只用 5 分钟，学生从提交到拿回却平均要 3 天。打开系统，平均会有多少份作业还没交回？","subjects":"运筹学 × 服务设计","topics":["利特尔法则","在制品"]},{"date":"2026-12-29","no":"007","title":"有五个客户，为什么还像只靠一家？","desc":"两家工作室都有五个客户，年收入也一样。一家每位客户贡献两成，另一家的头号客户贡献八成。假如从收入账本里独立、有放回地抽两次，每次随机抽一元钱，两元来自同一客户的概率有多大？","subjects":"产业经济学 × 商业分析","topics":["赫芬达尔指数","有效客户数"]},{"date":"2026-12-30","no":"008","title":"把深圳搬到北纬 60°，地图上会大多少？","desc":"想象从深圳附近取一小块圆形地面，保持实际面积不变，沿经线把它往北搬。地图比例尺和缩放级别固定。到北纬 60°，它还是圆的吗？在图上会占几倍的面积？","subjects":"地图学 × 几何","topics":["墨卡托投影","面积变形"]}]</script>
+<script src="../site.js?v=3"></script>
+<script>(()=>{
+const el=id=>document.getElementById(id),dial=el('dial'),gold=getComputedStyle(dial).getPropertyValue('--accent').trim(),teal='#72cfbb'
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+const label=(x,y,s,size=16)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#fff9eb" font-size="'+size+'">'+s+'</text>'
+const draw=s=>el('diagram').innerHTML=s,num=n=>+n.toFixed(2)
+const show=(a,b)=>{el('outcome').textContent=a;el('detailText').textContent=b}
+function render(){
+const x=+dial.value
+el('valueNow').textContent=x+'%'
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.set===x))
+let h=0;const v=x*x+4*((100-x)/4)**2
+draw([x,...Array(4).fill((100-x)/4)].map((n,i)=>{const seg='<circle cx="254" cy="147" r="99" fill="none" stroke="'+[gold,teal,'#fe9079','#c6b7fd','#d1eaf6'][i]+'" stroke-width="55" pathLength="100" stroke-dasharray="'+n+' '+(100-n)+'" stroke-dashoffset="'+(-h)+'" transform="rotate(-90 254 147)"/>';h+=n;return seg}).join('')+label(254,142,num(v/100)+'%',26)+label(254,167,'同一家'))
+show('等效 '+num(10000/v)+' 家','其余四家各占 '+num((100-x)/4)+'% · HHI '+num(v))
+}
+dial.oninput=render
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{dial.value=b.dataset.set;render()})
+render()
+})()
+</script>
+</body></html>

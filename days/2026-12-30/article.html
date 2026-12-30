@@ -1,0 +1,24 @@
+<section class="wrap feature">
+<div class="lead"><div class="issue">N° @number　 /　 地图学 × 几何</div>
+<h1>把深圳搬到北纬 60°，地图上会大多少？</h1><p>想象从深圳附近取一小块圆形地面，保持实际面积不变，沿经线把它往北搬。地图比例尺和缩放级别固定。到北纬 60°，它还是圆的吗？在图上会占几倍的面积？</p>
+<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
+<figure class="plate">
+<svg id="diagram" viewBox="0 0 508 305" role="img" aria-label="圆心纬度与墨卡托投影的关系"></svg>
+<figcaption><strong id="outcome" aria-live="polite"></strong><span id="detailText"></span></figcaption>
+<label for="dial">圆心纬度<output id="valueNow"></output></label>
+<input id="dial" type="range" min="0" max="75" value="60" step="0.5">
+<div class="presets"><button data-set="0">0°N</button><button data-set="22.5">22.5°N</button><button data-set="60">60°N</button><button data-set="75">75°N</button></div></figure>
+</section>
+<section class="wrap chap" id="read"><div class="index"><span>01</span>墨卡托投影</div><div class="prose"><h2>顺着一条纬线走</h2>
+<p>先把滑块拉到赤道，再推回 60°。看左侧地球，同样绕地轴一圈，北纬 60° 的纬线长度只有赤道的一半。再看右边，墨卡托地图把两条纬线画成一样长。要填满同样的纸宽，东西方向就得放大到两倍。</p>
+<p>只拉宽会把小圆压成扁椭圆。墨卡托投影要保留局部角度，于是南北方向也得同步放大两倍。图上的小圆依然近似圆形，面积却变成赤道处的 2 × 2 = 4 倍。<sup><a href="#ref1">[1]</a></sup> 小圆的形状越让人放心，面积差异反而越容易被忽略。</p>
+<p>题目里有个容易漏掉的起点。深圳附近取北纬 22.5° 作近似，那里已经有约 1.17 倍的面积放大。把同一小块地从这里搬到 60°，应当用 4 除以 1.17，得到约 3.41 倍。你可以把滑块拨回 22.5°，看看哪个读数回到 1。</p>
+</div></section>
+<section class="wrap chap"><div class="index"><span>02</span>面积变形</div><div class="prose"><h2>如果要画一幅人口地图</h2><p>为什么两块人口密度相同的地方，涂上相同颜色后，北边看起来更抢眼？</p>
+<details id="hint"><summary>展开推演</summary><p>颜色相同，图面占据的面积却会影响视觉分量。要比较区域面积，可以换等积投影。<sup><a href="#ref2">[2]</a></sup> 在球面模型中，纬度 φ 处的局部长度倍率为 1/cos φ，面积倍率为 1/cos² φ。图里的圆是局部比例示意，放大到整座城市要考虑纬度跨度。这里也没有把椭球或具体地图软件的修正算进去。</p></details></div></section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources"><li id="ref1"><a href="https://www.neacsu.net/geodesy/snyder/3-cylindrical/sect_7/" target="_blank" rel="noopener">J. P. Snyder · Map Projections — A Working Manual，第 7 节，式 7-3</a><small>核心原理见原文。网页中的场景与参数为教学示例。</small></li><li id="ref2"><a href="https://pro.arcgis.com/en/pro-app/3.4/help/mapping/properties/cylindrical-equal-area.htm">Esri · 圆柱等积投影与面积保持</a></li></ol></section>
+<section id="quiz" class="wrap chap"><div class="index"><span>03</span>自测</div><div><div class="quizTop"><h2>换你来判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+<div class="question" data-answer="0"><h3>1. 北纬 60° 的纬线周长是赤道的几倍？</h3><div class="answers"><button><span>A</span>0.5 倍</button><button><span>B</span>1 倍</button><button><span>C</span>2 倍</button></div><p class="feedback" hidden><strong></strong> cos 60° = 0.5。</p></div>
+<div class="question" data-answer="2"><h3>2. 若局部两方向都放大 3 倍，面积变成几倍？</h3><div class="answers"><button><span>A</span>3 倍</button><button><span>B</span>6 倍</button><button><span>C</span>9 倍</button></div><p class="feedback" hidden><strong></strong> 两个垂直方向的倍率相乘。</p></div>
+<div class="question" data-answer="1"><h3>3. 从北纬 22.5° 搬到 60°，图上面积约为原来的几倍？</h3><div class="answers"><button><span>A</span>4 倍</button><button><span>B</span>3.41 倍</button><button><span>C</span>2 倍</button></div><p class="feedback" hidden><strong></strong> 要除以出发地已有的面积倍率。</p></div>
+<p id="advice" data-pass="试着不看公式，向同事解释刚才的「面积变形」。" data-retry="回到插图，把参数分别调到两端，比较结果后再试一次。"></p></div></section>

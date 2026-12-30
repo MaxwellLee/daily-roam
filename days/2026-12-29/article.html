@@ -1,0 +1,24 @@
+<section class="wrap feature">
+<div class="lead"><div class="issue">N° @number　 /　 产业经济学 × 商业分析</div>
+<h1>有五个客户，为什么还像只靠一家？</h1><p>两家工作室都有五个客户，年收入也一样。一家每位客户贡献两成，另一家的头号客户贡献八成。假如从收入账本里独立、有放回地抽两次，每次随机抽一元钱，两元来自同一客户的概率有多大？</p>
+<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
+<figure class="plate">
+<svg id="diagram" viewBox="0 0 508 305" role="img" aria-label="最大客户收入占比与赫芬达尔指数的关系"></svg>
+<figcaption><strong id="outcome" aria-live="polite"></strong><span id="detailText"></span></figcaption>
+<label for="dial">最大客户收入占比<output id="valueNow"></output></label>
+<input id="dial" type="range" min="20" max="100" value="80" step="1">
+<div class="presets"><button data-set="20">20%</button><button data-set="50">50%</button><button data-set="80">80%</button><button data-set="100">100%</button></div></figure>
+</section>
+<section class="wrap chap" id="read"><div class="index"><span>01</span>赫芬达尔指数</div><div class="prose"><h2>从两张收据开始</h2>
+<p>先看头号客户。第一元来自它的概率是 0.8，第二元也来自它的概率仍是 0.8。两次都抽中它，概率就是 0.64。另四家各占 0.05，给“撞到同一家”再添上 4 × 0.05²。合起来正好是 65%。</p>
+<p>把每一家的份额平方再相加，就得到一个集中度指标。产业经济学中的赫芬达尔—赫希曼指数（HHI）常用百分数计算，刚才的结果就是 6500 点。<sup><a href="#ref1">[1]</a></sup> 这里借用它描述客户收入结构，换回小数口径就能直接读成抽样概率。</p>
+<p>如果 N 家等份，每家的份额是 1/N，平方求和恰好为 1/N。所以把 0.65 取倒数，得到约 1.54。你的五个客户，在这个特定指标上只相当于 1.54 个等份客户。试着把第一家调回 20%，看等效数量怎样变化。</p>
+</div></section>
+<section class="wrap chap"><div class="index"><span>02</span>有效客户数</div><div class="prose"><h2>哪种分散经不起追问？</h2><p>若五个客户最终都由同一家公司统一决定采购呢？</p>
+<details id="hint"><summary>展开推演</summary><p>按合同抬头统计，它们可以非常分散。按最终决策方合并，份额就是 100%。同样的算法也能用于招生渠道分析，先查五个流量入口是否依赖同一个平台。集中度描述收入分布，65% 不能解读为流失概率，客户是否会同时离开还需要别的证据。</p></details></div></section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources"><li id="ref1"><a href="https://www.justice.gov/atr/herfindahl-hirschman-index" target="_blank" rel="noopener">美国司法部反垄断司 · HHI 的定义与计算</a><small>核心原理见原文。网页中的场景与参数为教学示例。</small></li></ol></section>
+<section id="quiz" class="wrap chap"><div class="index"><span>03</span>自测</div><div><div class="quizTop"><h2>换你来判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+<div class="question" data-answer="1"><h3>1. 五家各占 20%，两次抽到同一家概率为多少？</h3><div class="answers"><button><span>A</span>4%</button><button><span>B</span>20%</button><button><span>C</span>100%</button></div><p class="feedback" hidden><strong></strong> 五种互斥事件，每种概率为 4%。</p></div>
+<div class="question" data-answer="0"><h3>2. 两家各占一半，按百分数算 HHI 是多少？</h3><div class="answers"><button><span>A</span>5000</button><button><span>B</span>2500</button><button><span>C</span>100</button></div><p class="feedback" hidden><strong></strong> 50² + 50² = 5000。</p></div>
+<div class="question" data-answer="2"><h3>3. 把同一决策方的两笔正份额 a、b 合并，小数口径指数增加多少？</h3><div class="answers"><button><span>A</span>0</button><button><span>B</span>a+b</button><button><span>C</span>2ab</button></div><p class="feedback" hidden><strong></strong> 展开 (a+b)² 后多出交叉项 2ab。</p></div>
+<p id="advice" data-pass="试着不看公式，向同事解释刚才的「有效客户数」。" data-retry="回到插图，把参数分别调到两端，比较结果后再试一次。"></p></div></section>

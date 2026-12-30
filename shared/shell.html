@@ -9,7 +9,7 @@
 <meta property="og:title" content="@title · 认知漫游">
 <meta property="og:description" content="@desc">
 <link rel="icon" href="@basemark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="@basesite.css">
+<link rel="stylesheet" href="@basesite.css?v=3">
 <style>@styles</style>
 </head>
 <body>
@@ -30,7 +30,7 @@
  <button id="random" aria-label="随机漫游"><svg class="icon"><use href="#i-shuffle"/></svg><span>随机漫游</span></button>
  </nav>
 </header>
-<main><article>@body</article></main>
+<div id="progress"></div><nav class="ribbon wrap" aria-label="相邻日期"></nav><main><article>@body</article></main><aside id="moreDays" class="wrap"></aside>
 <footer class="wrap"><span>认知漫游　/　No. @number</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
 <dialog id="archive" aria-labelledby="archiveTitle">
  <div class="dialogTop"><strong id="archiveTitle">按日期阅读</strong><button id="closeDialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
@@ -39,6 +39,6 @@
 </dialog>
 <div role="status" id="notice" hidden></div>
 <script type="application/json" id="catalog">@archive</script>
-<script src="@basesite.js"></script>
+<script src="@basesite.js?v=3"></script>
 <script>@logic</script>
 </body></html>

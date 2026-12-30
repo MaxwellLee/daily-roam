@@ -93,3 +93,33 @@ h2{font-size:26px}.prose details{padding:11px 14px}.sources li{padding-left:30px
 }
 @media(max-width:355px){#calendar .down{display:none}.top nav{gap:7px}.brand{font-size:16px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::after,*::before{transition:none!important;animation:none!important}}
+
+/* Reading and navigation */
+body{background:linear-gradient(150deg,#f5eee0,transparent 36rem),var(--paper)}
+#progress{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--orange);transform-origin:left;z-index:9}
+#random{background:var(--ink);color:white;border-color:var(--ink)}
+#random:hover{background:var(--green);color:white}
+.ribbon{display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.ribbon a{color:#586460;font:14px var(--mono);text-align:center;flex:1;padding:14px 0;border-bottom:2px solid transparent}
+.ribbon a:hover,.ribbon a[aria-current]{border-color:var(--red);color:var(--red);font-weight:bold}
+#moreDays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-bottom:42px}
+#moreDays a{border-top:2px solid var(--green);background:#e8ede4;font-size:14px;padding:24px;color:var(--green)}
+#moreDays b{display:block;margin-top:14px;color:var(--ink);font:700 22px/1.55 var(--serif)}
+#moreDays a:hover b{color:var(--red)}
+.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:48px 0 60px}
+.issue{font:600 14px var(--mono);letter-spacing:.06em;color:#b53717}
+.lead h1{font:800 clamp(38px,4.15vw,65px)/1.33 var(--serif);letter-spacing:-.03em;margin:24px 0;text-wrap:balance}
+.lead p{font-size:18px;line-height:1.95;color:#435351;margin:0 0 30px}
+.lead>a{display:inline-block;padding:9px 0;border-bottom:1px solid;margin-right:26px;color:var(--green);font-weight:bold}
+.plate{min-width:0;background:radial-gradient(ellipse at 65% 20%,#204c49,transparent 66%),#0e282c;color:#f5f3e7;border-radius:24px;padding:16px 7% 28px;box-shadow:0 18px 35px -18px #173e4155}
+.plate svg{width:100%;display:block;background-image:radial-gradient(#a8ddcd24 .9px,transparent 1px);background-size:16px 16px}
+.plate figcaption{padding:12px 0 18px;border-bottom:1px solid #ffffff33}
+.plate strong{color:var(--accent);font:600 32px var(--mono);display:block;margin-bottom:6px}
+.plate span{font-size:14px;color:#daebe6;line-height:1.6}
+.plate label,.presets{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:15px;margin-top:16px}
+.plate output{color:var(--accent);font:600 18px var(--mono)}
+#dial{display:block;width:100%;margin:8px 0 0;accent-color:var(--accent);height:26px;cursor:pointer}
+.presets{margin-top:6px}
+.presets button{border:1px solid #ffffff50;border-radius:20px;padding:7px 3px;flex:1;font:14px var(--mono)}
+.presets button:hover,.presets button[aria-pressed=true]{background:var(--accent);color:#102829}
+@media(max-width:850px){.feature{display:block;padding:32px 0}.plate{margin:24px auto 0;max-width:540px;padding:12px 5% 22px}.lead h1{margin:14px 0;font-size:clamp(32px,7vw,46px)}.lead p{font-size:16px;margin-bottom:10px}.plate strong{font-size:25px}.ribbon a{font-size:clamp(11px,3vw,14px);padding:11px 0}}

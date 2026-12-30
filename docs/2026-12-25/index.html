@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN" data-date="2026-12-25" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>两块灰，哪一块更亮？ · 认知漫游</title>
+<meta name="description" content="先别动滑块。盯住两个小方块，挑出看起来更亮的那块。假如你要用这两块灰在深色和浅色课件里表示同一份数据，学生也会把它们看成一样吗？">
+<meta property="og:title" content="两块灰，哪一块更亮？ · 认知漫游">
+<meta property="og:description" content="先别动滑块。盯住两个小方块，挑出看起来更亮的那块。假如你要用这两块灰在深色和浅色课件里表示同一份数据，学生也会把它们看成一样吗？">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?v=3">
+<style>.feature{--accent:#fff1ce}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17.5h1m3 0h1"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.5c5 0 7 12 12 12H21m-3-3 3 3-3 3M3 18h2.5c2.3 0 3.5-2 4.5-3.5m4-5C15.2 7.6 16 6 18 6h3m-3-3 3 3-3 3"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 2.3 8M3.5 4v6h6"/></symbol>
+ <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="5.6" cy="5.5" r="3.2"/><circle cx="5.6" cy="18.5" r="3.2"/><path d="M8 8l13 12M8 16 21 4"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header class="top wrap">
+ <a href="../" class="brand" aria-label="认知漫游，返回最新一期"><img width="39" height="39" src="../mark.svg" alt="">认知漫游</a>
+ <nav aria-label="按日期阅读">
+ <a href="../" class="today">今天</a>
+ <button id="calendar" aria-haspopup="dialog" aria-label="打开日期存档"><svg class="icon"><use href="#i-calendar"/></svg><time datetime="2026-12-25">2026-12-25</time><svg class="icon down"><use href="#i-chevron"/></svg></button>
+ <button id="random" aria-label="随机漫游"><svg class="icon"><use href="#i-shuffle"/></svg><span>随机漫游</span></button>
+ </nav>
+</header>
+<div id="progress"></div><nav class="ribbon wrap" aria-label="相邻日期"></nav><main><article><section class="wrap feature">
+<div class="lead"><div class="issue">N° 003　 /　 视觉科学 × 信息设计</div>
+<h1>两块灰，哪一块更亮？</h1><p>先别动滑块。盯住两个小方块，挑出看起来更亮的那块。假如你要用这两块灰在深色和浅色课件里表示同一份数据，学生也会把它们看成一样吗？</p>
+<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
+<figure class="plate">
+<svg id="diagram" viewBox="0 0 508 305" role="img" aria-label="背景差异与同时亮度对比的关系"></svg>
+<figcaption><strong id="outcome" aria-live="polite"></strong><span id="detailText"></span></figcaption>
+<label for="dial">背景差异<output id="valueNow"></output></label>
+<input id="dial" type="range" min="0" max="100" value="100" step="1">
+<div class="presets"><button data-set="0">0%</button><button data-set="50">50%</button><button data-set="100">100%</button></div></figure>
+</section>
+<section class="wrap chap" id="read"><div class="index"><span>01</span>同时亮度对比</div><div class="prose"><h2>把背景慢慢撤掉</h2>
+<p>把差异拉到 0，再往回拖。整个过程中，两块小方块的红、绿、蓝通道值都固定为 142。你可以用屏幕取色器在两块中心核对。变化发生在周围，亮暗的变化却可能被你看在方块上。</p>
+<p>这种现象叫同时亮度对比。同样的灰，在暗背景上往往显得更亮，在亮背景上往往显得更暗。<sup><a href="#ref1">[1]</a></sup> 想象一张白纸被移进阴影，一张深色纸被移到灯下。即使到达眼睛的光量相同，也不能据此唯一确定纸面的反射率。周围的光提供了线索。</p>
+<p>这个类比说明了视觉系统面对的难题。它还不能证明大脑在有意识地推算光源。MIT 团队通过给左右眼呈现不同信息，研究这种效应在视觉加工的哪个阶段产生。<sup><a href="#ref1">[1]</a></sup> 你手上的演示只能让你比较自己的体验，无法单独定位神经机制。</p>
+</div></section>
+<section class="wrap chap"><div class="index"><span>02</span>视觉参照</div><div class="prose"><h2>把错觉变成一次审图</h2><p>两张热力图使用相同色标，能保证相同数值看起来一样亮吗？</p>
+<details id="hint"><summary>展开推演</summary><p>统一色标只固定了数值到颜色的映射。比较两个班的同一知识点时，试着把两个格子复制到同一块中灰底上并排放，再标出百分比。这样读者既能看全局，也能脱离原背景核对局部。屏幕设置和个体差异也会改变体验。</p></details></div></section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources"><li id="ref1"><a href="https://news.mit.edu/2020/study-visual-illusion-brightness-0617" target="_blank" rel="noopener">MIT News · 同时亮度对比的视觉实验</a><small>核心原理见原文。网页中的场景与参数为教学示例。</small></li></ol></section>
+<section id="quiz" class="wrap chap"><div class="index"><span>03</span>自测</div><div><div class="quizTop"><h2>换你来判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+<div class="question" data-answer="1"><h3>1. 拖动滑块时，哪个量在改变？</h3><div class="answers"><button><span>A</span>中心灰的 RGB</button><button><span>B</span>背景灰度</button><button><span>C</span>方块面积</button></div><p class="feedback" hidden><strong></strong> 中心始终为 RGB(142,142,142)。</p></div>
+<div class="question" data-answer="0"><h3>2. 在典型的对比效应下，哪边的灰显得更亮？</h3><div class="answers"><button><span>A</span>暗底</button><button><span>B</span>亮底</button><button><span>C</span>必然相同</button></div><p class="feedback" hidden><strong></strong> 周围较暗时，中心灰往往显得更亮。</p></div>
+<div class="question" data-answer="2"><h3>3. 凭这个网页能定位效应发生在哪个神经结构吗？</h3><div class="answers"><button><span>A</span>能，定位到视网膜</button><button><span>B</span>能，定位到皮层</button><button><span>C</span>不能</button></div><p class="feedback" hidden><strong></strong> 网页没有分离不同阶段的神经活动。</p></div>
+<p id="advice" data-pass="试着不看公式，向同事解释刚才的「视觉参照」。" data-retry="回到插图，把参数分别调到两端，比较结果后再试一次。"></p></div></section>
+</article></main><aside id="moreDays" class="wrap"></aside>
+<footer class="wrap"><span>认知漫游　/　No. 003</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
+<dialog id="archive" aria-labelledby="archiveTitle">
+ <div class="dialogTop"><strong id="archiveTitle">按日期阅读</strong><button id="closeDialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <div class="month"><button aria-label="上一个有文章的月份" id="prev">←</button><b id="month"></b><button aria-label="下一个有文章的月份" id="next">→</button></div>
+ <div id="grid"></div><div id="entries"></div>
+</dialog>
+<div role="status" id="notice" hidden></div>
+<script type="application/json" id="catalog">[{"date":"2026-12-23","no":"001","title":"剪断绳子，重物会往哪走？","desc":"先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。","subjects":"物理学 × 博弈论","topics":["布雷斯悖论","弹簧串并联","交通网络的用户均衡","局部激励与系统表现"]},{"date":"2026-12-24","no":"002","title":"两件事你都做得更快，该把哪件交出去？","desc":"一个下午，两位老师各有 60 分钟。甲写一道题要 10 分钟，画一张图要 5 分钟。乙分别要 30 分钟和 10 分钟。要交付 6 张图，剩下的时间尽量多写题。你会把图交给谁？","subjects":"经济学 × 教研协作","topics":["比较优势","机会成本"]},{"date":"2026-12-25","no":"003","title":"两块灰，哪一块更亮？","desc":"先别动滑块。盯住两个小方块，挑出看起来更亮的那块。假如你要用这两块灰在深色和浅色课件里表示同一份数据，学生也会把它们看成一样吗？","subjects":"视觉科学 × 信息设计","topics":["同时亮度对比","视觉参照"]},{"date":"2026-12-26","no":"004","title":"一条消息，接力五位听众还剩多少真？","desc":"在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。","subjects":"认知心理学 × 信息论 × 教育传播","topics":["记忆重构","选择性信息压缩","率失真权衡","事实与情绪的传播"]},{"date":"2026-12-27","no":"005","title":"检测器说99%准确，阳性就有99%概率吗？","desc":"通过十万件产品的交互式检测表，调整缺陷率、灵敏度和特异度，算出一次阳性真正代表什么。","subjects":"概率统计 × 工程质检","topics":["条件概率","贝叶斯更新","基率与阳性预测值","灵敏度和特异度"]},{"date":"2026-12-28","no":"006","title":"改一份作业只要五分钟，为什么要等三天？","desc":"假设一个批改组长期每天收 40 份、交回 40 份。老师给一份作业写反馈只用 5 分钟，学生从提交到拿回却平均要 3 天。打开系统，平均会有多少份作业还没交回？","subjects":"运筹学 × 服务设计","topics":["利特尔法则","在制品"]},{"date":"2026-12-29","no":"007","title":"有五个客户，为什么还像只靠一家？","desc":"两家工作室都有五个客户，年收入也一样。一家每位客户贡献两成，另一家的头号客户贡献八成。假如从收入账本里独立、有放回地抽两次，每次随机抽一元钱，两元来自同一客户的概率有多大？","subjects":"产业经济学 × 商业分析","topics":["赫芬达尔指数","有效客户数"]},{"date":"2026-12-30","no":"008","title":"把深圳搬到北纬 60°，地图上会大多少？","desc":"想象从深圳附近取一小块圆形地面，保持实际面积不变，沿经线把它往北搬。地图比例尺和缩放级别固定。到北纬 60°，它还是圆的吗？在图上会占几倍的面积？","subjects":"地图学 × 几何","topics":["墨卡托投影","面积变形"]}]</script>
+<script src="../site.js?v=3"></script>
+<script>(()=>{
+const el=id=>document.getElementById(id),dial=el('dial'),gold=getComputedStyle(dial).getPropertyValue('--accent').trim(),teal='#72cfbb'
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+const label=(x,y,s,size=16)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#fff9eb" font-size="'+size+'">'+s+'</text>'
+const draw=s=>el('diagram').innerHTML=s,num=n=>+n.toFixed(2)
+const show=(a,b)=>{el('outcome').textContent=a;el('detailText').textContent=b}
+function render(){
+const x=+dial.value
+el('valueNow').textContent=x+'%'
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.set===x))
+draw([0,1].map(i=>{const c=Math.round(115+(i?1:-1)*x);return rect(16+i*238,18,238,251,'rgb('+[c,c,c]+')')+rect(98+i*238,107,74,74,'#8e8e8e')}).join(''))
+show(x===0?'背景已统一':'再看两个中心','左、右方块的颜色始终相同')
+}
+dial.oninput=render
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{dial.value=b.dataset.set;render()})
+render()
+})()
+</script>
+</body></html>
