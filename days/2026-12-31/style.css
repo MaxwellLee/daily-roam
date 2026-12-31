@@ -1,0 +1,37 @@
+.cinema{--accent:#ffda8e;--star:#c1ceff;--sea:#8ce0cd;--bird:#ffac84}
+.cinema .lead p+p{margin-top:-12px;font-weight:650;color:var(--green)}
+.cinema .plate{padding:20px 6% 24px}
+.filmstrip{height:6px;background:repeating-linear-gradient(90deg,#baccc255 0 9px,transparent 9px 18px)}
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:14px 5%;text-align:center}
+[data-film]{font:600 16px/1.5 var(--serif);color:#dce6df;letter-spacing:.15em}
+.posters svg{border-radius:4px;margin-bottom:5px;opacity:.68;transition:opacity .25s,transform .25s}
+.posters .selected svg{outline:2px solid var(--accent);outline-offset:2px;opacity:1;transform:translateY(-2px)}
+.posters .selected{color:var(--accent)}
+.cinema fieldset{border:0;padding:0;margin:16px 0 14px;min-width:0}
+.cinema legend{font-size:14px;padding:0;color:#ceebe1}
+.cinema .presets{margin-top:9px}
+.cinema .presets button{min-height:39px;font:500 clamp(12px,1.1vw,15px)/1.4 sans-serif}
+.tally{margin:10px 0}
+.tally>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tally b{font-size:15px;font-variant-numeric:tabular-nums}
+.tally small,#changeNote{color:#bed6ce;font-size:13px}
+.slips{margin-top:5px}
+.slips span{flex:1;border-radius:3px;color:#12252b;text-align:center;font-weight:650;line-height:1.8;animation:castVote .24s ease-out both;animation-delay:calc(var(--j) * 22ms)}
+.slips span:nth-child(4),.slips span:nth-child(7){margin-right:5px}
+[data-pick="0"]{background:var(--star)}
+[data-pick="1"]{background:var(--sea)}
+[data-pick="2"]{background:var(--bird)}
+@keyframes castVote{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.cinema .plate strong{font:700 clamp(21px,2vw,30px)/1.5 var(--serif)}
+.cinema .plate figcaption{padding:8px 0 12px}
+.plate .revote{justify-content:flex-start;cursor:pointer;margin-top:13px}
+.revote input{width:18px;height:18px;accent-color:var(--accent);margin:0 4px 0 0;flex:none}
+#changeNote{line-height:1.6;margin-top:6px}
+.ballots{width:100%;border-collapse:collapse;text-align:center;margin:24px 0;font-size:clamp(14px,2vw,17px)}
+.ballots caption{font-size:14px;text-align:left;color:var(--dim);padding-bottom:6px}
+.ballots th,.ballots td{padding:8px 2px;border-bottom:1px solid var(--line)}
+.ballots thead{background:var(--ink);color:var(--paper)}
+.ballots td:first-of-type{color:var(--green);font-weight:700;background:#e7eee7}
+.prose details a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){.cinema .lead p+p{margin-top:13px}.cinema .plate{padding-inline:5%}}
+@media(max-width:420px){.cinema .presets button{font-size:12px;padding-inline:0}.cinema .presets{gap:4px}.plate .revote{font-size:14px}.cinema .plate span{font-size:13px}}

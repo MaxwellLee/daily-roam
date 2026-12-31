@@ -1,16 +1,52 @@
 <!doctype html>
-<html lang="zh-CN" data-date="2026-12-30" data-base="./">
+<html lang="zh-CN" data-date="2026-12-31" data-base="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f4">
-<title>把深圳搬到北纬 60°，地图上会大多少？ · 认知漫游</title>
-<meta name="description" content="想象从深圳附近取一小块圆形地面，保持实际面积不变，沿经线把它往北搬。地图比例尺和缩放级别固定。到北纬 60°，它还是圆的吗？在图上会占几倍的面积？">
-<meta property="og:title" content="把深圳搬到北纬 60°，地图上会大多少？ · 认知漫游">
-<meta property="og:description" content="想象从深圳附近取一小块圆形地面，保持实际面积不变，沿经线把它往北搬。地图比例尺和缩放级别固定。到北纬 60°，它还是圆的吗？在图上会占几倍的面积？">
+<title>九个人没改一张票，怎么选出了三部片？ · 认知漫游</title>
+<meta name="description" content="跨年放映会只剩一个名额。拿着同样的九张选票，调换三部短片的出场顺序，看多数人的选择怎样绕成一个圈。">
+<meta property="og:title" content="九个人没改一张票，怎么选出了三部片？ · 认知漫游">
+<meta property="og:description" content="跨年放映会只剩一个名额。拿着同样的九张选票，调换三部短片的出场顺序，看多数人的选择怎样绕成一个圈。">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css?v=3">
-<style>.feature{--accent:#fbca5b}
+<style>.cinema{--accent:#ffda8e;--star:#c1ceff;--sea:#8ce0cd;--bird:#ffac84}
+.cinema .lead p+p{margin-top:-12px;font-weight:650;color:var(--green)}
+.cinema .plate{padding:20px 6% 24px}
+.filmstrip{height:6px;background:repeating-linear-gradient(90deg,#baccc255 0 9px,transparent 9px 18px)}
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:14px 5%;text-align:center}
+[data-film]{font:600 16px/1.5 var(--serif);color:#dce6df;letter-spacing:.15em}
+.posters svg{border-radius:4px;margin-bottom:5px;opacity:.68;transition:opacity .25s,transform .25s}
+.posters .selected svg{outline:2px solid var(--accent);outline-offset:2px;opacity:1;transform:translateY(-2px)}
+.posters .selected{color:var(--accent)}
+.cinema fieldset{border:0;padding:0;margin:16px 0 14px;min-width:0}
+.cinema legend{font-size:14px;padding:0;color:#ceebe1}
+.cinema .presets{margin-top:9px}
+.cinema .presets button{min-height:39px;font:500 clamp(12px,1.1vw,15px)/1.4 sans-serif}
+.tally{margin:10px 0}
+.tally>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tally b{font-size:15px;font-variant-numeric:tabular-nums}
+.tally small,#changeNote{color:#bed6ce;font-size:13px}
+.slips{margin-top:5px}
+.slips span{flex:1;border-radius:3px;color:#12252b;text-align:center;font-weight:650;line-height:1.8;animation:castVote .24s ease-out both;animation-delay:calc(var(--j) * 22ms)}
+.slips span:nth-child(4),.slips span:nth-child(7){margin-right:5px}
+[data-pick="0"]{background:var(--star)}
+[data-pick="1"]{background:var(--sea)}
+[data-pick="2"]{background:var(--bird)}
+@keyframes castVote{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.cinema .plate strong{font:700 clamp(21px,2vw,30px)/1.5 var(--serif)}
+.cinema .plate figcaption{padding:8px 0 12px}
+.plate .revote{justify-content:flex-start;cursor:pointer;margin-top:13px}
+.revote input{width:18px;height:18px;accent-color:var(--accent);margin:0 4px 0 0;flex:none}
+#changeNote{line-height:1.6;margin-top:6px}
+.ballots{width:100%;border-collapse:collapse;text-align:center;margin:24px 0;font-size:clamp(14px,2vw,17px)}
+.ballots caption{font-size:14px;text-align:left;color:var(--dim);padding-bottom:6px}
+.ballots th,.ballots td{padding:8px 2px;border-bottom:1px solid var(--line)}
+.ballots thead{background:var(--ink);color:var(--paper)}
+.ballots td:first-of-type{color:var(--green);font-weight:700;background:#e7eee7}
+.prose details a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){.cinema .lead p+p{margin-top:13px}.cinema .plate{padding-inline:5%}}
+@media(max-width:420px){.cinema .presets button{font-size:12px;padding-inline:0}.cinema .presets{gap:4px}.plate .revote{font-size:14px}.cinema .plate span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -27,65 +63,153 @@
  <a href="./" class="brand" aria-label="认知漫游，返回最新一期"><img width="39" height="39" src="./mark.svg" alt="">认知漫游</a>
  <nav aria-label="按日期阅读">
  <a href="./" class="today">今天</a>
- <button id="calendar" aria-haspopup="dialog" aria-label="打开日期存档"><svg class="icon"><use href="#i-calendar"/></svg><time datetime="2026-12-30">2026-12-30</time><svg class="icon down"><use href="#i-chevron"/></svg></button>
+ <button id="calendar" aria-haspopup="dialog" aria-label="打开日期存档"><svg class="icon"><use href="#i-calendar"/></svg><time datetime="2026-12-31">2026-12-31</time><svg class="icon down"><use href="#i-chevron"/></svg></button>
  <button id="random" aria-label="随机漫游"><svg class="icon"><use href="#i-shuffle"/></svg><span>随机漫游</span></button>
  </nav>
 </header>
-<div id="progress"></div><nav class="ribbon wrap" aria-label="相邻日期"></nav><main><article><section class="wrap feature">
-<div class="lead"><div class="issue">N° 008　 /　 地图学 × 几何</div>
-<h1>把深圳搬到北纬 60°，地图上会大多少？</h1><p>想象从深圳附近取一小块圆形地面，保持实际面积不变，沿经线把它往北搬。地图比例尺和缩放级别固定。到北纬 60°，它还是圆的吗？在图上会占几倍的面积？</p>
-<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
-<figure class="plate">
-<svg id="diagram" viewBox="0 0 508 305" role="img" aria-label="圆心纬度与墨卡托投影的关系"></svg>
-<figcaption><strong id="outcome" aria-live="polite"></strong><span id="detailText"></span></figcaption>
-<label for="dial">圆心纬度<output id="valueNow"></output></label>
-<input id="dial" type="range" min="0" max="75" value="60" step="0.5">
-<div class="presets"><button data-set="0">0°N</button><button data-set="22.5">22.5°N</button><button data-set="60">60°N</button><button data-set="75">75°N</button></div></figure>
+<div id="progress"></div><nav class="ribbon wrap" aria-label="相邻日期"></nav><main><article><section class="wrap feature cinema">
+  <div class="lead">
+    <div class="issue">N° 009　 /　 社会选择理论 × 电影策展</div>
+    <h1>九个人没改一张票，怎么选出了三部片？</h1>
+    <p>假设你主持一场跨年放映会，压轴只能选一部短片。九位评委已经把三部片排好名次，选票封存。你只能决定哪两部先比，胜者再和剩下那部争最后的放映名额。</p>
+    <p>只有两人把《候鸟》排第一。你能让它赢吗？</p>
+    <a href="#read">拆开选票 ↓</a><a href="#quiz">三题自测 ↘</a>
+  </div>
+  <figure class="plate" id="booth">
+    <div class="filmstrip" aria-hidden="true"></div>
+    <div class="posters">
+      <div data-film="0"><svg viewBox="0 0 110 114" aria-hidden="true">
+        <rect width="110" height="114" fill="#233059"/><circle cx="73" cy="39" r="21" fill="#ffe8a7"/><circle cx="65" cy="33" r="20" fill="#233059"/>
+        <path fill="#eddbac" d="M24 16l2 9 8 2-8 2-2 9-2-9-8-2 8-2zm18 33 1 4 5 1-5 1-1 5-1-5-5-1 5-1zM91 9l1 4 4 1-4 1-1 5-1-5-5-1 5-1z"/>
+        <path d="M0 80 22 61 56 86 87 69 110 90V114H0" fill="#53659b"/><path d="M0 100 37 77 58 94 96 80 110 95V114H0" fill="#151f39"/>
+      </svg>星空</div>
+      <div data-film="1"><svg viewBox="0 0 110 114" aria-hidden="true">
+        <rect width="110" height="114" fill="#e6cc9c"/><circle cx="52" cy="49" r="27" fill="#e86440"/>
+        <path d="M0 54Q22 70 56 54T110 54V114H0" fill="#468985"/><path d="M0 64Q34 80 56 66T110 66V114H0" fill="#21585e"/>
+        <path d="M0 79Q19 95 56 79T110 79M0 91Q19 107 56 91T110 91M0 105Q19 121 56 105T110 105" fill="none" stroke="#98cfbf" stroke-width="3"/>
+      </svg>潮汐</div>
+      <div data-film="2"><svg viewBox="0 0 110 114" aria-hidden="true">
+        <rect width="110" height="114" fill="#de8e6b"/><circle cx="43" cy="62" r="35" fill="#ffd998"/>
+        <path fill="#332e3b" d="M26 38Q49 35 59 46Q71 25 99 24Q70 35 59 55Q48 44 26 38M6 59Q21 56 26 65Q37 53 49 57Q34 60 26 71Q20 63 6 59M55 13Q64 12 69 16Q76 9 86 10Q72 15 69 21Q64 16 55 13"/>
+        <path fill="#714248" d="M0 87 27 93 81 80 110 83V114H0"/><path fill="#332e3b" d="M0 89 63 100 110 90V114H0"/>
+      </svg>候鸟</div>
+    </div>
+    <div class="filmstrip" aria-hidden="true"></div>
+    <fieldset><legend>选择第一轮对阵</legend>
+      <div class="presets"><button data-pair="0">星空 × 潮汐</button><button data-pair="1">潮汐 × 候鸟</button><button data-pair="2">候鸟 × 星空</button></div>
+    </fieldset>
+    <div id="rounds"></div>
+    <figcaption aria-live="polite"><strong id="winner"></strong><span id="log"></span></figcaption>
+    <label class="revote"><input id="changeOne" type="checkbox">改一张票，把候鸟和星空对调</label>
+    <div id="changeNote">原始选票 · 每轮一人一票，按个人排名投票</div>
+  </figure>
 </section>
-<section class="wrap chap" id="read"><div class="index"><span>01</span>墨卡托投影</div><div class="prose"><h2>顺着一条纬线走</h2>
-<p>先把滑块拉到赤道，再推回 60°。看左侧地球，同样绕地轴一圈，北纬 60° 的纬线长度只有赤道的一半。再看右边，墨卡托地图把两条纬线画成一样长。要填满同样的纸宽，东西方向就得放大到两倍。</p>
-<p>只拉宽会把小圆压成扁椭圆。墨卡托投影要保留局部角度，于是南北方向也得同步放大两倍。图上的小圆依然近似圆形，面积却变成赤道处的 2 × 2 = 4 倍。<sup><a href="#ref1">[1]</a></sup> 小圆的形状越让人放心，面积差异反而越容易被忽略。</p>
-<p>题目里有个容易漏掉的起点。深圳附近取北纬 22.5° 作近似，那里已经有约 1.17 倍的面积放大。把同一小块地从这里搬到 60°，应当用 4 除以 1.17，得到约 3.41 倍。你可以把滑块拨回 22.5°，看看哪个读数回到 1。</p>
+<section class="wrap chap" id="read">
+  <div class="index"><span>01</span>多数票</div>
+  <div class="prose">
+    <h2>四张第一名，输给两张第一名</h2>
+    <p>先看封存的九张原始选票。每行从左到右，依次是最想看、其次、最后。每轮只比较上场的两部，人人都选自己排得更靠前的那部。</p>
+    <table class="ballots"><caption>放映会选票 · 假想案例</caption>
+      <thead><tr><th>评委</th><th>首选</th><th>次选</th><th>末选</th></tr></thead>
+      <tbody><tr><th>甲组 4 人</th><td>星空</td><td>潮汐</td><td>候鸟</td></tr>
+      <tr><th>乙组 3 人</th><td>潮汐</td><td>候鸟</td><td>星空</td></tr>
+      <tr><th>丙组 2 人</th><td>候鸟</td><td>星空</td><td>潮汐</td></tr></tbody>
+    </table>
+    <p>让《星空》和《潮汐》先比。丙组最想看的《候鸟》没上场，两人就投给次选《星空》。加上甲组的四人，《星空》以 6 比 3 晋级。</p>
+    <p>决赛见到《候鸟》，丙组两票回到自己的首选。决定结果的是刚刚输掉首选的乙组。他们宁可看《候鸟》，也不想看《星空》。于是《候鸟》拿到 3 + 2 = 5 票，以一票之差压轴。</p>
+    <p>现在把《潮汐》请回来，单独挑战冠军。甲、乙两组共七人都更想看《潮汐》。刚才被第一轮淘汰的片子，能以 <strong>7 比 2</strong> 击败冠军。</p>
+  </div>
+</section>
+<section class="wrap chap">
+ <div class="index"><span>02</span>孔多塞悖论</div>
+ <div class="prose">
+  <h2>“多数人”悄悄换了三次人</h2>
+  <p>假如一位评委把《星空》排在《潮汐》之前，又把《潮汐》排在《候鸟》之前，便能推出他把《星空》排在《候鸟》之前。这种性质叫<strong>传递性</strong>。</p>
+  <p>把主语换成“多数评委”，推理在哪一步断了？第一场支持《星空》胜过《潮汐》的是甲和丙。支持《潮汐》胜过《候鸟》的是甲和乙。两批人里，只有甲组四人同时赞成这两条判断，离多数恰好差一票。</p>
+  <p>每个人的排序都自洽，汇总后却出现了“星空胜潮汐、潮汐胜候鸟、候鸟胜星空”的循环。这就是<strong>孔多塞悖论</strong>。在这组三选一的循环中，最后出场的片子总会碰上自己能击败的对手。主持人只排赛程，就能改变结果。<sup><a href="#ref1">[1]</a><a href="#ref2">[2]</a></sup></p>
+  <details><summary>先猜再看，改哪张票能拆掉这个圈？</summary>
+    <p>让丙组一人把“候鸟、星空、潮汐”改为“星空、候鸟、潮汐”。《潮汐》仍排末位，涉及它的两场比分都不动。只有《星空》对《候鸟》从 4 比 5 翻成 5 比 4。</p>
+    <p>此时《星空》能逐一击败所有对手，称为<strong>孔多塞胜者</strong>。它若首轮上场就连胜两次，若末轮上场就赢决赛。勾选<a href="#booth">放映台</a>下方的“改一张票”，换三次对阵就能看到这个变化。<sup><a href="#ref1">[1]</a></sup></p>
+  </details>
+ </div>
+</section>
+<section class="wrap chap"><div class="index"><span>03</span>迁移到教研</div>
+ <div class="prose"><h2>给 AI 课程评审表多留一列</h2>
+ <p>假设教研组要从动画、对话、实验模拟三种课型中挑一种试点。会议纪要只写“实验模拟以 5 比 4 胜出”。下次看到这样的结论，可以追问一句，<strong>它和首轮出局的方案比过吗？</strong></p>
+ <p>一个成本很低的做法，是在评审表里多留一列次选。只有三个方案、每人严格排序时，知道前两名就能还原第三名。用这张表列出全部三场对决，连没交过手的那一场也算出来。</p>
+ <p>若出现循环，可以照事先公开的规则选出试点，同时在纪要里写明哪一对会反转结果。若评委会为影响下一轮而策略性投票，或看完试讲后真的改了主意，固定排序的演示就不足以预测现场结果。<sup><a href="#ref2">[2]</a></sup></p>
+ </div>
+</section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources">
+<li id="ref1"><a href="https://economics.mit.edu/sites/default/files/inline-files/Lectures%202%20and%203%20-%20Static%20Voting%20Models.pdf#page=17" target="_blank" rel="noopener">Daron Acemoglu · Static Voting Models</a><small>MIT 政治经济学讲义，2013 年，第 17–18 页。多数循环的条件与孔多塞胜者的定义。</small></li>
+<li id="ref2"><a href="https://cowles.yale.edu/sites/default/files/2022-08/d2052.pdf#page=3" target="_blank" rel="noopener">Donald J. Brown · Aggregation of Preferences and the Structure of Decisive Sets</a><small>耶鲁大学 Cowles Foundation 讨论稿第 2052 号，2016 年。逐轮表决中议程顺序的作用。片名、票数和教研情境均为本文自设。</small></li>
+</ol></section>
+<section id="quiz" class="wrap chap"><div class="index"><span>04</span>自测</div><div>
+ <div class="quizTop"><h2>你来排最后一场</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+ <div class="question" data-answer="1"><h3>1. 用原始选票，想让《潮汐》压轴，第一轮应当比哪两部？</h3>
+ <div class="answers"><button><span>A</span>星空与潮汐</button><button><span>B</span>候鸟与星空</button><button><span>C</span>潮汐与候鸟</button></div><p class="feedback" hidden><strong></strong> 候鸟先以 5 比 4 淘汰星空，再以 2 比 7 输给潮汐。</p></div>
+ <div class="question" data-answer="0"><h3>2. 原始选票里，同时认为“星空优于潮汐”且“潮汐优于候鸟”的有几人？</h3>
+ <div class="answers"><button><span>A</span>4 人</button><button><span>B</span>6 人</button><button><span>C</span>7 人</button></div><p class="feedback" hidden><strong></strong> 只有甲组同时满足，两场各自的多数并不完全重合。</p></div>
+ <div class="question" data-answer="2"><h3>3. 丙组一人交换前两名后，《星空》在三种首轮安排中能赢下几次最终放映权？</h3>
+ <div class="answers"><button><span>A</span>1 次</button><button><span>B</span>2 次</button><button><span>C</span>3 次</button></div><p class="feedback" hidden><strong></strong> 星空以 6 比 3 胜潮汐、5 比 4 胜候鸟，对手和出场顺序都不影响最终赢家。</p></div>
+ <p id="advice" data-pass="再往前一步，原始选票中任意两场获胜阵营都有人重合，三个阵营却没有共同成员。" data-retry="回看原始表格，每轮用手遮住没上场的片名，逐行找出排在前面的片子，再加人数。"></p>
 </div></section>
-<section class="wrap chap"><div class="index"><span>02</span>面积变形</div><div class="prose"><h2>如果要画一幅人口地图</h2><p>为什么两块人口密度相同的地方，涂上相同颜色后，北边看起来更抢眼？</p>
-<details id="hint"><summary>展开推演</summary><p>颜色相同，图面占据的面积却会影响视觉分量。要比较区域面积，可以换等积投影。<sup><a href="#ref2">[2]</a></sup> 在球面模型中，纬度 φ 处的局部长度倍率为 1/cos φ，面积倍率为 1/cos² φ。图里的圆是局部比例示意，放大到整座城市要考虑纬度跨度。这里也没有把椭球或具体地图软件的修正算进去。</p></details></div></section>
-<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources"><li id="ref1"><a href="https://www.neacsu.net/geodesy/snyder/3-cylindrical/sect_7/" target="_blank" rel="noopener">J. P. Snyder · Map Projections — A Working Manual，第 7 节，式 7-3</a><small>核心原理见原文。网页中的场景与参数为教学示例。</small></li><li id="ref2"><a href="https://pro.arcgis.com/en/pro-app/3.4/help/mapping/properties/cylindrical-equal-area.htm">Esri · 圆柱等积投影与面积保持</a></li></ol></section>
-<section id="quiz" class="wrap chap"><div class="index"><span>03</span>自测</div><div><div class="quizTop"><h2>换你来判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
-<div class="question" data-answer="0"><h3>1. 北纬 60° 的纬线周长是赤道的几倍？</h3><div class="answers"><button><span>A</span>0.5 倍</button><button><span>B</span>1 倍</button><button><span>C</span>2 倍</button></div><p class="feedback" hidden><strong></strong> cos 60° = 0.5。</p></div>
-<div class="question" data-answer="2"><h3>2. 若局部两方向都放大 3 倍，面积变成几倍？</h3><div class="answers"><button><span>A</span>3 倍</button><button><span>B</span>6 倍</button><button><span>C</span>9 倍</button></div><p class="feedback" hidden><strong></strong> 两个垂直方向的倍率相乘。</p></div>
-<div class="question" data-answer="1"><h3>3. 从北纬 22.5° 搬到 60°，图上面积约为原来的几倍？</h3><div class="answers"><button><span>A</span>4 倍</button><button><span>B</span>3.41 倍</button><button><span>C</span>2 倍</button></div><p class="feedback" hidden><strong></strong> 要除以出发地已有的面积倍率。</p></div>
-<p id="advice" data-pass="试着不看公式，向同事解释刚才的「面积变形」。" data-retry="回到插图，把参数分别调到两端，比较结果后再试一次。"></p></div></section>
 </article></main><aside id="moreDays" class="wrap"></aside>
-<footer class="wrap"><span>认知漫游　/　No. 008</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
+<footer class="wrap"><span>认知漫游　/　No. 009</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
 <dialog id="archive" aria-labelledby="archiveTitle">
  <div class="dialogTop"><strong id="archiveTitle">按日期阅读</strong><button id="closeDialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
  <div class="month"><button aria-label="上一个有文章的月份" id="prev">←</button><b id="month"></b><button aria-label="下一个有文章的月份" id="next">→</button></div>
  <div id="grid"></div><div id="entries"></div>
 </dialog>
 <div role="status" id="notice" hidden></div>
-<script type="application/json" id="catalog">[{"date":"2026-12-23","no":"001","title":"剪断绳子，重物会往哪走？","desc":"先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。","subjects":"物理学 × 博弈论","topics":["布雷斯悖论","弹簧串并联","交通网络的用户均衡","局部激励与系统表现"]},{"date":"2026-12-24","no":"002","title":"两件事你都做得更快，该把哪件交出去？","desc":"一个下午，两位老师各有 60 分钟。甲写一道题要 10 分钟，画一张图要 5 分钟。乙分别要 30 分钟和 10 分钟。要交付 6 张图，剩下的时间尽量多写题。你会把图交给谁？","subjects":"经济学 × 教研协作","topics":["比较优势","机会成本"]},{"date":"2026-12-25","no":"003","title":"两块灰，哪一块更亮？","desc":"先别动滑块。盯住两个小方块，挑出看起来更亮的那块。假如你要用这两块灰在深色和浅色课件里表示同一份数据，学生也会把它们看成一样吗？","subjects":"视觉科学 × 信息设计","topics":["同时亮度对比","视觉参照"]},{"date":"2026-12-26","no":"004","title":"一条消息，接力五位听众还剩多少真？","desc":"在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。","subjects":"认知心理学 × 信息论 × 教育传播","topics":["记忆重构","选择性信息压缩","率失真权衡","事实与情绪的传播"]},{"date":"2026-12-27","no":"005","title":"检测器说99%准确，阳性就有99%概率吗？","desc":"通过十万件产品的交互式检测表，调整缺陷率、灵敏度和特异度，算出一次阳性真正代表什么。","subjects":"概率统计 × 工程质检","topics":["条件概率","贝叶斯更新","基率与阳性预测值","灵敏度和特异度"]},{"date":"2026-12-28","no":"006","title":"改一份作业只要五分钟，为什么要等三天？","desc":"假设一个批改组长期每天收 40 份、交回 40 份。老师给一份作业写反馈只用 5 分钟，学生从提交到拿回却平均要 3 天。打开系统，平均会有多少份作业还没交回？","subjects":"运筹学 × 服务设计","topics":["利特尔法则","在制品"]},{"date":"2026-12-29","no":"007","title":"有五个客户，为什么还像只靠一家？","desc":"两家工作室都有五个客户，年收入也一样。一家每位客户贡献两成，另一家的头号客户贡献八成。假如从收入账本里独立、有放回地抽两次，每次随机抽一元钱，两元来自同一客户的概率有多大？","subjects":"产业经济学 × 商业分析","topics":["赫芬达尔指数","有效客户数"]},{"date":"2026-12-30","no":"008","title":"把深圳搬到北纬 60°，地图上会大多少？","desc":"想象从深圳附近取一小块圆形地面，保持实际面积不变，沿经线把它往北搬。地图比例尺和缩放级别固定。到北纬 60°，它还是圆的吗？在图上会占几倍的面积？","subjects":"地图学 × 几何","topics":["墨卡托投影","面积变形"]}]</script>
+<script type="application/json" id="catalog">[{"date":"2026-12-23","no":"001","title":"剪断绳子，重物会往哪走？","desc":"先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。","subjects":"物理学 × 博弈论","topics":["布雷斯悖论","弹簧串并联","交通网络的用户均衡","局部激励与系统表现"]},{"date":"2026-12-24","no":"002","title":"两件事你都做得更快，该把哪件交出去？","desc":"一个下午，两位老师各有 60 分钟。甲写一道题要 10 分钟，画一张图要 5 分钟。乙分别要 30 分钟和 10 分钟。要交付 6 张图，剩下的时间尽量多写题。你会把图交给谁？","subjects":"经济学 × 教研协作","topics":["比较优势","机会成本"]},{"date":"2026-12-25","no":"003","title":"两块灰，哪一块更亮？","desc":"先别动滑块。盯住两个小方块，挑出看起来更亮的那块。假如你要用这两块灰在深色和浅色课件里表示同一份数据，学生也会把它们看成一样吗？","subjects":"视觉科学 × 信息设计","topics":["同时亮度对比","视觉参照"]},{"date":"2026-12-26","no":"004","title":"一条消息，接力五位听众还剩多少真？","desc":"在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。","subjects":"认知心理学 × 信息论 × 教育传播","topics":["记忆重构","选择性信息压缩","率失真权衡","事实与情绪的传播"]},{"date":"2026-12-27","no":"005","title":"检测器说99%准确，阳性就有99%概率吗？","desc":"通过十万件产品的交互式检测表，调整缺陷率、灵敏度和特异度，算出一次阳性真正代表什么。","subjects":"概率统计 × 工程质检","topics":["条件概率","贝叶斯更新","基率与阳性预测值","灵敏度和特异度"]},{"date":"2026-12-28","no":"006","title":"改一份作业只要五分钟，为什么要等三天？","desc":"假设一个批改组长期每天收 40 份、交回 40 份。老师给一份作业写反馈只用 5 分钟，学生从提交到拿回却平均要 3 天。打开系统，平均会有多少份作业还没交回？","subjects":"运筹学 × 服务设计","topics":["利特尔法则","在制品"]},{"date":"2026-12-29","no":"007","title":"有五个客户，为什么还像只靠一家？","desc":"两家工作室都有五个客户，年收入也一样。一家每位客户贡献两成，另一家的头号客户贡献八成。假如从收入账本里独立、有放回地抽两次，每次随机抽一元钱，两元来自同一客户的概率有多大？","subjects":"产业经济学 × 商业分析","topics":["赫芬达尔指数","有效客户数"]},{"date":"2026-12-30","no":"008","title":"把深圳搬到北纬 60°，地图上会大多少？","desc":"想象从深圳附近取一小块圆形地面，保持实际面积不变，沿经线把它往北搬。地图比例尺和缩放级别固定。到北纬 60°，它还是圆的吗？在图上会占几倍的面积？","subjects":"地图学 × 几何","topics":["墨卡托投影","面积变形"]},{"date":"2026-12-31","no":"009","title":"九个人没改一张票，怎么选出了三部片？","desc":"跨年放映会只剩一个名额。拿着同样的九张选票，调换三部短片的出场顺序，看多数人的选择怎样绕成一个圈。","subjects":"社会选择理论 × 电影策展","topics":["孔多塞悖论","多数偏好的传递性","议程设置","孔多塞胜者"]}]</script>
 <script src="./site.js?v=3"></script>
 <script>(()=>{
-const el=id=>document.getElementById(id),dial=el('dial'),gold=getComputedStyle(dial).getPropertyValue('--accent').trim(),teal='#72cfbb'
-const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
-const label=(x,y,s,size=16)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#fff9eb" font-size="'+size+'">'+s+'</text>'
-const draw=s=>el('diagram').innerHTML=s,num=n=>+n.toFixed(2)
-const show=(a,b)=>{el('outcome').textContent=a;el('detailText').textContent=b}
-function render(){
-const x=+dial.value
-el('valueNow').textContent=x+'°N'
-document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.set===x))
-const rad=Math.PI/180,k=1/Math.cos(x*rad),y=155-99*Math.sin(rad*x),p=155-48*Math.asinh(Math.tan(rad*x))
-let g='<g fill="none" stroke="#75b5a7" stroke-opacity=".6"><circle cx="123" cy="155" r="99"/>'
-for(let i=1;i<=5;i++)g+='<ellipse cx="123" cy="155" rx="'+(99*Math.sin(15*i*rad))+'" ry="99"/>'
-for(let i=-75;i<=75;i+=15){const d=99*Math.cos(i*rad),u=155-99*Math.sin(i*rad),v=155-48*Math.asinh(Math.tan(rad*i));g+='<path d="M'+(123-d)+' '+u+'h'+2*d+' M282 '+v+'h200"/>'}
-for(let i=0;i<=8;i++)g+='<path d="M'+(282+25*i)+' 57V253"/>'
-draw(g+'</g><path stroke="'+gold+'" stroke-width="2" d="M'+(123-99/k)+' '+y+'h'+198/k+' M282 '+p+'h200"/><circle cx="123" cy="'+y+'" r="5" fill="'+gold+'"/><circle cx="382" cy="'+p+'" r="'+(11*k)+'" fill="'+gold+'" fill-opacity=".76" stroke="'+gold+'"/><circle cx="382" cy="155" r="11" fill="none" stroke="white" stroke-dasharray="3 2"/>'+label(123,285,'球面 · 纬线')+label(382,285,'图面 · 虚线为赤道参照',14))
-show(num((k*Math.cos(22.5*rad))**2)+' 倍','相对深圳附近的图上面积 · 相对赤道为 '+num(k*k)+' 倍')
-}
-dial.oninput=render
-document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{dial.value=b.dataset.set;render()})
-render()
+  const names=['星空','潮汐','候鸟']
+  const get=id=>document.getElementById(id)
+  const buttons=[...document.querySelectorAll('[data-pair]')]
+  const change=get('changeOne')
+  let first=1
+  const seen=new Set()
+  function render(){
+    const ballots=['012','012','012','012','120','120','120','201',change.checked?'021':'201']
+    const rounds=get('rounds')
+    rounds.replaceChildren()
+    function play(label,a,b){
+      const votes=ballots.map(order=>order.indexOf(a)<order.indexOf(b)?a:b)
+      const n=votes.filter(i=>i===a).length
+      const row=document.createElement('div')
+      row.className='tally'
+      row.setAttribute('aria-label',label+'，'+names[a]+n+'票，'+names[b]+(9-n)+'票')
+      const heading=document.createElement('div')
+      heading.innerHTML='<b>'+names[a]+' '+n+'</b><small>'+label+'</small><b>'+(9-n)+' '+names[b]+'</b>'
+      row.append(heading)
+      const strip=document.createElement('div')
+      strip.className='slips'
+      votes.forEach((i,j)=>{
+        const tag=document.createElement('span')
+        tag.dataset.pick=i
+        tag.textContent=names[i][0]
+        tag.style.setProperty('--j',j)
+        tag.title='第 '+(j+1)+' 位评委投给《'+names[i]+'》'
+        strip.append(tag)
+      })
+      row.append(strip)
+      rounds.append(row)
+      return n>4?a:b
+    }
+    const survivor=play('首轮',first,(first+1)%3)
+    const final=play('决赛',survivor,(first+2)%3)
+    seen.add(first)
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===first))
+    document.querySelectorAll('[data-film]').forEach((el,i)=>el.classList.toggle('selected',i===final))
+    get('winner').textContent='压轴放映《'+names[final]+'》'
+    get('log').textContent=seen.size<3?'已试 '+seen.size+' / 3 种顺序 · 试试另一场首轮对阵':change.checked?'三种顺序，星空全部胜出。':'三种顺序，三部片各赢一次。'
+    get('changeNote').textContent=change.checked?'第 9 票现为 星空 ＞ 候鸟 ＞ 潮汐':'原始 9 票 · 方格从左到右对应甲组 4 人、乙组 3 人、丙组 2 人'
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>{first=i;render()})
+  change.onchange=()=>{seen.clear();render()}
+  render()
 })()
 </script>
 </body></html>
