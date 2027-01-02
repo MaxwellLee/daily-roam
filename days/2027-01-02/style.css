@@ -1,0 +1,22 @@
+.lab{--accent:#ffdc84;padding:20px 5%;background:linear-gradient(135deg,#162a3a,#11232c 70%)}
+.lab .presets button{font:500 15px sans-serif;min-height:40px}
+.lab .key{display:flex;justify-content:space-between;gap:3px;margin:18px 0 10px}
+.lab .key span:nth-child(2),.lab .ok{color:#91ead0}
+.lab .key span:nth-child(3),.lab .err{color:#ffae95}
+.samples{border-collapse:collapse;width:100%;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.samples th{font-weight:500;color:#c1ced4;font-size:14px}
+.samples th:first-child{width:15%}
+.samples th:nth-last-child(-n+2){width:16%}
+.samples td,.samples th{padding:5px 0;border-bottom:1px solid #bfe1fc1c}
+.samples td i{display:block;max-width:42px;margin:0 auto;font-style:normal;font-weight:bold;border-radius:4px;line-height:1.45;width:87%}
+.samples .train{background:repeating-linear-gradient(-45deg,#314351 0 4px,#435968 4px 6px);color:transparent}
+.samples i.ok{background:#1c504d}
+.samples i.err{background:#613e3a}
+.samples .held{background:#ffdf9112}
+.samples .held th{color:var(--accent)}
+.lab figcaption{padding:16px 0 10px}
+.lab figcaption strong{font:600 clamp(20px,2.1vw,28px)/1.5 var(--mono)}
+.lab fieldset{border:none;padding:0;min-width:0;margin:13px 0 0}
+.lab legend,#memo{font-size:14px;color:#c1ced4;padding:0;line-height:1.7}
+#memo{margin-top:10px}
+@media(max-width:420px){.lab .key span,.lab .samples th{font-size:12px}.lab .presets button{font-size:14px}.samples{font-size:14px}}

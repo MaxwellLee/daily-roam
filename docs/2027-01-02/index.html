@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN" data-date="2027-01-02" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>AI 没看一道题，怎么在测试集拿了满分？ · 认知漫游</title>
+<meta name="description" content="教研组想从作业照片判断新生是否需要补做单位换算练习。这里有 8 名虚拟学生、32 张作业和一个只会认学号的程序。先看它的成绩，再把测试方式从“按照片划分”换成“按学生划分”。">
+<meta property="og:title" content="AI 没看一道题，怎么在测试集拿了满分？ · 认知漫游">
+<meta property="og:description" content="教研组想从作业照片判断新生是否需要补做单位换算练习。这里有 8 名虚拟学生、32 张作业和一个只会认学号的程序。先看它的成绩，再把测试方式从“按照片划分”换成“按学生划分”。">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?v=3">
+<style>.lab{--accent:#ffdc84;padding:20px 5%;background:linear-gradient(135deg,#162a3a,#11232c 70%)}
+.lab .presets button{font:500 15px sans-serif;min-height:40px}
+.lab .key{display:flex;justify-content:space-between;gap:3px;margin:18px 0 10px}
+.lab .key span:nth-child(2),.lab .ok{color:#91ead0}
+.lab .key span:nth-child(3),.lab .err{color:#ffae95}
+.samples{border-collapse:collapse;width:100%;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.samples th{font-weight:500;color:#c1ced4;font-size:14px}
+.samples th:first-child{width:15%}
+.samples th:nth-last-child(-n+2){width:16%}
+.samples td,.samples th{padding:5px 0;border-bottom:1px solid #bfe1fc1c}
+.samples td i{display:block;max-width:42px;margin:0 auto;font-style:normal;font-weight:bold;border-radius:4px;line-height:1.45;width:87%}
+.samples .train{background:repeating-linear-gradient(-45deg,#314351 0 4px,#435968 4px 6px);color:transparent}
+.samples i.ok{background:#1c504d}
+.samples i.err{background:#613e3a}
+.samples .held{background:#ffdf9112}
+.samples .held th{color:var(--accent)}
+.lab figcaption{padding:16px 0 10px}
+.lab figcaption strong{font:600 clamp(20px,2.1vw,28px)/1.5 var(--mono)}
+.lab fieldset{border:none;padding:0;min-width:0;margin:13px 0 0}
+.lab legend,#memo{font-size:14px;color:#c1ced4;padding:0;line-height:1.7}
+#memo{margin-top:10px}
+@media(max-width:420px){.lab .key span,.lab .samples th{font-size:12px}.lab .presets button{font-size:14px}.samples{font-size:14px}}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17.5h1m3 0h1"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.5c5 0 7 12 12 12H21m-3-3 3 3-3 3M3 18h2.5c2.3 0 3.5-2 4.5-3.5m4-5C15.2 7.6 16 6 18 6h3m-3-3 3 3-3 3"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 2.3 8M3.5 4v6h6"/></symbol>
+ <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="5.6" cy="5.5" r="3.2"/><circle cx="5.6" cy="18.5" r="3.2"/><path d="M8 8l13 12M8 16 21 4"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header class="top wrap">
+ <a href="../" class="brand" aria-label="认知漫游，返回最新一期"><img width="39" height="39" src="../mark.svg" alt="">认知漫游</a>
+ <nav aria-label="按日期阅读">
+ <a href="../" class="today">今天</a>
+ <button id="calendar" aria-haspopup="dialog" aria-label="打开日期存档"><svg class="icon"><use href="#i-calendar"/></svg><time datetime="2027-01-02">2027-01-02</time><svg class="icon down"><use href="#i-chevron"/></svg></button>
+ <button id="random" aria-label="随机漫游"><svg class="icon"><use href="#i-shuffle"/></svg><span>随机漫游</span></button>
+ </nav>
+</header>
+<div id="progress"></div><nav class="ribbon wrap" aria-label="相邻日期"></nav><main><article><section class="wrap feature">
+<div class="lead"><div class="issue">N° 011　 /　 机器学习 × 教育测量</div>
+<h1>AI 没看一道题，怎么在测试集拿了满分？</h1><p>教研组想从作业照片判断新生是否需要补做单位换算练习。这里有 8 名虚拟学生、32 张作业和一个只会认学号的程序。先看它的成绩，再把测试方式从“按照片划分”换成“按学生划分”。</p>
+<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
+<figure class="plate lab">
+<div class="presets" aria-label="测试方式"><button data-mode="page" aria-pressed="true">按照片划分</button><button data-mode="person" aria-pressed="false">按学生划分</button></div>
+<div class="key"><span>▧ 训练 24 张</span><span>✓ 测试答对</span><span>× 测试答错</span></div>
+<table class="samples"><thead><tr><th>学号</th><th colspan="4">四张作业</th><th>真实</th><th>预测</th></tr></thead>
+<tbody id="records"></tbody></table>
+<figcaption aria-live="polite"><strong id="points"></strong><span id="context"></span></figcaption>
+<fieldset id="groups" hidden><legend>换一组测试学生</legend>
+<div class="presets"><button data-hold="78">07、08</button><button data-hold="13">01、03</button><button data-hold="24">02、04</button></div></fieldset>
+<p id="memo">每人留一张作业，程序能从另外三张查到标签。</p>
+</figure>
+</section>
+<section class="wrap chap" id="read"><div class="index"><span>01</span>拆开满分</div>
+<div class="prose"><h2>把答案写进一本通讯录</h2>
+<p>给每名学生拍四张不同的作业照片。另做一次独立测验，决定这名学生是否需要补练。这样，同一人的四张照片都对应同一个标签。假设奇数学号需要，偶数学号不需要。“是”表示需要补练。这个简单规律只用来方便你核对，程序不会用奇偶性推断。</p>
+<p>训练时，程序读照片角落的学号，在通讯录里记一行“学号 → 是否补练”。测试时，查得到学号就照抄，查不到一律回答“不需要”。它连题干在哪儿都不知道。</p>
+<p>先给每人留下第四张照片做测试，其余三张用于训练。测试的八张照片都没见过，但八个学号在通讯录里一个不少。<strong>八张全对</strong>。如果你是校长，凭这张成绩单，会让它决定下周哪些新生要补练吗？</p>
+</div></section>
+<section class="wrap chap"><div class="index"><span>02</span>身份混杂</div>
+<div class="prose"><h2>同样八张测试照片，只换谁被留下</h2>
+<p>点“按学生划分”，将 07、08 两人的八张照片全部留作测试。训练集依然有 24 张，测试集依然有 8 张，两个集合里需要补练的比例也都保持一半。唯一被拿走的便利，是测试学生在通讯录里的记录。</p>
+<p>程序现在每次都猜“不需要”。08 的四张全对，07 的四张全错。准确率降到 50%。这里的八次判断只来自<strong>两个新学生</strong>。如果留下的两人都不需要补练呢？先预测，再换一组试试。</p>
+<p>研究者把模型借助可识别个人的特征获得预测优势的现象称为<strong>身份混杂</strong>。一项 2019 年的研究在重复采集的数字健康数据中考察了这种偏差。<sup><a href="#ref1">[1]</a></sup> 这里借用了同一个推理结构。网页中的分数来自查表规则，不能用来估计真实教育模型会掉多少分。</p>
+<details><summary>把姓名和学号裁掉，这个问题就消失了吗？</summary><p>这会让演示里的查表程序失效。不过，真实照片里的字迹、纸张或拍摄背景也可能提供辨认个人的线索。它们是否真的被用到，需要另做实验。评估新生时，可以先按学生分组，确保某个人的全部照片只出现在训练或测试的一边。<sup><a href="#ref2">[2]</a></sup></p></details>
+</div></section>
+<section class="wrap chap"><div class="index"><span>03</span>评估设计</div>
+<div class="prose"><h2>先把“新”字补完整</h2>
+<p>“模型能处理新作业”至少有两种含义。如果要给在读学生预测下周表现，就应按时间保留未来数据，并限定模型只能看见当时已知的信息。如果要服务从未接触过的新生，就要把整个人留出去。两种问题需要不同的测试。</p>
+<p>下次审一份 AI 教学产品的报告，试着把“测试集有两万张图片”改写成“测试集有多少位训练阶段从未见过的学生”。再问一句，哪些人贡献了最多的图片？同一个人多拍十次，可以让按照片计算的准确率更多地反映这个人。</p>
+<p>一种实用做法是轮换留出不同学生组，记录每轮的错例，并分别汇报照片数和人数。scikit-learn 的 <strong>GroupKFold</strong> 可以按组轮换，让同一学生在每一轮里只站在一边。<sup><a href="#ref2">[2]</a></sup> 如果目标还包括跨校推广，就要再检查学校这一层是否也该分开。</p>
+</div></section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources">
+<li id="ref1"><a href="https://pubmed.ncbi.nlm.nih.gov/31633058/" target="_blank" rel="noopener">Detecting the impact of subject characteristics on machine learning-based diagnostic applications</a><small>npj Digital Medicine，2019。研究重复测量中的身份混杂和按记录划分造成的误差低估。</small></li>
+<li id="ref2"><a href="https://scikit-learn.org/stable/modules/cross_validation.html#group-k-fold" target="_blank" rel="noopener">scikit-learn · Cross-validation: Group K-fold</a><small>同一受试者贡献多条样本时，按组隔离训练集与测试集的原理与示例。</small></li>
+</ol></section>
+<section class="wrap chap" id="quiz"><div class="index"><span>04</span>自测</div><div>
+<div class="quizTop"><h2>换个条件再判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+<div class="question" data-answer="0"><h3>1. 每人留第 4 张作业做测试，训练阶段没出现过的测试学生有几人？</h3>
+<div class="answers"><button><span>A</span>0 人</button><button><span>B</span>2 人</button><button><span>C</span>8 人</button></div>
+<p class="feedback" hidden><strong></strong> 照片是新的，八个学号都已出现。</p></div>
+<div class="question" data-answer="1"><h3>2. 若只留出 01 和 03 两人的全部照片，查表程序能答对几张？</h3>
+<div class="answers"><button><span>A</span>4 张</button><button><span>B</span>0 张</button><button><span>C</span>8 张</button></div>
+<p class="feedback" hidden><strong></strong> 两个人都需要补练，查不到时却都被判为不需要。</p></div>
+<div class="question" data-answer="2"><h3>3. 要估计模型在一所从未接触过的新学校的表现，哪种留出方式最贴近目标？</h3>
+<div class="answers"><button><span>A</span>随机留照片</button><button><span>B</span>每校留两名学生</button><button><span>C</span>整所学校留出</button></div>
+<p class="feedback" hidden><strong></strong> 整校留出才会同时隔离该校的学生与学校环境。单所学校的结果仍有局限。</p></div>
+<p id="advice" data-pass="再看留出两名偶数学号的情形。程序即使没有认出任何人，也可以靠单一答案得满分。" data-retry="选“按学生划分”，先看哪两行没有训练照片，再逐行比较“真实”和“预测”。"></p></div></section>
+</article></main><aside id="moreDays" class="wrap"></aside>
+<footer class="wrap"><span>认知漫游　/　No. 011</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
+<dialog id="archive" aria-labelledby="archiveTitle">
+ <div class="dialogTop"><strong id="archiveTitle">按日期阅读</strong><button id="closeDialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <div class="month"><button aria-label="上一个有文章的月份" id="prev">←</button><b id="month"></b><button aria-label="下一个有文章的月份" id="next">→</button></div>
+ <div id="grid"></div><div id="entries"></div>
+</dialog>
+<div role="status" id="notice" hidden></div>
+<script type="application/json" id="catalog">[{"date":"2026-12-23","no":"001","title":"剪断绳子，重物会往哪走？","desc":"先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。","subjects":"物理学 × 博弈论","topics":["布雷斯悖论","弹簧串并联","交通网络的用户均衡","局部激励与系统表现"]},{"date":"2026-12-24","no":"002","title":"两件事你都做得更快，该把哪件交出去？","desc":"一个下午，两位老师各有 60 分钟。甲写一道题要 10 分钟，画一张图要 5 分钟。乙分别要 30 分钟和 10 分钟。要交付 6 张图，剩下的时间尽量多写题。你会把图交给谁？","subjects":"经济学 × 教研协作","topics":["比较优势","机会成本"]},{"date":"2026-12-25","no":"003","title":"两块灰，哪一块更亮？","desc":"先别动滑块。盯住两个小方块，挑出看起来更亮的那块。假如你要用这两块灰在深色和浅色课件里表示同一份数据，学生也会把它们看成一样吗？","subjects":"视觉科学 × 信息设计","topics":["同时亮度对比","视觉参照"]},{"date":"2026-12-26","no":"004","title":"一条消息，接力五位听众还剩多少真？","desc":"在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。","subjects":"认知心理学 × 信息论 × 教育传播","topics":["记忆重构","选择性信息压缩","率失真权衡","事实与情绪的传播"]},{"date":"2026-12-27","no":"005","title":"检测器说99%准确，阳性就有99%概率吗？","desc":"通过十万件产品的交互式检测表，调整缺陷率、灵敏度和特异度，算出一次阳性真正代表什么。","subjects":"概率统计 × 工程质检","topics":["条件概率","贝叶斯更新","基率与阳性预测值","灵敏度和特异度"]},{"date":"2026-12-28","no":"006","title":"改一份作业只要五分钟，为什么要等三天？","desc":"假设一个批改组长期每天收 40 份、交回 40 份。老师给一份作业写反馈只用 5 分钟，学生从提交到拿回却平均要 3 天。打开系统，平均会有多少份作业还没交回？","subjects":"运筹学 × 服务设计","topics":["利特尔法则","在制品"]},{"date":"2026-12-29","no":"007","title":"有五个客户，为什么还像只靠一家？","desc":"两家工作室都有五个客户，年收入也一样。一家每位客户贡献两成，另一家的头号客户贡献八成。假如从收入账本里独立、有放回地抽两次，每次随机抽一元钱，两元来自同一客户的概率有多大？","subjects":"产业经济学 × 商业分析","topics":["赫芬达尔指数","有效客户数"]},{"date":"2026-12-30","no":"008","title":"把深圳搬到北纬 60°，地图上会大多少？","desc":"想象从深圳附近取一小块圆形地面，保持实际面积不变，沿经线把它往北搬。地图比例尺和缩放级别固定。到北纬 60°，它还是圆的吗？在图上会占几倍的面积？","subjects":"地图学 × 几何","topics":["墨卡托投影","面积变形"]},{"date":"2026-12-31","no":"009","title":"九个人没改一张票，怎么选出了三部片？","desc":"跨年放映会只剩一个名额。拿着同样的九张选票，调换三部短片的出场顺序，看多数人的选择怎样绕成一个圈。","subjects":"社会选择理论 × 电影策展","topics":["孔多塞悖论","多数偏好的传递性","议程设置","孔多塞胜者"]},{"date":"2027-01-01","no":"010","title":"一年里，地球比日历多转了哪一圈？","desc":"假设你在一颗虚拟行星的赤道上开了一家日晷店。它绕太阳公转一周，自己也同向转了五圈。从正午开门，到一年后同一时刻，店门口的影子会再消失几次？","subjects":"天文学 × 相对运动","topics":["恒星日与太阳日","相对角速度","同步自转"]},{"date":"2027-01-02","no":"011","title":"AI 没看一道题，怎么在测试集拿了满分？","desc":"教研组想从作业照片判断新生是否需要补做单位换算练习。这里有 8 名虚拟学生、32 张作业和一个只会认学号的程序。先看它的成绩，再把测试方式从“按照片划分”换成“按学生划分”。","subjects":"机器学习 × 教育测量","topics":["身份混杂","按组划分测试集","泛化对象","负对照"]}]</script>
+<script src="../site.js?v=3"></script>
+<script>(()=>{
+const el=id=>document.getElementById(id)
+const modes=[...document.querySelectorAll('[data-mode]')]
+const pairs=[...document.querySelectorAll('[data-hold]')]
+let byStudent=false,hold='78'
+function render(){
+ const students=Array.from({length:8},(_,i)=>i+1)
+ const all=students.flatMap(id=>Array.from({length:4},(_,page)=>({
+   id,needs:id%2===1,test:byStudent?hold.includes(String(id)):page===3
+ })))
+ const book=new Map(all.filter(x=>!x.test).map(x=>[x.id,x.needs]))
+ const predict=id=>book.get(id)??false
+ const label=x=>x?'是':'否'
+ const test=all.filter(x=>x.test)
+ const right=test.filter(x=>predict(x.id)===x.needs).length
+ const unseen=new Set(test.filter(x=>!book.has(x.id)).map(x=>x.id)).size
+ el('records').innerHTML=students.map(id=>{
+   const row=all.filter(x=>x.id===id),hasTest=row.some(x=>x.test)
+   const good=predict(id)===row[0].needs
+   const cells=row.map(x=>x.test?
+     '<td><i class="'+(good?'ok':'err')+'" aria-label="'+(good?'答对':'答错')+'">'+(good?'✓':'×')+'</i></td>':
+     '<td><i class="train" aria-label="训练">·</i></td>').join('')
+   return '<tr class="'+(!book.has(id)?'held':'')+'"><th scope="row">0'+id+'</th>'+cells+'<td>'+label(row[0].needs)+'</td><td class="'+(hasTest?(good?'ok':'err'):'')+'">'+(hasTest?label(predict(id)):'—')+'</td></tr>'
+ }).join('')
+ el('points').textContent=right+' / '+test.length+' 张答对 · '+(100*right/test.length)+'%'
+ el('context').textContent='测试涉及 '+new Set(test.map(x=>x.id)).size+' 人，其中训练时未见过 '+unseen+' 人。'
+ el('groups').hidden=!byStudent
+ el('memo').textContent=byStudent?'未见过的学号统一预测“否”。破折号表示该生没有测试照片。':'每人留一张作业，程序能从另外三张查到标签。'
+ modes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===(byStudent?'person':'page')))
+ pairs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.hold===hold))
+}
+modes.forEach(b=>b.onclick=()=>{byStudent=b.dataset.mode==='person';hold='78';render()})
+pairs.forEach(b=>b.onclick=()=>{hold=b.dataset.hold;render()})
+render()
+})()
+</script>
+</body></html>

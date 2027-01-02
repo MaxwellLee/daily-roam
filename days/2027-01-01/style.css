@@ -1,0 +1,9 @@
+.orbit{--accent:#ffd17b;background:radial-gradient(ellipse at 50% 32%,#243e60,#0e192d 70%)}
+.orbit button{min-height:38px;font-family:inherit}
+.orbit .legend{display:flex;justify-content:space-between}
+.orbit .legend span:last-child{color:var(--accent)}
+.orbit figcaption strong{font:650 clamp(17px,2vw,25px)/1.6 var(--serif)}
+.orbit #animateYear{display:block;width:100%;color:#ffe0a0;margin-top:8px;font-size:15px}
+.orbit button:disabled{opacity:.4}
+.orbit .presets button:not(:disabled):hover{color:#102829}
+@media(max-width:460px){.orbit{padding-inline:4%}.orbit .presets button{font-size:12px;padding-inline:1px}.orbit .presets{gap:4px}}

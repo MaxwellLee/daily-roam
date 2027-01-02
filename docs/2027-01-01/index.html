@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN" data-date="2027-01-01" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>一年里，地球比日历多转了哪一圈？ · 认知漫游</title>
+<meta name="description" content="假设你在一颗虚拟行星的赤道上开了一家日晷店。它绕太阳公转一周，自己也同向转了五圈。从正午开门，到一年后同一时刻，店门口的影子会再消失几次？">
+<meta property="og:title" content="一年里，地球比日历多转了哪一圈？ · 认知漫游">
+<meta property="og:description" content="假设你在一颗虚拟行星的赤道上开了一家日晷店。它绕太阳公转一周，自己也同向转了五圈。从正午开门，到一年后同一时刻，店门口的影子会再消失几次？">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?v=3">
+<style>.orbit{--accent:#ffd17b;background:radial-gradient(ellipse at 50% 32%,#243e60,#0e192d 70%)}
+.orbit button{min-height:38px;font-family:inherit}
+.orbit .legend{display:flex;justify-content:space-between}
+.orbit .legend span:last-child{color:var(--accent)}
+.orbit figcaption strong{font:650 clamp(17px,2vw,25px)/1.6 var(--serif)}
+.orbit #animateYear{display:block;width:100%;color:#ffe0a0;margin-top:8px;font-size:15px}
+.orbit button:disabled{opacity:.4}
+.orbit .presets button:not(:disabled):hover{color:#102829}
+@media(max-width:460px){.orbit{padding-inline:4%}.orbit .presets button{font-size:12px;padding-inline:1px}.orbit .presets{gap:4px}}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17.5h1m3 0h1"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.5c5 0 7 12 12 12H21m-3-3 3 3-3 3M3 18h2.5c2.3 0 3.5-2 4.5-3.5m4-5C15.2 7.6 16 6 18 6h3m-3-3 3 3-3 3"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 2.3 8M3.5 4v6h6"/></symbol>
+ <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="5.6" cy="5.5" r="3.2"/><circle cx="5.6" cy="18.5" r="3.2"/><path d="M8 8l13 12M8 16 21 4"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header class="top wrap">
+ <a href="../" class="brand" aria-label="认知漫游，返回最新一期"><img width="39" height="39" src="../mark.svg" alt="">认知漫游</a>
+ <nav aria-label="按日期阅读">
+ <a href="../" class="today">今天</a>
+ <button id="calendar" aria-haspopup="dialog" aria-label="打开日期存档"><svg class="icon"><use href="#i-calendar"/></svg><time datetime="2027-01-01">2027-01-01</time><svg class="icon down"><use href="#i-chevron"/></svg></button>
+ <button id="random" aria-label="随机漫游"><svg class="icon"><use href="#i-shuffle"/></svg><span>随机漫游</span></button>
+ </nav>
+</header>
+<div id="progress"></div><nav class="ribbon wrap" aria-label="相邻日期"></nav><main><article><section class="wrap feature">
+<div class="lead"><div class="issue">N° 010　 /　 天文学 × 相对运动</div>
+<h1>一年里，地球比日历多转了哪一圈？</h1><p>假设你在一颗虚拟行星的赤道上开了一家日晷店。它绕太阳公转一周，自己也同向转了五圈。从正午开门，到一年后同一时刻，店门口的影子会再消失几次？</p>
+<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
+<figure class="plate orbit">
+<div class="presets" id="model"><button data-n="5" aria-pressed="true">一年自转五圈</button><button data-n="1" aria-pressed="false">同步自转</button></div>
+<svg id="sky" viewBox="0 0 416 316" role="img" aria-label="从北方俯看，行星绕太阳逆时针运动。白针从行星中心指向店门，金线指向太阳。">
+<defs><radialGradient id="halo"><stop stop-color="#ffbc57" stop-opacity=".6"/><stop offset="1" stop-color="#f89c28" stop-opacity="0"/></radialGradient></defs>
+<circle cx="208" cy="158" r="107" stroke="#819ebe" fill="none" stroke-dasharray="2 5"/>
+<path d="M169 57l-9 5 11 1M246 259l10-5-12-1" fill="#91aec5"/>
+<path d="M17 37h64m-15-8 15 8-15 8" fill="none" stroke="#fff" transform="rotate(180 49 37)"/>
+<text x="10" y="65" fill="#d5e0ef" font-size="17">远星方向</text>
+<circle cx="208" cy="158" r="68" fill="url(#halo)"/><circle cx="208" cy="158" r="23" fill="#ffd17b"/>
+<g id="planet">
+<circle r="25" fill="#4b749b"/><path d="M0-25A25 25 0 0 0 0 25Z" fill="#8cd3d9"/>
+<path d="M0 0H-82" stroke="#ffcd67" stroke-width="3"/>
+<path d="M-78 -5l-9 5 9 5Z" fill="#ffcd67"/>
+<g id="hand"><path d="M0 0H-43" stroke="#fff" stroke-width="3"/><circle cx="-25" r="6" fill="#fff" stroke="#213554" stroke-width="2"/></g></g>
+</svg>
+<div class="legend"><span>● 白点为店门</span><span>金线指向太阳</span></div>
+<figcaption><strong id="result"></strong><span id="angles"></span></figcaption>
+<label for="dial">公转进度<output id="percent"></output></label>
+<input type="range" min="0" max="1000" value="200" id="dial">
+<div class="presets" id="moments"><button data-t="0">起点</button><button data-t="200">转满一圈</button><button data-t="250">下个正午</button><button data-t="1000">年末</button></div>
+<button id="animateYear">▶ 播放一整年</button>
+</figure>
+</section>
+<section class="wrap chap" id="read"><div class="index"><span>01</span>参照方向</div>
+<div class="prose"><h2>先让它转完一圈，别急着翻日历</h2>
+<p>把图里的白点当成店门。模型中轨道是圆的，自转轴垂直于轨道面，公转和自转都匀速。白点正对太阳时，阳光从头顶直射，竖杆的影子缩到脚下。这个时刻记为正午。</p>
+<p>点“转满一圈”。白针又指向画面左侧，和出发时完全一样。远处的星星可以为你作证，行星的确转了 360°。可是这一圈花掉了全年的五分之一，行星也已沿轨道走了 <strong>72°</strong>。金线指着太阳，白针还没追上它。</p>
+<p>现在点“下个正午”。白针终于跟金线重合。看看计数器，为什么要转到 1.25 圈，明明刚才只差 72°？</p>
+<details><summary>把漏算的那一小段找回来</summary><p>如果白针再转 72°，太阳方向也会前进 14.4°。两者每走相同一段时间，白针走五份，金线走一份，只追回四份。要追回 72°，白针得走 90°，金线走 18°。于是总共转过 450°，也就是 1.25 圈。</p></details>
+</div></section>
+<section class="wrap chap"><div class="index"><span>02</span>相对角速度</div>
+<div class="prose"><h2>把天文台搬到操场上</h2>
+<p>两个人同向跑圈，快的人跑五圈，慢的人跑一圈。问快的人从背后追上慢的人几次，你大概会直接做减法。这里的两名跑者，就是店门朝向和从行星看太阳的方向。</p>
+<p>一个公转周期里，白针相对远星转五圈，金线相对远星转一圈。两者相差四圈，所以除去起始那次，正午又出现了<strong>四次</strong>。那一圈差额，正好是太阳方向绕完的一圈。</p>
+<p>换回地球，相对远星转一圈所需的时间近似为一个恒星日，约 23 小时 56 分 4 秒。日常用的平太阳日为 24 小时。地球同向公转，转满一圈后还要再转一点，太阳平均才会回到同一条子午线上。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></p>
+<p>用约 365.24 个平太阳日的回归年来估算，对应约 366.24 个恒星日。两个数字都带小数，别把它们直接当成某个公历年里完整的自转次数。真实地球还有地轴倾斜和轨道偏心，两个实际正午的间隔也会变化。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref3">[3]</a></sup></p>
+</div></section>
+<section class="wrap chap"><div class="index"><span>03</span>极端情况</div>
+<div class="prose"><h2>一年只转一圈，店里几点关门？</h2>
+<p>把模型切换到“同步自转”。先猜一猜，白点会经历一个漫长的昼夜，还是一直晒着太阳？再播放一整年。</p>
+<details><summary>看白针在两套参照下的运动</summary><p>白针相对远星转完了一圈，对太阳的夹角始终为零。店门一直朝着太阳，正午持续着，没经历从一次正午到下一次正午的完整循环。计数器显示零个完整太阳日。</p><p>在课堂上可以让一个学生面朝圆心，沿圆周走一圈。问他是否转了身，再让贴着教室墙壁的另一位学生回答。只要说清楚“相对谁”，两个观察结果就能同时成立。</p></details>
+</div></section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources">
+<li id="ref1"><a href="https://mechref.engr.illinois.edu/dyn/aov.html" target="_blank" rel="noopener">伊利诺伊大学 · Celestial velocities</a><small>Solar and sidereal time 一节用轨道图解释每年相差一圈，也区分恒星年与回归年。本文五圈行星为自设模型。</small></li>
+<li id="ref2"><a href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener">NASA 喷气推进实验室 · Astrodynamic Parameters</a><small>参数表列出的平均恒星日为 86,164.09054 秒。</small></li>
+<li id="ref3"><a href="https://astro.unl.edu/naap/motion3/sidereal_synodic.html" target="_blank" rel="noopener">内布拉斯加大学林肯分校 · Sidereal vs. Synodic</a><small>平太阳日、恒星日及回归年的换算。</small></li>
+</ol></section>
+<section class="wrap chap" id="quiz"><div class="index"><span>04</span>自测</div><div>
+<div class="quizTop"><h2>换个条件再判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+<div class="question" data-answer="1"><h3>1. 按五圈模型，从起点走过全年 20% 时，白针落后太阳方向多少？</h3>
+<div class="answers"><button><span>A</span>18°</button><button><span>B</span>72°</button><button><span>C</span>90°</button></div>
+<p class="feedback" hidden><strong></strong> 白针刚好转满一圈，太阳方向走了 360° × 20% = 72°。</p></div>
+<div class="question" data-answer="0"><h3>2. 另一颗行星匀速同向自转 9 圈，恰好公转一周。经历几个完整太阳日？</h3>
+<div class="answers"><button><span>A</span>8 个</button><button><span>B</span>9 个</button><button><span>C</span>10 个</button></div>
+<p class="feedback" hidden><strong></strong> 两个方向的相对圈数为 9 − 1 = 8。</p></div>
+<div class="question" data-answer="2"><h3>3. 同步自转模型中走过半年，白针相对远星转过多少？</h3>
+<div class="answers"><button><span>A</span>0°</button><button><span>B</span>90°</button><button><span>C</span>180°</button></div>
+<p class="feedback" hidden><strong></strong> 公转和自转都走完半圈。白针对太阳的夹角才是一直为零。</p></div>
+<p id="advice" data-pass="再试一次反向跑圈。若白针反转五圈，金线仍正转一圈，两者相对转过六圈。" data-retry="回到上方依次点“起点”“转满一圈”“下个正午”，只看白针和金线是否重合。"></p></div></section>
+</article></main><aside id="moreDays" class="wrap"></aside>
+<footer class="wrap"><span>认知漫游　/　No. 010</span><a href="#top" onclick="window.scrollTo({top:0});return false">返回顶部 ↑</a></footer>
+<dialog id="archive" aria-labelledby="archiveTitle">
+ <div class="dialogTop"><strong id="archiveTitle">按日期阅读</strong><button id="closeDialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <div class="month"><button aria-label="上一个有文章的月份" id="prev">←</button><b id="month"></b><button aria-label="下一个有文章的月份" id="next">→</button></div>
+ <div id="grid"></div><div id="entries"></div>
+</dialog>
+<div role="status" id="notice" hidden></div>
+<script type="application/json" id="catalog">[{"date":"2026-12-23","no":"001","title":"剪断绳子，重物会往哪走？","desc":"先剪断一根承重绳，再封闭一条城市捷径。用弹簧、砝码和通勤时间，亲手试出布雷斯悖论成立的条件。","subjects":"物理学 × 博弈论","topics":["布雷斯悖论","弹簧串并联","交通网络的用户均衡","局部激励与系统表现"]},{"date":"2026-12-24","no":"002","title":"两件事你都做得更快，该把哪件交出去？","desc":"一个下午，两位老师各有 60 分钟。甲写一道题要 10 分钟，画一张图要 5 分钟。乙分别要 30 分钟和 10 分钟。要交付 6 张图，剩下的时间尽量多写题。你会把图交给谁？","subjects":"经济学 × 教研协作","topics":["比较优势","机会成本"]},{"date":"2026-12-25","no":"003","title":"两块灰，哪一块更亮？","desc":"先别动滑块。盯住两个小方块，挑出看起来更亮的那块。假如你要用这两块灰在深色和浅色课件里表示同一份数据，学生也会把它们看成一样吗？","subjects":"视觉科学 × 信息设计","topics":["同时亮度对比","视觉参照"]},{"date":"2026-12-26","no":"004","title":"一条消息，接力五位听众还剩多少真？","desc":"在互动的记忆接力里，调整听众的记忆容量和传播目的，看时间、地点、重点与故事感怎样取舍。","subjects":"认知心理学 × 信息论 × 教育传播","topics":["记忆重构","选择性信息压缩","率失真权衡","事实与情绪的传播"]},{"date":"2026-12-27","no":"005","title":"检测器说99%准确，阳性就有99%概率吗？","desc":"通过十万件产品的交互式检测表，调整缺陷率、灵敏度和特异度，算出一次阳性真正代表什么。","subjects":"概率统计 × 工程质检","topics":["条件概率","贝叶斯更新","基率与阳性预测值","灵敏度和特异度"]},{"date":"2026-12-28","no":"006","title":"改一份作业只要五分钟，为什么要等三天？","desc":"假设一个批改组长期每天收 40 份、交回 40 份。老师给一份作业写反馈只用 5 分钟，学生从提交到拿回却平均要 3 天。打开系统，平均会有多少份作业还没交回？","subjects":"运筹学 × 服务设计","topics":["利特尔法则","在制品"]},{"date":"2026-12-29","no":"007","title":"有五个客户，为什么还像只靠一家？","desc":"两家工作室都有五个客户，年收入也一样。一家每位客户贡献两成，另一家的头号客户贡献八成。假如从收入账本里独立、有放回地抽两次，每次随机抽一元钱，两元来自同一客户的概率有多大？","subjects":"产业经济学 × 商业分析","topics":["赫芬达尔指数","有效客户数"]},{"date":"2026-12-30","no":"008","title":"把深圳搬到北纬 60°，地图上会大多少？","desc":"想象从深圳附近取一小块圆形地面，保持实际面积不变，沿经线把它往北搬。地图比例尺和缩放级别固定。到北纬 60°，它还是圆的吗？在图上会占几倍的面积？","subjects":"地图学 × 几何","topics":["墨卡托投影","面积变形"]},{"date":"2026-12-31","no":"009","title":"九个人没改一张票，怎么选出了三部片？","desc":"跨年放映会只剩一个名额。拿着同样的九张选票，调换三部短片的出场顺序，看多数人的选择怎样绕成一个圈。","subjects":"社会选择理论 × 电影策展","topics":["孔多塞悖论","多数偏好的传递性","议程设置","孔多塞胜者"]},{"date":"2027-01-01","no":"010","title":"一年里，地球比日历多转了哪一圈？","desc":"假设你在一颗虚拟行星的赤道上开了一家日晷店。它绕太阳公转一周，自己也同向转了五圈。从正午开门，到一年后同一时刻，店门口的影子会再消失几次？","subjects":"天文学 × 相对运动","topics":["恒星日与太阳日","相对角速度","同步自转"]},{"date":"2027-01-02","no":"011","title":"AI 没看一道题，怎么在测试集拿了满分？","desc":"教研组想从作业照片判断新生是否需要补做单位换算练习。这里有 8 名虚拟学生、32 张作业和一个只会认学号的程序。先看它的成绩，再把测试方式从“按照片划分”换成“按学生划分”。","subjects":"机器学习 × 教育测量","topics":["身份混杂","按组划分测试集","泛化对象","负对照"]}]</script>
+<script src="../site.js?v=3"></script>
+<script>(()=>{
+const el=id=>document.getElementById(id),dial=el('dial'),play=el('animateYear')
+const modes=[...document.querySelectorAll('[data-n]')],points=[...document.querySelectorAll('[data-t]')]
+let spins=5,frame=null
+const fmt=n=>Number(n.toFixed(3))
+function render(){
+ const v=+dial.value,t=v/1000,deg=360*t,rel=(spins-1)*v
+ el('planet').setAttribute('transform','translate(208 158) rotate('+(-deg)+') translate(107 0)')
+ el('hand').setAttribute('transform','rotate('+(-deg*(spins-1))+')')
+ el('result').textContent='自转 '+fmt(spins*t)+' 圈 · 完整太阳日 '+Math.floor(rel/1000)+' 个'
+ el('angles').textContent=spins===1?'店门一直正对太阳，尚未形成昼夜交替。':rel%1000===0?'白针与金线重合，店门正对太阳。':'白针再相对金线前进 '+fmt((1000-rel%1000)*.36)+'° 就到正午。'
+ el('percent').textContent=fmt(v/10)+'%'
+ dial.setAttribute('aria-valuetext',el('percent').textContent)
+ points.forEach(b=>b.setAttribute('aria-pressed',!b.disabled&&+b.dataset.t===v))
+}
+function stop(){
+ if(frame!==null)cancelAnimationFrame(frame)
+ frame=null;play.textContent='▶ 播放一整年'
+}
+play.onclick=()=>{
+ if(frame!==null){stop();return}
+ let start
+ function tick(now){
+  start??=now
+  dial.value=Math.min(1000,Math.floor((now-start)/12));render()
+  if(+dial.value===1000)stop()
+  else frame=requestAnimationFrame(tick)
+ }
+ play.textContent='Ⅱ 停在这里'
+ frame=requestAnimationFrame(tick)
+}
+dial.oninput=()=>{stop();render()}
+points.forEach(b=>b.onclick=()=>{stop();dial.value=b.dataset.t;render()})
+modes.forEach(b=>b.onclick=()=>{
+ stop();spins=+b.dataset.n
+ modes.forEach(m=>m.setAttribute('aria-pressed',m===b))
+ points[1].disabled=points[2].disabled=spins===1
+ dial.value=spins===1?0:200;render()
+})
+render()
+})()
+</script>
+</body></html>

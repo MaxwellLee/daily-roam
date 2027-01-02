@@ -1,0 +1,63 @@
+<section class="wrap feature">
+<div class="lead"><div class="issue">N° @number　 /　 天文学 × 相对运动</div>
+<h1>一年里，地球比日历多转了哪一圈？</h1><p>假设你在一颗虚拟行星的赤道上开了一家日晷店。它绕太阳公转一周，自己也同向转了五圈。从正午开门，到一年后同一时刻，店门口的影子会再消失几次？</p>
+<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
+<figure class="plate orbit">
+<div class="presets" id="model"><button data-n="5" aria-pressed="true">一年自转五圈</button><button data-n="1" aria-pressed="false">同步自转</button></div>
+<svg id="sky" viewBox="0 0 416 316" role="img" aria-label="从北方俯看，行星绕太阳逆时针运动。白针从行星中心指向店门，金线指向太阳。">
+<defs><radialGradient id="halo"><stop stop-color="#ffbc57" stop-opacity=".6"/><stop offset="1" stop-color="#f89c28" stop-opacity="0"/></radialGradient></defs>
+<circle cx="208" cy="158" r="107" stroke="#819ebe" fill="none" stroke-dasharray="2 5"/>
+<path d="M169 57l-9 5 11 1M246 259l10-5-12-1" fill="#91aec5"/>
+<path d="M17 37h64m-15-8 15 8-15 8" fill="none" stroke="#fff" transform="rotate(180 49 37)"/>
+<text x="10" y="65" fill="#d5e0ef" font-size="17">远星方向</text>
+<circle cx="208" cy="158" r="68" fill="url(#halo)"/><circle cx="208" cy="158" r="23" fill="#ffd17b"/>
+<g id="planet">
+<circle r="25" fill="#4b749b"/><path d="M0-25A25 25 0 0 0 0 25Z" fill="#8cd3d9"/>
+<path d="M0 0H-82" stroke="#ffcd67" stroke-width="3"/>
+<path d="M-78 -5l-9 5 9 5Z" fill="#ffcd67"/>
+<g id="hand"><path d="M0 0H-43" stroke="#fff" stroke-width="3"/><circle cx="-25" r="6" fill="#fff" stroke="#213554" stroke-width="2"/></g></g>
+</svg>
+<div class="legend"><span>● 白点为店门</span><span>金线指向太阳</span></div>
+<figcaption><strong id="result"></strong><span id="angles"></span></figcaption>
+<label for="dial">公转进度<output id="percent"></output></label>
+<input type="range" min="0" max="1000" value="200" id="dial">
+<div class="presets" id="moments"><button data-t="0">起点</button><button data-t="200">转满一圈</button><button data-t="250">下个正午</button><button data-t="1000">年末</button></div>
+<button id="animateYear">▶ 播放一整年</button>
+</figure>
+</section>
+<section class="wrap chap" id="read"><div class="index"><span>01</span>参照方向</div>
+<div class="prose"><h2>先让它转完一圈，别急着翻日历</h2>
+<p>把图里的白点当成店门。模型中轨道是圆的，自转轴垂直于轨道面，公转和自转都匀速。白点正对太阳时，阳光从头顶直射，竖杆的影子缩到脚下。这个时刻记为正午。</p>
+<p>点“转满一圈”。白针又指向画面左侧，和出发时完全一样。远处的星星可以为你作证，行星的确转了 360°。可是这一圈花掉了全年的五分之一，行星也已沿轨道走了 <strong>72°</strong>。金线指着太阳，白针还没追上它。</p>
+<p>现在点“下个正午”。白针终于跟金线重合。看看计数器，为什么要转到 1.25 圈，明明刚才只差 72°？</p>
+<details><summary>把漏算的那一小段找回来</summary><p>如果白针再转 72°，太阳方向也会前进 14.4°。两者每走相同一段时间，白针走五份，金线走一份，只追回四份。要追回 72°，白针得走 90°，金线走 18°。于是总共转过 450°，也就是 1.25 圈。</p></details>
+</div></section>
+<section class="wrap chap"><div class="index"><span>02</span>相对角速度</div>
+<div class="prose"><h2>把天文台搬到操场上</h2>
+<p>两个人同向跑圈，快的人跑五圈，慢的人跑一圈。问快的人从背后追上慢的人几次，你大概会直接做减法。这里的两名跑者，就是店门朝向和从行星看太阳的方向。</p>
+<p>一个公转周期里，白针相对远星转五圈，金线相对远星转一圈。两者相差四圈，所以除去起始那次，正午又出现了<strong>四次</strong>。那一圈差额，正好是太阳方向绕完的一圈。</p>
+<p>换回地球，相对远星转一圈所需的时间近似为一个恒星日，约 23 小时 56 分 4 秒。日常用的平太阳日为 24 小时。地球同向公转，转满一圈后还要再转一点，太阳平均才会回到同一条子午线上。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></p>
+<p>用约 365.24 个平太阳日的回归年来估算，对应约 366.24 个恒星日。两个数字都带小数，别把它们直接当成某个公历年里完整的自转次数。真实地球还有地轴倾斜和轨道偏心，两个实际正午的间隔也会变化。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref3">[3]</a></sup></p>
+</div></section>
+<section class="wrap chap"><div class="index"><span>03</span>极端情况</div>
+<div class="prose"><h2>一年只转一圈，店里几点关门？</h2>
+<p>把模型切换到“同步自转”。先猜一猜，白点会经历一个漫长的昼夜，还是一直晒着太阳？再播放一整年。</p>
+<details><summary>看白针在两套参照下的运动</summary><p>白针相对远星转完了一圈，对太阳的夹角始终为零。店门一直朝着太阳，正午持续着，没经历从一次正午到下一次正午的完整循环。计数器显示零个完整太阳日。</p><p>在课堂上可以让一个学生面朝圆心，沿圆周走一圈。问他是否转了身，再让贴着教室墙壁的另一位学生回答。只要说清楚“相对谁”，两个观察结果就能同时成立。</p></details>
+</div></section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources">
+<li id="ref1"><a href="https://mechref.engr.illinois.edu/dyn/aov.html" target="_blank" rel="noopener">伊利诺伊大学 · Celestial velocities</a><small>Solar and sidereal time 一节用轨道图解释每年相差一圈，也区分恒星年与回归年。本文五圈行星为自设模型。</small></li>
+<li id="ref2"><a href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener">NASA 喷气推进实验室 · Astrodynamic Parameters</a><small>参数表列出的平均恒星日为 86,164.09054 秒。</small></li>
+<li id="ref3"><a href="https://astro.unl.edu/naap/motion3/sidereal_synodic.html" target="_blank" rel="noopener">内布拉斯加大学林肯分校 · Sidereal vs. Synodic</a><small>平太阳日、恒星日及回归年的换算。</small></li>
+</ol></section>
+<section class="wrap chap" id="quiz"><div class="index"><span>04</span>自测</div><div>
+<div class="quizTop"><h2>换个条件再判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+<div class="question" data-answer="1"><h3>1. 按五圈模型，从起点走过全年 20% 时，白针落后太阳方向多少？</h3>
+<div class="answers"><button><span>A</span>18°</button><button><span>B</span>72°</button><button><span>C</span>90°</button></div>
+<p class="feedback" hidden><strong></strong> 白针刚好转满一圈，太阳方向走了 360° × 20% = 72°。</p></div>
+<div class="question" data-answer="0"><h3>2. 另一颗行星匀速同向自转 9 圈，恰好公转一周。经历几个完整太阳日？</h3>
+<div class="answers"><button><span>A</span>8 个</button><button><span>B</span>9 个</button><button><span>C</span>10 个</button></div>
+<p class="feedback" hidden><strong></strong> 两个方向的相对圈数为 9 − 1 = 8。</p></div>
+<div class="question" data-answer="2"><h3>3. 同步自转模型中走过半年，白针相对远星转过多少？</h3>
+<div class="answers"><button><span>A</span>0°</button><button><span>B</span>90°</button><button><span>C</span>180°</button></div>
+<p class="feedback" hidden><strong></strong> 公转和自转都走完半圈。白针对太阳的夹角才是一直为零。</p></div>
+<p id="advice" data-pass="再试一次反向跑圈。若白针反转五圈，金线仍正转一圈，两者相对转过六圈。" data-retry="回到上方依次点“起点”“转满一圈”“下个正午”，只看白针和金线是否重合。"></p></div></section>

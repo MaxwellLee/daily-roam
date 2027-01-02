@@ -1,0 +1,50 @@
+<section class="wrap feature">
+<div class="lead"><div class="issue">N° @number　 /　 机器学习 × 教育测量</div>
+<h1>AI 没看一道题，怎么在测试集拿了满分？</h1><p>教研组想从作业照片判断新生是否需要补做单位换算练习。这里有 8 名虚拟学生、32 张作业和一个只会认学号的程序。先看它的成绩，再把测试方式从“按照片划分”换成“按学生划分”。</p>
+<a href="#read">阅读推演 ↓</a><a href="#quiz">三题自测 ↘</a></div>
+<figure class="plate lab">
+<div class="presets" aria-label="测试方式"><button data-mode="page" aria-pressed="true">按照片划分</button><button data-mode="person" aria-pressed="false">按学生划分</button></div>
+<div class="key"><span>▧ 训练 24 张</span><span>✓ 测试答对</span><span>× 测试答错</span></div>
+<table class="samples"><thead><tr><th>学号</th><th colspan="4">四张作业</th><th>真实</th><th>预测</th></tr></thead>
+<tbody id="records"></tbody></table>
+<figcaption aria-live="polite"><strong id="points"></strong><span id="context"></span></figcaption>
+<fieldset id="groups" hidden><legend>换一组测试学生</legend>
+<div class="presets"><button data-hold="78">07、08</button><button data-hold="13">01、03</button><button data-hold="24">02、04</button></div></fieldset>
+<p id="memo">每人留一张作业，程序能从另外三张查到标签。</p>
+</figure>
+</section>
+<section class="wrap chap" id="read"><div class="index"><span>01</span>拆开满分</div>
+<div class="prose"><h2>把答案写进一本通讯录</h2>
+<p>给每名学生拍四张不同的作业照片。另做一次独立测验，决定这名学生是否需要补练。这样，同一人的四张照片都对应同一个标签。假设奇数学号需要，偶数学号不需要。“是”表示需要补练。这个简单规律只用来方便你核对，程序不会用奇偶性推断。</p>
+<p>训练时，程序读照片角落的学号，在通讯录里记一行“学号 → 是否补练”。测试时，查得到学号就照抄，查不到一律回答“不需要”。它连题干在哪儿都不知道。</p>
+<p>先给每人留下第四张照片做测试，其余三张用于训练。测试的八张照片都没见过，但八个学号在通讯录里一个不少。<strong>八张全对</strong>。如果你是校长，凭这张成绩单，会让它决定下周哪些新生要补练吗？</p>
+</div></section>
+<section class="wrap chap"><div class="index"><span>02</span>身份混杂</div>
+<div class="prose"><h2>同样八张测试照片，只换谁被留下</h2>
+<p>点“按学生划分”，将 07、08 两人的八张照片全部留作测试。训练集依然有 24 张，测试集依然有 8 张，两个集合里需要补练的比例也都保持一半。唯一被拿走的便利，是测试学生在通讯录里的记录。</p>
+<p>程序现在每次都猜“不需要”。08 的四张全对，07 的四张全错。准确率降到 50%。这里的八次判断只来自<strong>两个新学生</strong>。如果留下的两人都不需要补练呢？先预测，再换一组试试。</p>
+<p>研究者把模型借助可识别个人的特征获得预测优势的现象称为<strong>身份混杂</strong>。一项 2019 年的研究在重复采集的数字健康数据中考察了这种偏差。<sup><a href="#ref1">[1]</a></sup> 这里借用了同一个推理结构。网页中的分数来自查表规则，不能用来估计真实教育模型会掉多少分。</p>
+<details><summary>把姓名和学号裁掉，这个问题就消失了吗？</summary><p>这会让演示里的查表程序失效。不过，真实照片里的字迹、纸张或拍摄背景也可能提供辨认个人的线索。它们是否真的被用到，需要另做实验。评估新生时，可以先按学生分组，确保某个人的全部照片只出现在训练或测试的一边。<sup><a href="#ref2">[2]</a></sup></p></details>
+</div></section>
+<section class="wrap chap"><div class="index"><span>03</span>评估设计</div>
+<div class="prose"><h2>先把“新”字补完整</h2>
+<p>“模型能处理新作业”至少有两种含义。如果要给在读学生预测下周表现，就应按时间保留未来数据，并限定模型只能看见当时已知的信息。如果要服务从未接触过的新生，就要把整个人留出去。两种问题需要不同的测试。</p>
+<p>下次审一份 AI 教学产品的报告，试着把“测试集有两万张图片”改写成“测试集有多少位训练阶段从未见过的学生”。再问一句，哪些人贡献了最多的图片？同一个人多拍十次，可以让按照片计算的准确率更多地反映这个人。</p>
+<p>一种实用做法是轮换留出不同学生组，记录每轮的错例，并分别汇报照片数和人数。scikit-learn 的 <strong>GroupKFold</strong> 可以按组轮换，让同一学生在每一轮里只站在一边。<sup><a href="#ref2">[2]</a></sup> 如果目标还包括跨校推广，就要再检查学校这一层是否也该分开。</p>
+</div></section>
+<section class="wrap chap biblio"><div class="index">资料来源</div><ol class="sources">
+<li id="ref1"><a href="https://pubmed.ncbi.nlm.nih.gov/31633058/" target="_blank" rel="noopener">Detecting the impact of subject characteristics on machine learning-based diagnostic applications</a><small>npj Digital Medicine，2019。研究重复测量中的身份混杂和按记录划分造成的误差低估。</small></li>
+<li id="ref2"><a href="https://scikit-learn.org/stable/modules/cross_validation.html#group-k-fold" target="_blank" rel="noopener">scikit-learn · Cross-validation: Group K-fold</a><small>同一受试者贡献多条样本时，按组隔离训练集与测试集的原理与示例。</small></li>
+</ol></section>
+<section class="wrap chap" id="quiz"><div class="index"><span>04</span>自测</div><div>
+<div class="quizTop"><h2>换个条件再判断</h2><div class="quizStatus"><span id="score" aria-live="polite"></span><button id="again" hidden>重做</button></div></div>
+<div class="question" data-answer="0"><h3>1. 每人留第 4 张作业做测试，训练阶段没出现过的测试学生有几人？</h3>
+<div class="answers"><button><span>A</span>0 人</button><button><span>B</span>2 人</button><button><span>C</span>8 人</button></div>
+<p class="feedback" hidden><strong></strong> 照片是新的，八个学号都已出现。</p></div>
+<div class="question" data-answer="1"><h3>2. 若只留出 01 和 03 两人的全部照片，查表程序能答对几张？</h3>
+<div class="answers"><button><span>A</span>4 张</button><button><span>B</span>0 张</button><button><span>C</span>8 张</button></div>
+<p class="feedback" hidden><strong></strong> 两个人都需要补练，查不到时却都被判为不需要。</p></div>
+<div class="question" data-answer="2"><h3>3. 要估计模型在一所从未接触过的新学校的表现，哪种留出方式最贴近目标？</h3>
+<div class="answers"><button><span>A</span>随机留照片</button><button><span>B</span>每校留两名学生</button><button><span>C</span>整所学校留出</button></div>
+<p class="feedback" hidden><strong></strong> 整校留出才会同时隔离该校的学生与学校环境。单所学校的结果仍有局限。</p></div>
+<p id="advice" data-pass="再看留出两名偶数学号的情形。程序即使没有认出任何人，也可以靠单一答案得满分。" data-retry="选“按学生划分”，先看哪两行没有训练照片，再逐行比较“真实”和“预测”。"></p></div></section>
